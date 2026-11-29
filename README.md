@@ -24,9 +24,9 @@ About 31 more rooms are planned (`docs/03-lab-plan.md`).
 - **The cartridge.** Driven with the joystick in a cycle-exact 6507: Iced or hot's weights equal the model's through 1,500 training steps, it reaches SURE at the epoch the model says, one neuron never does, every HIDDEN and RATE setting trains, every frame is 262 lines, and no read or write strays (`tests/test_lab.py`).
 - **The Chaos game.** Driven with the joystick, its picture equals `sims/chaos_model.py`'s dot for dot at five settings, and after a corner is moved and after RESET (`tests/test_chaos.py`).
 - **K-Means Stepper and the Flock.** The same way: after every step, and after every frame, the cartridge's state and picture equal the model's (`tests/test_kmeans.py`, `tests/test_flock.py`).
-- **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
+- **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
-`python3 tools/check_page.py` checks the browser player in headless Chrome.
+`python3 kit/tools/check_page.py` checks the browser player in headless Chrome.
 
 ## Build
 
@@ -36,7 +36,7 @@ Needs dasm, Python 3 with Pillow, and for the tests that use it, Node with the a
 make            # build/hands-on-ai-lab.bin, exactly 131,072 bytes
 make test       # the checks above
 make release    # copy the ROM to downloads/ for the web player
-python3 tools/run_lab.py 1500 fire@60 fire@120 fire@200   # frame by frame, with a profiler
+make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with a profiler
 ```
 
 ## Read these
@@ -48,20 +48,22 @@ python3 tools/run_lab.py 1500 fire@60 fire@120 fire@200   # frame by frame, with
 5. `docs/04-maths-spec.md`: the network's exact arithmetic, measured on the 6507.
 6. `docs/05-ai-toys.md`: which of Michael's [AI Toys](https://aitoys.borck.education/) become rooms, and the house rules taken from them.
 7. `docs/06-more-rooms.md`: Mandelbrot's shortcuts, a decision tree, a tiny language model, more word rooms, and the Atari as a terminal.
-8. `docs/rooms/`: a specification for each room, with its "wait, what?" moment.
-9. `docs/decisions.md`: what is settled and what is open.
-10. `docs/sources.md`: where each claim came from, and which are measured.
+8. `docs/07-security-lab.md`: what is left to build, and a sibling cartridge for security.
+9. `docs/rooms/`: a specification for each room, with its "wait, what?" moment.
+10. `docs/decisions.md`: what is settled and what is open.
+11. `docs/sources.md`: where each claim came from, and which are measured.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `src/main.asm` | The fixed 2K: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, starting rooms |
+| `kit/` | The lab kit, the framework this cartridge shares with others: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, the menu, the multiply, a cycle-exact 6507 and the test tools. A copy of [atari-lab-kit](../atari-lab-kit); `kit/KIT.md` is its manual. Not edited here |
+| `src/main.asm` | The cartridge: its slices, its rooms and their variables. `cart_rooms.inc`, `cart_menu.inc` and `cart_fixed.inc` are what it hands the kit |
 | `src/rooms/` | One file per room. Each room is its own program in its own slice |
 | `src/maths/` | The multiply and the network |
 | `sims/` | The Python models, the answer keys |
 | `notebooks/` | `atari_titles_gpt.ipynb` trains the tiny language model on `data/titles.txt` and compares it with Shannon's letter tables |
-| `tools/` | Table generators, the cycle-exact 6507 (`tools/vcs/`, from B3/S23, with 3E added), the runner and the page check |
+| `tools/` | This cartridge's table generators |
 | `play/`, `index.html`, `assets/`, `downloads/` | The web page and the browser player |
 
 ## Credits

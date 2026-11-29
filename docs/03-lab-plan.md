@@ -127,7 +127,7 @@ The format is 3E, at 128K. It is Tigervision's 3F format of 1982, extended with 
 
 Nothing in it computes. The 6507 does every sum, and the cartridge only holds more and remembers more.
 
-**What was tested, 2026-11-29.** `tests/3e/` has a self-test and a picture test, and `sh tests/3e/run.sh` builds and runs them all:
+**What was tested, 2026-11-29.** `kit/tests/3e/` has a self-test and a picture test, and `sh kit/tests/3e/run.sh` builds and runs them all:
 
 | | 32K | 64K | 128K | 256K | 480K | 96 by 80 picture from a RAM bank |
 |---|---|---|---|---|---|---|

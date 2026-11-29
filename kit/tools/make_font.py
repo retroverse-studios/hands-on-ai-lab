@@ -1,4 +1,4 @@
-"""Write the lab's text font as dasm source.
+"""Write the lab kit's text font as dasm source.
 
     python3 tools/make_font.py OUT.inc
 

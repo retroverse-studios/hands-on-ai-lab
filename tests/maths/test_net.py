@@ -4,15 +4,25 @@ check they agree on every weight and every output, after every step.
     python3 tests/maths/test_net.py           the checks, about a minute
     python3 tests/maths/test_net.py --full    also one whole run to "sure", on the 6507
 
-Uses the harness and builder from test_mul.py, and B3/S23's cycle-exact 6507.
+Uses the kit's harness builder and its cycle-exact 6507.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "sims"))
-from test_mul import build, call  # noqa: E402
-import nn_model as nn              # noqa: E402
-import vcs                          # noqa: E402  (path set by test_mul)
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
+sys.path.insert(0, os.path.join(ROOT, "sims"))
+import vcs                          # noqa: E402
+import harness                      # noqa: E402
+from harness import call            # noqa: E402
+import nn_model as nn               # noqa: E402
+
+
+def build():
+    """tests/maths/harness.asm: the kit's multiply and this cartridge's network."""
+    return harness.build(os.path.join(HERE, "harness.asm"),
+                         include=[os.path.join(ROOT, "kit", "src"), os.path.join(ROOT, "src", "maths")],
+                         make={"squares.inc": "make_squares.py"},
+                         generated=[("nn_tables.inc", [sys.executable, os.path.join(ROOT, "sims", "nn_model.py"), "tables"])])
 
 
 class Board:

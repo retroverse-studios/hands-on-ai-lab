@@ -1,5 +1,5 @@
-; A 4K ROM holding the maths routines and the network, for tests/maths/test_mul.py to call
-; one at a time in B3/S23's cycle-exact 6507 (shared/tools/vcs.py).
+; A 4K ROM holding the kit's multiply and this cartridge's network, for
+; tests/maths/test_net.py to call one routine at a time in the kit's 6507.
         processor 6502
         include "vcs.h"
 
@@ -47,7 +47,7 @@ inp     ds 2
 
         seg code
         org $F000
-        include "squares.inc"   ; 2K, page-aligned, from src/maths/squares.py
+        include "squares.inc"   ; 2K, page-aligned, from the kit
 
 ; The pointers' high bytes never change: set them once.
 Init    lda #>SqLo

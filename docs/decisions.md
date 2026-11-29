@@ -81,7 +81,7 @@ Not Thinking Machines Lab. It is the name of an AI company founded in 2025, and 
 
 **Status:** Accepted, 2026-11-29, on the emulator results. Michael: "do 3E game over 32 and work out a strategy for the Harmony cart later... Run the 3E checks, if it works we solve all the problems."
 
-The checks in `tests/3e/` pass in both emulators at 128K, including B3/S23's 96 by 80 picture drawn from a 3E RAM bank. Gopher2600 0.57.2 stops at 128K, so that is the limit. Michael will run the same files on his UnoCart, PlusCart and Harmony. A Harmony version is for later.
+The checks in `kit/tests/3e/` pass in both emulators at 128K, including B3/S23's 96 by 80 picture drawn from a 3E RAM bank. Gopher2600 0.57.2 stops at 128K, so that is the limit. Michael will run the same files on his UnoCart, PlusCart and Harmony. A Harmony version is for later.
 
 ## 12. Life is in, Red v Blue is out
 
@@ -160,6 +160,24 @@ Good or bad (sentiment), Real or fake (a classifier against the generator's titl
 **Update, 2026-11-29:** built as `boxart.html`, beside the plain page and not in place of it, for Michael to compare. Three candidate paintings, switched by the A, B, C buttons on the page. `art/README.md` says how they were made.
 
 Proposed: go over the top, in the Deep Six's style. A painted hero in the manner of a 1981 box, a large plain title, the rooms as cartridge-box cards. And keep the joke honest, as the boxes never did: the real screens directly under the painting, at their real size. The gap between the two is the point, and for a lab about AI it is a good one: the painting is what people imagine AI is, and the green dots are what it is made of.
+
+## 25. A sibling cartridge for security, with Defence in Depth as a game
+
+**Status:** Proposed, 2026-11-29. Michael asked about crypto and hashing, pointed at his Security Toys, and asked for a defence-in-depth game in three levels.
+
+`07-security-lab.md`: a second cartridge on the same framework, the framework lifted into a shared repository to serve both, and Defence in Depth as a colour game with straight walls in place of rings.
+
+## 26. The framework is a kit of its own, and security is a second cartridge
+
+**Status:** Accepted, 2026-11-29. Michael: "I meant Hands-on Security Lab as its own cartridge and Defence in Depth as the first room... can we lift the framework out, I start Defence in Depth in a different session, and we continue adding rooms here."
+
+This settles decision 25. Three folders side by side:
+
+- `atari-lab-kit`: the framework, with its manual `KIT.md`, an example cartridge and its own tests. Lifted from this repository at build 0.4: the ROM rebuilt on the split source was byte for byte the same in 63 of 64 slices, the menu's tables having been reordered.
+- `ai-on-the-2600` (this one): keeps a copy of the kit in `kit/`, made by the kit's `tools/vendor.py`. `make test` checks the copy has not been edited in place.
+- `hands-on-security-lab`: the second cartridge, started as a scaffold with a handover brief. Defence in Depth is its first room.
+
+A change to the kit is made in the kit's repository, tested there, and copied into each cartridge when that cartridge is ready for it.
 
 ## Not yet decided
 

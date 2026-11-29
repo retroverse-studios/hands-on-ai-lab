@@ -13,7 +13,18 @@ in pieces of 255 bytes, and a terminal in line mode hands over one line per read
 import os, pty, re, subprocess, sys, termios
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT = os.path.join(HERE, "..", "..", "..", "game-of-life", ".tools", "gopher2600")
+def _find():
+    """Up from here until a folder with game-of-life/.tools/gopher2600 beside it."""
+    d = HERE
+    for _ in range(6):
+        d = os.path.dirname(d)
+        p = os.path.join(d, "game-of-life", ".tools", "gopher2600")
+        if os.path.exists(p):
+            return p
+    return "gopher2600"
+
+
+DEFAULT = _find()
 
 
 def main():

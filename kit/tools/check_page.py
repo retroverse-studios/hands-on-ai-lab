@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Does the browser player run the ROM? A check in headless Chrome.
 
-    python3 tools/check_page.py [--out build/page] [--base URL]
+    python3 kit/tools/check_page.py [--out build/page] [--base URL]
 
-Adapted from B3/S23's shared/tools/check_page.py. It serves the repository
+Adapted from B3/S23's shared/tools/check_page.py. Run it from the cartridge's
+folder. It serves that folder
 on 127.0.0.1 only, for as long as the check takes, opens play/index.html in
 headless Chrome, powers on, waits 6 seconds, and looks at a screenshot: the
 menu must be there. That proves the emulator runs the 128K 3E cartridge,
@@ -27,7 +28,7 @@ import time
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(HERE)
+REPO = os.getcwd()               # run it from the cartridge's folder
 PORT = 8765
 BASE = ""                         # --base: check a published copy instead of this folder
 W, H = 1000, 800

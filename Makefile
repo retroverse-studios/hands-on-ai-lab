@@ -1,44 +1,60 @@
 # Hands-on AI Lab. `make` builds the cartridge; `make test` runs every check
 # that needs no person; `make release` copies the ROM to downloads/ for the web player.
+# The framework is the lab kit, copied into kit/: see kit/KIT.md.
 
-ROM      := build/hands-on-ai-lab.bin
+NAME     := hands-on-ai-lab
+KIT      := kit
+ROM      := build/$(NAME).bin
 GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
-SRC      := $(wildcard src/*.asm src/*.inc src/maths/*.inc src/rooms/*.inc)
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/squares.inc $(GEN)/nn_tables.inc
+SRC      := $(wildcard src/*.asm src/*.inc src/maths/*.inc src/rooms/*.inc $(KIT)/src/*.inc)
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/nn_tables.inc
 
 all: $(ROM)
 
-$(GEN)/font.inc: tools/make_font.py
+# The kit's tables.
+$(GEN)/font.inc: $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
-	$(PY) tools/make_font.py $@
-$(GEN)/dither.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc: tools/make_tables.py sims/nn_model.py sims/chaos_model.py sims/kmeans_model.py
+	$(PY) $(KIT)/tools/make_font.py $@
+$(GEN)/dither.inc: $(KIT)/tools/make_dither.py
+	@mkdir -p $(GEN)
+	$(PY) $(KIT)/tools/make_dither.py $@
+$(GEN)/squares.inc: $(KIT)/tools/make_squares.py
+	@mkdir -p $(GEN)
+	$(PY) $(KIT)/tools/make_squares.py $@
+# This cartridge's.
+$(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc: tools/make_tables.py sims/nn_model.py sims/chaos_model.py sims/kmeans_model.py
 	@mkdir -p $(GEN)
 	$(PY) tools/make_tables.py $(GEN)
-$(GEN)/squares.inc: src/maths/squares.py
-	@mkdir -p $(GEN)
-	$(PY) src/maths/squares.py $@
 $(GEN)/nn_tables.inc: sims/nn_model.py
 	@mkdir -p $(GEN)
 	$(PY) sims/nn_model.py tables $@
 
 # The ROM must be exactly 128K: 64 slices of 2K.
 $(ROM): $(SRC) $(TABLES)
-	dasm src/main.asm -Isrc -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/hands-on-ai-lab.lst -sbuild/hands-on-ai-lab.sym
+	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); if [ $$size -ne 131072 ]; then echo "FAIL: ROM is $$size bytes, not 131072"; exit 1; fi
 
+# Every check. The first is that kit/ is as it was copied; the last two are the kit's own.
 test: $(ROM)
-	$(PY) tests/maths/test_mul.py
+	$(PY) $(KIT)/tools/vendor.py --check .
 	$(PY) tests/maths/test_net.py
 	$(PY) tests/test_lab.py
 	$(PY) tests/test_chaos.py
 	$(PY) tests/test_kmeans.py
 	$(PY) tests/test_flock.py
-	sh tests/3e/run.sh
+	$(PY) $(KIT)/tests/test_mul.py
+	sh $(KIT)/tests/3e/run.sh
 
 release: $(ROM)
 	@mkdir -p downloads
-	cp $(ROM) downloads/hands-on-ai-lab.bin
+	cp $(ROM) downloads/$(NAME).bin
 
-.PHONY: all test release
+# Frame by frame in the 6507 model, with the longest time of each unit of work:
+#   make run ARGS="--frames 900 down@15 fire@60 fire@120"
+WATCH := MenuLine@0,IcedUnit@2,IcedText@2,NetHid@2,NetOut@2,NetUpdHid@2,NetUpdOut@2,CellDone@2,ChaosText@3,ChaosFrame@3,Dot@3,ClearStep@3,KmUnit@4,KmText@4,KmInput@4,FLook@6,FSteer@6,FCount@6,FlockMake@6,FlockText@6,FlockFrame@6,DrawStr,DrawCell,HelpStep,Plot,ClearCol,SetCursor
+run: $(ROM)
+	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) --split IcedUnit:kk --split KmUnit:X $(ARGS)
+
+.PHONY: all test release run

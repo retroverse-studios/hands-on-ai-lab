@@ -1,4 +1,4 @@
-; 3E grid test for Hands-on AI Lab.
+; 3E grid test for the lab kit.
 ;
 ; Shows that B3/S23's 96 by 80 picture can be drawn from a 3E RAM bank.
 ; The kernel below is B3/S23's (games/04-b3s23-hires/src/main.asm: HLINE,

@@ -1,4 +1,4 @@
-"""Check the K-Means Stepper room in the cycle-exact 6507 (tools/vcs/vcs.py).
+"""Check the K-Means Stepper room in the cycle-exact 6507 (kit/tools/vcs.py).
 
     python3 tests/test_kmeans.py
 

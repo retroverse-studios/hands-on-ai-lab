@@ -1,4 +1,4 @@
-"""Check the whole cartridge in the cycle-exact 6507 (tools/vcs/vcs.py).
+"""Check Iced or hot in the kit's cycle-exact 6507 (kit/tools/vcs.py).
 
     python3 tests/test_lab.py
 
@@ -17,39 +17,22 @@ docs/rooms/iced-or-hot.md lists what the room must reproduce.
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "tools", "vcs"))
+sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "sims"))
-import vcs        # noqa: E402
+import labtest         # noqa: E402
 import nn_model as nn  # noqa: E402
 
 
-class Lab:
-    def __init__(self):
-        self.rom = open(os.path.join(ROOT, "build", "hands-on-ai-lab.bin"), "rb").read()
-        self.sym = vcs.symbols(os.path.join(ROOT, "build", "hands-on-ai-lab.sym"))
-        self.run = vcs.Run(self.rom, self.sym)
-        self.m = self.run.m
-        self.bad_frames = []
-        self.n = 0
+class Lab(labtest.Lab):
+    """The kit's Lab on this cartridge's ROM, with Iced or hot's readings.
+    The other rooms' tests use it too."""
 
-    def z(self, name, i=0):
-        return self.m.ram[((self.sym[name] & 0x7F) + i) & 0x7F]
+    def __init__(self):
+        super().__init__(os.path.join(ROOT, "build", "hands-on-ai-lab.bin"),
+                         os.path.join(ROOT, "build", "hands-on-ai-lab.sym"))
 
     def rs(self, i):
         return self.z("rs", i)
-
-    def frame(self, stick="", fire=False, reset=False):
-        lines = self.run.frame(stick=stick, fire=fire, reset=reset)
-        if lines != 262:
-            self.bad_frames.append((self.n, lines))
-        self.n += 1
-
-    def press(self, stick="", fire=False, reset=False):
-        """Hold for 3 frames, let go for 3: one push."""
-        for _ in range(3):
-            self.frame(stick, fire, reset)
-        for _ in range(3):
-            self.frame()
 
     def weights(self):
         n = self.z("w2base") + self.z("n2")

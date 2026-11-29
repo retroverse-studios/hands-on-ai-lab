@@ -1,4 +1,4 @@
-"""Check the Flock room in the cycle-exact 6507 (tools/vcs/vcs.py).
+"""Check the Flock room in the cycle-exact 6507 (kit/tools/vcs.py).
 
     python3 tests/test_flock.py
 

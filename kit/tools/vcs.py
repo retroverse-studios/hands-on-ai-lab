@@ -2,8 +2,8 @@
 """A headless Atari 2600 for checking a ROM's timing and memory use.
 
 Copied from B3/S23 (retroverse-studios/b3s23, shared/tools/vcs.py), which
-ported it from Stella's Evolution, and given the 3E cartridge for Hands-on
-AI Lab. What it models:
+ported it from Stella's Evolution, and given the 3E cartridge for the lab
+kit. What it models:
 
 - The 6507 with the 151 documented opcodes, cycle exact, page crossings
   and branch penalties included. Any other opcode stops the run.

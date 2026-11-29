@@ -1,4 +1,4 @@
-; Macros for the fixed slice's kernel and drawing routines.
+; kit_macros.inc: macros for the kit's kernel and drawing routines, and for rooms.
 
 ; HLINE: one line of the 96 by 80 picture. From B3/S23
 ; (games/04-b3s23-hires/src/main.asm), with its cursor: the ball, switched

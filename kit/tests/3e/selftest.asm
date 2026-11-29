@@ -1,4 +1,4 @@
-; 3E self-test for Hands-on AI Lab.
+; 3E self-test for the lab kit.
 ;
 ; Checks that a cartridge (or emulator) runs the 3E bank switching scheme
 ; at a given ROM size, with all 32 banks of 1K RAM.

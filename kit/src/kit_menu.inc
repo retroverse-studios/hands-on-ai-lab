@@ -1,12 +1,21 @@
-; The menu: the lab's title and its rooms. Up and down choose, fire enters.
-; Every line of text is one unit of work, drawn when there is time.
+; kit_menu.inc: the menu, room 0 of every lab cartridge. Up and down choose
+; a room, fire enters it. Every half line of text is one unit of work.
+;
+; It holds up to four rooms. The cartridge's main file sets NITEMS (1 to 4)
+; before this file. Its cart_menu.inc, included at the end of this one, gives
+; the title MenuTitle (24 characters) and, for each item, a name of 22
+; characters and its room: ItemLo, ItemHi, MenuRoom.
+; Its variables are in kit_menu_zp.inc.
+;
+; Eight lines: 0 the title, 1 the hint, 2 to 5 the items, 6 and 7 the keys.
 
-NITEMS  = 4                     ; rooms built so far
-; Its variables are in menu_zp.inc.
-
+        IF NITEMS < 1 || NITEMS > 4
+            ECHO "the menu holds 1 to 4 rooms"
+            ERR
+        ENDIF
 ML_ITEM0 = 2                    ; the first item's line
-ITEM_BITS = %00111100           ; all the item lines' bits
-ALL_LINES = %11111111
+ITEM_BITS = ((1 << NITEMS) - 1) << 2    ; all the item lines' bits
+ALL_LINES = %11000011 | ITEM_BITS
 
         SUBROUTINE
 MenuInit
@@ -139,10 +148,9 @@ Bits    .byte 1,2,4,8,16,32,64,128
 ; Picture row of each line. Lines sit on multiples of 8 so they never touch
 ; rows 6 and 7 of an 8-row band.
 MLRow   .byte 0, 8, 24, 32, 40, 48, 64, 72
-MLLo    .byte <M0, <M1, 0, 0, 0, 0, <M4, <M5
-MLHi    .byte >M0, >M1, 0, 0, 0, 0, >M4, >M5
+MLLo    .byte <MenuTitle, <M1, 0, 0, 0, 0, <M4, <M5
+MLHi    .byte >MenuTitle, >M1, 0, 0, 0, 0, >M4, >M5
 
-M0      .byte "    HANDS-ON AI LAB     "
 M1      .byte "  UP OR DOWN TO CHOOSE  "
 M4      .byte "FIRE     ENTER          "
 M5      .byte "SELECT   BACK TO MENU   "
@@ -153,10 +161,4 @@ NoMark  .byte "  "
             ERR
         ENDIF
 
-ItemLo  .byte <I0, <I1, <I2, <I3
-ItemHi  .byte >I0, >I1, >I2, >I3
-MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK
-I0      .byte "ICED OR HOT           "
-I1      .byte "CHAOS GAME            "
-I2      .byte "K-MEANS STEPPER       "
-I3      .byte "FLOCK                 "
+        include "cart_menu.inc"

@@ -1,11 +1,8 @@
-"""Write the lab's small generated tables as dasm source.
+"""Write this cartridge's generated tables as dasm source. The kit makes the
+font, the dither and the multiply's tables.
 
     python3 tools/make_tables.py OUT_DIR
 
-dither.inc  Dither: 17 levels x 4 rows. A byte per row, the 4-dot pattern
-            twice, from a 4 x 4 ordered (Bayer) dither: a dot is lit when
-            the level is above its place in the matrix. Level 0 is empty,
-            16 solid.
 chaos_tables.inc  DefX, DefY: the Chaos game's starting corners for 3, 4 and
             5 corners, one after another, from sims/chaos_model.py.
 kmeans_tables.inc  the K-Means Stepper's 60 points and its starting centres,
@@ -20,18 +17,8 @@ import nn_model  # noqa: E402
 import chaos_model  # noqa: E402
 import kmeans_model  # noqa: E402
 
-BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
-
 
 def main(out):
-    with open(os.path.join(out, "dither.inc"), "w") as f:
-        f.write("; made by tools/make_tables.py. Do not edit.\nDither\n")
-        for level in range(17):
-            rows = []
-            for r in range(4):
-                nyb = sum(1 << (3 - x) for x in range(4) if level > BAYER[r][x])
-                rows.append(nyb << 4 | nyb)
-            f.write("        .byte " + ",".join(f"${b:02X}" for b in rows) + f"   ; level {level}\n")
     with open(os.path.join(out, "chaos_tables.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/chaos_model.py. Do not edit.\n")
         pts = [p for n in (3, 4, 5) for p in chaos_model.default_corners(n)]
