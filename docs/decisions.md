@@ -270,6 +270,30 @@ The fault had passed every check, because the cartridge matched the model and th
 
 `rooms/mean-vs-median.md` has the room.
 
+## 36. Nearly English counts Atari game titles, on a desktop, and looks back up to three letters
+
+**Status:** Accepted, 2026-11-29. Michael: "Add Nearly English, then Mandelbrot."
+
+- **The text is the 671 titles**, the tiny transformer's training text (decision 21), so the two rooms can be set side by side when the transformer is built.
+- **The counting is done on a desktop** and the tables are in the cartridge. Counting 7,811 characters into 2,337 contexts on the console would need memory it has not got. The console rolls the dice. The room's document and its help page say so.
+- **Up to three letters back**, where the plan said one or two. Three is where real titles start coming out, 12 in 300, and that is the point the room should reach: more memory looks like more skill until it turns out to be copying.
+- **The status line shows each choice**, `AFTER ROG COMES G`, so the mechanism is on the screen and not only its output.
+
+The help-page slice has 101 bytes left and a page is 175, so the next room needs a second one. The kit's `HelpStep` reads from one slice; that is a change to the kit.
+
+## 37. Mandelbrot with two shortcuts, a multiply a unit, and a rough picture first
+
+**Status:** Accepted, 2026-11-29. Michael: "Add Nearly English, then Mandelbrot."
+
+- **Two shortcuts of the six**, KNOWN and MIRROR. They are the two that are exact, so the room can say "the same picture, dot for dot" and the test can hold it to that. Boxes, the largest saving, can be wrong, and is left for a second pass with the others.
+- **DETAIL starts at LOW**, blocks of four dots. The plain picture at every dot takes four minutes, which is too long to sit through for the "before" of a comparison. At LOW, plain is 59 seconds and the shortcuts 18. HIGH is there for the picture worth keeping.
+- **A multiply is a unit of work.** The first plan was a try a unit. Three multiplies do not fit twice into the shorter of a frame's two spells, and a third of each frame's time was going spare.
+- **2xy is multiplied out**, not got from (x + y)². The saving is the same number of multiplies either way, and the square rounds differently in the two halves of the picture, which would have made MIRROR a little wrong.
+- **Four fixed views**, not a box to zoom with. The stick is the knobs'.
+- **The room draws its own help page**, from the strings slice. The kit's help slice is full, and this needs no change to the kit.
+
+`rooms/mandelbrot.md` has the room.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

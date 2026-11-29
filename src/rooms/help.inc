@@ -2,8 +2,8 @@
 ; draws them. A page is seven rows (the picture row of each line), then
 ; seven lines of 24 characters. Page numbers are the HELP_ constants in main.asm.
 
-HelpLo  .byte <HelpIced, <HelpChaos, <HelpKmeans, <HelpFlock, <HelpTree, <HelpNeuron, <HelpLife, <HelpDsaur, <HelpBfit, <HelpMm
-HelpHi  .byte >HelpIced, >HelpChaos, >HelpKmeans, >HelpFlock, >HelpTree, >HelpNeuron, >HelpLife, >HelpDsaur, >HelpBfit, >HelpMm
+HelpLo  .byte <HelpIced, <HelpChaos, <HelpKmeans, <HelpFlock, <HelpTree, <HelpNeuron, <HelpLife, <HelpDsaur, <HelpBfit, <HelpMm, <HelpNe
+HelpHi  .byte >HelpIced, >HelpChaos, >HelpKmeans, >HelpFlock, >HelpTree, >HelpNeuron, >HelpLife, >HelpDsaur, >HelpBfit, >HelpMm, >HelpNe
 
 HelpIced
         .byte 0, 16, 24, 32, 48, 56, 72
@@ -103,4 +103,14 @@ HelpMm
         .byte "THE MEAN. SOLID: MEDIAN "
         .byte "LEFT, RIGHT: THE OWNER'S"
         .byte "PAY. FIRE: A WIDER VIEW "
+        .byte "FIRE TO START           "
+
+HelpNe
+        .byte 0, 16, 24, 32, 48, 56, 72
+        .byte "     NEARLY ENGLISH     "
+        .byte "671 ATARI GAME TITLES   "
+        .byte "WERE COUNTED: WHICH     "
+        .byte "LETTER FOLLOWS WHICH    "
+        .byte "DICE WRITE THE REST     "
+        .byte "LOOK BACK 0, 1, 2 OR 3  "
         .byte "FIRE TO START           "

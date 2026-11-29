@@ -7,6 +7,8 @@ ST_KM = 35
 ST_DS = 58
 ST_BF = 76
 ST_MM = 80
+ST_NE = 86
+ST_MB = 91
 
 StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsT9, <SsT10, <SsT11, <SsT12, <SsT13, <SsT14, <SsT15, <SsT16, <SsT17
@@ -19,6 +21,11 @@ StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <(SsDN+0), <(SsDN+10), <(SsDN+20), <(SsDN+30), <(SsDN+40), <(SsDN+50), <(SsDN+60), <(SsDN+70), <(SsDN+80), <(SsDN+90), <(SsDN+100), <(SsDN+110), <(SsDN+120)
         .byte <SsB0, <SsB1, <SsB2, <SsB3
         .byte <SsM0, <SsM1, <SsM2, <SsM3, <SsM4, <SsM5
+        .byte <SsE0, <SsE1, <SsE2, <SsE3, <SsE4
+        .byte <SsMb0, <SsMb1, <SsMb2, <SsMb3, <SsMb4, <SsMb5, <SsMb6, <SsMb7, <SsMb8
+        .byte <SsMb9, <SsMb10, <SsMb11, <SsMb12, <SsMb13, <SsMb14, <SsMb15, <SsMb16, <SsMb17
+        .byte <SsMb18, <SsMb19, <SsMb20, <SsMb21, <SsMb22, <SsMb23, <SsMb24, <SsMb25, <SsMb26
+        .byte <SsMb27, <SsMb28, <SsMb29, <SsMb30, <SsMb31, <SsMb32, <SsMb33, <SsMb34, <SsMb35
 StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsT9, >SsT10, >SsT11, >SsT12, >SsT13, >SsT14, >SsT15, >SsT16, >SsT17
         .byte >SsTV, >(SsTV+4), >(SsTV+8), >(SsTV+12), >(SsTV+16), >(SsTV+20), >(SsTV+24), >(SsTV+28), >(SsTV+32)
@@ -30,6 +37,11 @@ StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >(SsDN+0), >(SsDN+10), >(SsDN+20), >(SsDN+30), >(SsDN+40), >(SsDN+50), >(SsDN+60), >(SsDN+70), >(SsDN+80), >(SsDN+90), >(SsDN+100), >(SsDN+110), >(SsDN+120)
         .byte >SsB0, >SsB1, >SsB2, >SsB3
         .byte >SsM0, >SsM1, >SsM2, >SsM3, >SsM4, >SsM5
+        .byte >SsE0, >SsE1, >SsE2, >SsE3, >SsE4
+        .byte >SsMb0, >SsMb1, >SsMb2, >SsMb3, >SsMb4, >SsMb5, >SsMb6, >SsMb7, >SsMb8
+        .byte >SsMb9, >SsMb10, >SsMb11, >SsMb12, >SsMb13, >SsMb14, >SsMb15, >SsMb16, >SsMb17
+        .byte >SsMb18, >SsMb19, >SsMb20, >SsMb21, >SsMb22, >SsMb23, >SsMb24, >SsMb25, >SsMb26
+        .byte >SsMb27, >SsMb28, >SsMb29, >SsMb30, >SsMb31, >SsMb32, >SsMb33, >SsMb34, >SsMb35
 StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 10, 10, 10, 10, 10, 10, 10, 8, 12
         .byte 4, 4, 4, 4, 4, 4, 4, 4, 4
@@ -41,6 +53,9 @@ StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
         .byte 6, 6, 10, 10
         .byte 6, 6, 14, 6, 12, 4
+        .byte 6, 6, 10, 10, 10
+        .byte 6, 6, 10, 10, 10, 10, 4, 4, 4, 4, 10, 10, 10, 10, 10, 4, 4, 4
+        .byte 4, 4, 4, 4, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
 
 ; The Decision tree's. 0-3: what it is doing. 4-7: the score. 8-17: the knob
 ; line. 18-26: the knobs' values: DEPTH 1 to 5, STUCK, AUTO.
@@ -117,3 +132,49 @@ SsM2    .byte "ABOVE THE MEAN"
 SsM3    .byte " OF 21"
 SsM4    .byte "OWNER       "
 SsM5    .byte "AXIS"
+
+; Nearly English's. 0, 1: the status line. 2-4: the knobs' names.
+SsE0    .byte "AFTER "
+SsE1    .byte "COMES "
+SsE2    .byte "LOOK BACK "
+SsE3    .byte "FIRST     "
+SsE4    .byte "SPEED     "
+
+; Mandelbrot's. 0, 1: the status line. 2-9: the views' names, in two pieces. 10-14: the other
+; knobs' names. 15-21: their values. 22-35: its help page, in halves of lines: it draws its own.
+SsMb0   .byte "MULTS "
+SsMb1   .byte "  SECS"
+SsMb2   .byte "VIEW WHOLE"
+SsMb3   .byte "VIEW SEAHO"
+SsMb4   .byte "VIEW ELEPH"
+SsMb5   .byte "VIEW MINI "
+SsMb6   .byte "    "
+SsMb7   .byte "RSE "
+SsMb8   .byte "ANT "
+SsMb9   .byte "    "
+SsMb10  .byte "DETAIL    "
+SsMb11  .byte "LIMIT     "
+SsMb12  .byte "KNOWN     "
+SsMb13  .byte "MIRROR    "
+SsMb14  .byte "SHADE     "
+SsMb15  .byte " LOW"
+SsMb16  .byte "HIGH"
+SsMb17  .byte "   8"
+SsMb18  .byte "  16"
+SsMb19  .byte "  32"
+SsMb20  .byte " SET"
+SsMb21  .byte "BAND"
+SsMb22  .byte "       MANDE"
+SsMb23  .byte "LBROT       "
+SsMb24  .byte "EVERY DOT IS"
+SsMb25  .byte " SQUARED AND"
+SsMb26  .byte "ADDED TO, OV"
+SsMb27  .byte "ER AND OVER "
+SsMb28  .byte "DOES IT GET "
+SsMb29  .byte "AWAY?       "
+SsMb30  .byte "KNOWN AND MI"
+SsMb31  .byte "RROR DRAW   "
+SsMb32  .byte "THE SAME FOR"
+SsMb33  .byte " LESS WORK  "
+SsMb34  .byte "FIRE TO STAR"
+SsMb35  .byte "T           "

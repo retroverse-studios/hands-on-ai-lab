@@ -10,6 +10,7 @@ kmeans_tables.inc  the K-Means Stepper's five sets of 60 points and its starting
 tree_tables.inc  the Decision tree's four sets of points, from sims/tree_model.py.
 datasaurus_*.inc  Datasaurus's thirteen sets, three a slice, their addresses and their names.
 bestfit_tables.inc  Best fit's eighteen points.
+nearly_*.inc  Nearly English's letter tables, over fourteen slices, and where each order's start.
 life_tables.inc  Life's seeds and their names, from sims/life_model.py.
 neuron_tables.inc  the same four sets for Dividing line, and TILT's 32 directions.
 starts.inc  StartLo, StartHi: the 16 starts' seeds, the same as
@@ -26,6 +27,7 @@ import neuron_model  # noqa: E402
 import life_model  # noqa: E402
 import datasaurus_model  # noqa: E402
 import bestfit_model  # noqa: E402
+import nearly_model  # noqa: E402
 
 
 def main(out):
@@ -131,6 +133,22 @@ def main(out):
         f.write("; The eighteen points: half hours, and scores.\n")
         f.write("BfPH    .byte " + ",".join(str(h) for h, _ in bm.POINTS) + "\n")
         f.write("BfPY    .byte " + ",".join(str(y) for _, y in bm.POINTS) + "\n")
+    nm2 = nearly_model
+    data, marks = nm2.blob()
+    slices = 14
+    assert len(data) <= slices * nm2.SLICE
+    with open(os.path.join(out, "nearly_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/nearly_model.py. Do not edit.\n")
+        f.write("; Where each order's tables start, as offsets into Nearly English's slices.\n")
+        for name in sorted(marks):
+            f.write(f"{name} = ${marks[name]:04X}\n")
+        f.write(f"NE_A = {nm2.A}                 ; the symbol for A\n")
+    for k in range(slices):
+        part = data[k * nm2.SLICE:(k + 1) * nm2.SLICE]
+        with open(os.path.join(out, f"nearly_{k}.inc"), "w") as f:
+            f.write("; made by tools/make_tables.py from sims/nearly_model.py and data/titles.txt. Do not edit.\n")
+            for j in range(0, len(part), 24):
+                f.write("        .byte " + ",".join(str(b) for b in part[j:j + 24]) + "\n")
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")

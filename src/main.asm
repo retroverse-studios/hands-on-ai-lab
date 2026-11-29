@@ -20,6 +20,9 @@ SL_NEURON       = 8             ; Dividing line: one neuron
 SL_LIFE         = 9             ; Life
 SL_BFIT         = 19            ; Best fit
 SL_MM           = 20            ; Mean vs median
+SL_NE           = 21            ; Nearly English
+SL_MB           = 36            ; Mandelbrot
+SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
 SL_KM2          = 12            ; the K-Means Stepper's second slice: its text and its placing
@@ -29,8 +32,8 @@ SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr 
 
         include "kit_defs.inc"
 
-NROOMS          = 11
-NITEMS          = 10             ; rooms on the menu, four to a page
+NROOMS          = 13
+NITEMS          = 12             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -41,6 +44,8 @@ ROOM_LIFE       = 7
 ROOM_DSAUR      = 8
 ROOM_BFIT       = 9
 ROOM_MM         = 10
+ROOM_NE         = 11
+ROOM_MB         = 12
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -51,6 +56,7 @@ HELP_LIFE       = 6
 HELP_DSAUR      = 7
 HELP_BFIT       = 8
 HELP_MM         = 9
+HELP_NE         = 10
 
 ; Each room's variables, laid over one another from ROOMZP.
         org ROOMZP
@@ -86,9 +92,15 @@ BFITZP_END
         org ROOMZP
         include "rooms/meanmedian_zp.inc"
 MMZP_END
+        org ROOMZP
+        include "rooms/nearly_zp.inc"
+NEZP_END
+        org ROOMZP
+        include "rooms/mandel_zp.inc"
+MBZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -211,9 +223,65 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         include "rooms/meanmedian.inc"
         ECHO "slice 20, Mean vs median:", [$F800 - *]d, "bytes free"
 
-; Slices 21 to 62: empty, for the rooms to come.
-        org 21 * $800
+; Slice 21: Nearly English.
+        org SL_NE * $800
         rorg $F000
-        ds (SLICES - 22) * $800, $FF
+        include "rooms/nearly.inc"
+        ECHO "slice 21, Nearly English:", [$F800 - *]d, "bytes free"
+
+; Slices 22 to 35: its letter tables.
+        org (SL_NE0 + 0) * $800
+        rorg $F000
+        include "nearly_0.inc"
+        org (SL_NE0 + 1) * $800
+        rorg $F000
+        include "nearly_1.inc"
+        org (SL_NE0 + 2) * $800
+        rorg $F000
+        include "nearly_2.inc"
+        org (SL_NE0 + 3) * $800
+        rorg $F000
+        include "nearly_3.inc"
+        org (SL_NE0 + 4) * $800
+        rorg $F000
+        include "nearly_4.inc"
+        org (SL_NE0 + 5) * $800
+        rorg $F000
+        include "nearly_5.inc"
+        org (SL_NE0 + 6) * $800
+        rorg $F000
+        include "nearly_6.inc"
+        org (SL_NE0 + 7) * $800
+        rorg $F000
+        include "nearly_7.inc"
+        org (SL_NE0 + 8) * $800
+        rorg $F000
+        include "nearly_8.inc"
+        org (SL_NE0 + 9) * $800
+        rorg $F000
+        include "nearly_9.inc"
+        org (SL_NE0 + 10) * $800
+        rorg $F000
+        include "nearly_10.inc"
+        org (SL_NE0 + 11) * $800
+        rorg $F000
+        include "nearly_11.inc"
+        org (SL_NE0 + 12) * $800
+        rorg $F000
+        include "nearly_12.inc"
+        org (SL_NE0 + 13) * $800
+        rorg $F000
+        include "nearly_13.inc"
+
+; Slice 36: Mandelbrot.
+        org SL_MB * $800
+        rorg $F000
+        include "rooms/mandel.inc"
+        ECHO "slice 36, Mandelbrot:", [$F800 - *]d, "bytes free"
+
+; Slices 37 to 62: empty, for the rooms to come.
+        org 37 * $800
+        rorg $F000
+        ds (SLICES - 38) * $800, $FF
 
         include "kit_fixed.inc"

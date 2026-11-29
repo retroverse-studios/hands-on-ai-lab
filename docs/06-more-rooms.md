@@ -4,6 +4,8 @@
 
 ## Mandelbrot, with shortcuts as a knob
 
+**Built, with Known shapes and Mirror.** `rooms/mandelbrot.md` is what was built. The speeds below were estimates; measured, a multiply with its bookkeeping is about 600 cycles and the console does 530 a second.
+
 No floating point is needed. Numbers are 16-bit whole numbers with 12 bits after the point. An iteration is three squarings, because x times y comes from (x+y)² − x² − y², and squares come from the table the lab already has.
 
 Done the plain way, every dot costs up to the iteration limit. The shortcuts, each a setting so the player can see what it saves:
