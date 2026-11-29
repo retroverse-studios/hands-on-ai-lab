@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hands-on AI Lab: machines that learn, on the Atari 2600</title>
+<meta name="description" content="Early AI ideas cut down to run on a 1977 games console, each with knobs to turn. A neural network learns on the console's own processor. Play it in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080e'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a030'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080e; --panel:#0e0e18; --line:#22223a;
+  --cell:#8ad88a; --gold:#f0a030; --red:#e0503c;
+  --body:#c9c9d9; --dim:#8a8aa8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:'VT323',monospace;font-size:1.35rem;line-height:1.45}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.container{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:inherit;color:var(--cell)}
+
+.nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,8,14,.93);z-index:10}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.25rem;flex-wrap:wrap;gap:.4rem}
+.wordmark{font-family:'Press Start 2P',monospace;font-size:.8rem;color:var(--gold)}
+.nav-links a{margin-left:1.3rem;color:var(--body)}
+.nav-links a:hover{color:var(--gold)}
+
+.hero{padding:3.2rem 0 2.4rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.eyebrow{color:var(--dim);letter-spacing:.18em;text-transform:uppercase;font-size:1.05rem}
+h1{font-family:'Press Start 2P',monospace;font-size:2.2rem;line-height:1.4;margin:.8rem 0;color:var(--gold);
+   text-shadow:0 0 18px rgba(240,160,48,.35)}
+.tagline{font-family:'Press Start 2P',monospace;color:var(--cell);font-size:.72rem;line-height:1.9;margin:0 0 1rem;letter-spacing:.04em}
+.sub{font-size:1.4rem;max-width:33rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.6rem 0 .8rem}
+.btn{display:inline-block;padding:.65rem 1.15rem;border:2px solid var(--gold);color:var(--gold);
+     font-family:'VT323',monospace;font-size:1.25rem;letter-spacing:.03em}
+.btn:hover{background:var(--gold);color:#140a00;text-decoration:none;box-shadow:0 0 18px rgba(240,160,48,.45)}
+.btn-ghost{border-color:var(--line);color:var(--body)}
+.btn-ghost:hover{background:var(--panel);color:var(--gold);border-color:var(--gold);box-shadow:none}
+.facts{color:var(--dim);font-size:1.1rem}
+.facts span{margin-right:1.2rem;white-space:nowrap}
+.shot{display:block;width:100%;height:auto;image-rendering:pixelated;border:10px solid #1a1a26;border-radius:14px;
+      box-shadow:0 12px 30px rgba(0,0,0,.7)}
+.caption{text-align:center;color:var(--dim);font-size:1.05rem;margin-top:.6rem}
+
+h2{font-family:'Press Start 2P',monospace;color:var(--gold);font-size:1rem;margin:0 0 1.4rem;line-height:1.6}
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+section p{max-width:46rem}
+section p + p{margin-top:.8rem}
+
+.player{width:100%;height:min(82vh,780px);border:1px solid var(--line);background:#000;display:block}
+.player-note{color:var(--dim);font-size:1.15rem;margin-top:.7rem}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:1.2rem 0}
+.pair img{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line)}
+.pair p{font-size:1.15rem;color:var(--dim);margin-top:.5rem}
+
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.theme{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--line);padding:1rem 1.2rem 1.1rem}
+.theme.live{border-top-color:var(--cell)}
+.theme h3{font-family:'Press Start 2P',monospace;font-size:.7rem;line-height:1.6;margin-bottom:.6rem;color:var(--body)}
+.theme ul{list-style:none}
+.theme li{font-size:1.15rem;color:var(--dim)}
+.theme li b{color:var(--cell);font-weight:normal}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.feat .f{background:var(--panel);border:1px solid var(--line);padding:1rem 1.1rem}
+.feat .f b{display:block;color:var(--body);font-size:1.3rem;margin-bottom:.25rem;font-weight:normal}
+.feat .f span{color:var(--dim);font-size:1.15rem}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.dl a{display:block;background:var(--panel);border:1px solid var(--line);padding:1rem 1.1rem;color:var(--body)}
+.dl a:hover{border-color:var(--gold);text-decoration:none}
+.dl a b{display:block;color:var(--gold);font-size:1.35rem;font-weight:normal;margin-bottom:.2rem}
+.dl a span{color:var(--dim);font-size:1.1rem}
+.footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--dim);font-size:1.1rem}
+.footer a{color:var(--dim);text-decoration:underline}
+.footer p{margin:.3rem 0}
+@media (max-width:820px){
+  .hero-grid,.pair{grid-template-columns:1fr}
+  .hero-shot{order:-1}
+  h1{font-size:1.6rem}
+  .nav-links a{margin-left:.9rem}
+}
+</style>
+</head>
+<body id="top">
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="#top">HANDS-ON AI LAB</a>
+    <div class="nav-links">
+      <a href="#play">Play</a>
+      <a href="#moment">The moment</a>
+      <a href="#rooms">The rooms</a>
+      <a href="#how">How</a>
+      <a href="https://github.com/retroverse-studios/hands-on-ai-lab">GitHub</a>
+    </div>
+  </div>
+</nav>
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Machines that learn, on the Atari&reg; 2600</p>
+      <h1>HANDS-ON AI LAB</h1>
+      <p class="tagline">ONE NEURON DRAWS ONE STRAIGHT LINE.<br>SOME QUESTIONS NEED MORE.</p>
+      <p class="sub">
+        Early AI ideas, cut down until they run on a console from 1977, each with knobs to turn.
+        The first room trains a real neural network on the console's own processor, a 6507 at
+        1.19 MHz. The cartridge has no processor of its own.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#play">&#9654; Play in the browser</a>
+        <a class="btn btn-ghost" href="downloads/hands-on-ai-lab.bin" download>&#9660; Download the ROM</a>
+      </div>
+      <p class="facts">
+        <span>Early build: 1 room so far</span>
+        <span>128K 3E cartridge</span>
+        <span>NTSC</span>
+      </p>
+    </div>
+    <div class="hero-shot">
+      <img class="shot" src="assets/sure.png" width="640" height="424" alt="Iced or hot after training: a map lit in the top left and bottom right corners, and the line SURE AFTER 197 EPOCHS">
+      <p class="caption">Iced or hot, learned: a hot drink on a cold day, an iced one on a hot day.</p>
+    </div>
+  </div>
+</header>
+
+<section id="play">
+  <div class="container">
+    <h2>PLAY IT HERE</h2>
+    <iframe class="player" src="play/" title="Hands-on AI Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
+    <p class="player-note">
+      Press POWER ON, then Space to enter Iced or hot, and Space again to start. Space runs and pauses the training.
+      While it is paused, left and right choose a knob and up and down change it. RESET tries another random start; SELECT goes back to the menu.
+      The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.
+    </p>
+  </div>
+</section>
+
+<section id="moment">
+  <div class="container">
+    <h2>THE MOMENT: ICED OR HOT</h2>
+    <p>You enjoy an iced drink on a hot day and a hot drink on a cold day. Across the map is how hot the day is; up is how hot the drink is. Lit means you will enjoy it. The room starts with one neuron and lets you watch it try.</p>
+    <div class="pair">
+      <div>
+        <img src="assets/one-neuron.png" width="640" height="424" alt="One neuron after 479 epochs: everything lit except the bottom left, and RIGHT 3/4">
+        <p>One neuron, 479 epochs. It has settled on "anything hot is good", is sure a hot drink on a hot day is lovely, and stays at three right out of four however long it runs. One neuron can only split the map with one straight line.</p>
+      </div>
+      <div>
+        <img src="assets/sure.png" width="640" height="424" alt="Two hidden neurons: opposite corners lit, SURE AFTER 197 EPOCHS">
+        <p>Set HIDDEN to 2 and run it again. In 197 epochs the hot-hot corner goes dark, two opposite corners stay lit, and it says SURE. Same drinks, same rule for learning. One more layer.</p>
+      </div>
+    </div>
+    <p>The sums are exact. Every weight on the console equals the same network worked out in Python, step for step, checked by a script beside the code.</p>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="container">
+    <h2>THE ROOMS</h2>
+    <p>The plan is about 33 rooms behind one menu, each one idea you can play with in 90 seconds. One is built. Several come from Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
+    <div class="themes" style="margin-top:1.3rem">
+      <div class="theme live"><h3>MACHINES THAT LEARN</h3><ul>
+        <li><b>Iced or hot: playable now</b></li><li>One neuron and Perceptron</li><li>The drink mixer</li><li>Matchboxes: hexapawn and MENACE</li><li>Mouse in a maze</li><li>Memory that repairs</li><li>K-means stepper</li><li>Ball on a slope</li><li>Squares (best fit)</li><li>Twenty questions</li></ul></div>
+      <div class="theme"><h3>SIMPLE RULES, LIFELIKE RESULTS</h3><ul>
+        <li>Life</li><li>Flock</li><li>Langton's ant</li><li>One-line worlds</li><li>Wires and brains</li><li>Breeding</li></ul></div>
+      <div class="theme"><h3>DATA AND DOUBT</h3><ul>
+        <li>Threshold dial</li><li>Datasaurus</li><li>Mean vs median</li><li>Rigged exam (overfit)</li></ul></div>
+      <div class="theme"><h3>CHANCE AND BELIEF</h3><ul>
+        <li>Darts for pi</li><li>Peg board</li><li>Random walkers</li><li>Biased coin</li><li>Twelve steps</li></ul></div>
+      <div class="theme"><h3>SEARCH, SHAPE AND WORDS</h3><ul>
+        <li>Mandelbrot and Julia</li><li>Chaos game</li><li>Shortest route</li><li>Nearly English</li><li>Next word</li><li>ELIZA</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <h2>HOW IT FITS</h2>
+    <div class="feat">
+      <div class="f"><b>No processor in the cartridge</b><span>128K of program in 64 slices and up to 32K of memory, switched by the 3E scheme. The console's 6507 does every sum.</span></div>
+      <div class="f"><b>A network in 85 bytes</b><span>Weights in 16 bits, activations in 8, one exact multiply from a table of squares in 119 cycles, and two 256-byte tables for the curve.</span></div>
+      <div class="f"><b>Checked against a reference</b><span>Every weight after every step equals the Python model's, from 0 to 4 hidden neurons. A broken table byte makes the check fail, as it should.</span></div>
+      <div class="f"><b>Every frame counted</b><span>All 262 lines, frame after frame, in a cycle-exact emulator. Training is cut into units that fit the time between pictures.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="container">
+    <h2>DOWNLOAD</h2>
+    <div class="dl">
+      <a href="downloads/hands-on-ai-lab.bin" download><b>&#9660; Hands-on AI Lab, early build</b><span>The ROM, 128K. Cartridge type 3E: tell Stella if it asks. UnoCart and PlusCart run 3E; the Harmony is being tested.</span></a>
+      <a href="https://github.com/retroverse-studios/hands-on-ai-lab"><b>The source and the plan</b><span>6507 assembly, the Python model, the checks, and the documents that plan every room. MIT licence.</span></a>
+      <a href="https://github.com/michael-borck/hands-on-ai"><b>Hands on AI, in Python</b><span>The companion: chatbots, retrieval and command-line tools for learning AI on a modern machine.</span></a>
+      <a href="https://aitoys.borck.education/"><b>AI Toys</b><span>Seventeen one-page web toys, each breaking one misconception about AI. Several rooms here are their 2600 versions.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>A <a href="https://retroverse.studio">Retroverse Studios</a> project by Michael Borck. The code, the tools that check it and the documents were written with generative AI under his direction.</p>
+    <p>Source code and ROMs: MIT licence. Documents and this page: CC BY-NC-SA 4.0. The emulator is Stellerator, from 6502.ts, under its own MIT licence.</p>
+    <p>The 96 by 80 picture comes from <a href="https://retroverse-studios.github.io/b3s23/">B3/S23</a>, Conway's Game of Life for the 2600.</p>
+    <p>Atari is a trademark of its owner, which has no connection with this project.</p>
+  </div>
+</footer>
+
+</body>
+</html>

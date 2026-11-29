@@ -1,0 +1,142 @@
+# Decision log
+
+The live record of what is settled and what is not. Add to it. Do not rewrite history in it.
+
+"Accepted" means Michael chose it. "Proposed" means the docs assume it and he has not yet said yes. "Open" means nobody has chosen.
+
+## 1. Ideas are recorded here, and nothing is built yet
+
+**Status:** Accepted, 2026-11-29. "Can you open a sibling folder and record the ideas... Then we get back to this game."
+
+B3/S23 is finished first.
+
+## 2. No processor in the cartridge
+
+**Status:** Proposed, 2026-11-29. Michael asked whether these would need the ARM version, "which feels a bit like cheating".
+
+Every idea in `01-ideas.md` is judged for the 6507 alone, with the RAM a cartridge of the early 1980s could carry. None of them needs more. Several are slow, and for those the slowness is part of the show.
+
+**Update, 2026-11-29:** accepted as decision 8.
+
+## 3. Its own cartridge, not more lines on B3/S23's menu
+
+**Status:** Proposed, 2026-11-29.
+
+B3/S23 is about Life. This is a second title on the same hardware and tools.
+
+## 4. A small neural network that learns XOR as a drinks puzzle, 4K first
+
+**Status:** Proposed, 2026-11-29. Michael asked for a very small network "like the one that learns XOR" but more relatable, "drink solutions or something".
+
+`02-neural-net-plan.md` has the plan: iced or hot drinks as the XOR puzzle, on a plain 4K cartridge with no extra RAM, then a drink mixer that learns the player's taste on 8K with a Superchip.
+
+## 5. No ARM, and only cartridge hardware sold in the early 1980s
+
+**Status:** Proposed, 2026-11-29. This narrows decision 2. Plain 4K, F8, F8 with a Superchip, and E7 are all allowed. CDFJ, DPC+ and other cartridges with their own processor are not.
+
+**Update, 2026-11-29:** dropped. Decision 8 allows any cartridge without a processor.
+
+## 6. One cartridge with every idea, a menu, and knobs in every room
+
+**Status:** Proposed, 2026-11-29. Michael: "I want the complete set of all the AI ideas, so a menu system etc. Where possible some way to set parameters or weights, so not just sit and watch."
+
+`03-lab-plan.md` has the plan: 24 rooms, one set of controls for all of them, settings changed while paused, weights set by hand in the learning rooms.
+
+This replaces decision 3's single-idea cartridge for the main release. The 4K Iced-or-hot cartridge stays as an optional small release.
+
+**Update, 2026-11-29:** Michael dropped the 4K cartridge ("let's ignore the 4K limit") and asked for the opening menu and the rooms. This is now accepted as part of decision 8.
+
+## 7. The cartridge: 3E, about 64K of ROM, at most 4K of RAM
+
+**Status:** Proposed, 2026-11-29. Not accepted. If accepted, it replaces the proposal in decision 5.
+
+The full set needs about 50 to 60K, and E7's 16K is the most a cartridge sold in the early 1980s held with enough RAM for the 96 by 80 picture. The other choice is four E7 cartridges, one per theme. `03-lab-plan.md` sets out both. 3E has no processor, so decision 2 still holds.
+
+**Update, 2026-11-29:** replaced by decisions 8 and 9. Michael chose one cartridge, and lifted the 4K RAM limit.
+
+## 8. One cartridge, every room, no ARM, the best experience otherwise
+
+**Status:** Accepted, 2026-11-29. Michael: "Let's ignore the 4K limit, that's a weird thing I have, so long as not using ARM, let's give this the best experience. So an opening menu, the bank switching or whatever is needed to demo, interact with the concept."
+
+The rule is that nothing in the cartridge computes. Any bank switching scheme and any amount of RAM is allowed. This is option B in `03-lab-plan.md`, not the four E7 volumes of option A.
+
+## 9. The format: 3E, with as much RAM as helps
+
+**Status:** Proposed, 2026-11-29. Not accepted.
+
+3E gives up to 32K of RAM and hundreds of K of ROM, and the checker's emulator runs it. The risks are the Harmony cartridge's support for it and moving B3/S23's kernel over. `03-lab-plan.md` has the detail, and 3E+ as the other choice.
+
+**Update, 2026-11-29:** accepted as decision 11.
+
+## 10. The name: Hands-on AI Lab
+
+**Status:** Proposed, 2026-11-29. Michael said "AI Toolbox" was the wrong idea and that "Hands-on AI Lab" or "Thinking Machines Lab" work better.
+
+Not Thinking Machines Lab. It is the name of an AI company founded in 2025, and Thinking Machines was also the 1980s maker of the Connection Machine. A cartridge with either name would look like it came from them.
+
+**Update, 2026-11-29:** accepted. Michael: "Hands On AI Lab, also works as I wrote a Python library package called Hands on AI, so there is some synergy."
+
+
+## 11. 3E at 128K, built for the UnoCart and PlusCart first
+
+**Status:** Accepted, 2026-11-29, on the emulator results. Michael: "do 3E game over 32 and work out a strategy for the Harmony cart later... Run the 3E checks, if it works we solve all the problems."
+
+The checks in `tests/3e/` pass in both emulators at 128K, including B3/S23's 96 by 80 picture drawn from a 3E RAM bank. Gopher2600 0.57.2 stops at 128K, so that is the limit. Michael will run the same files on his UnoCart, PlusCart and Harmony. A Harmony version is for later.
+
+## 12. Life is in, Red v Blue is out
+
+**Status:** Accepted, 2026-11-29. Michael: "be good to include Game of Life simulation, either low or high res or both, but drop the Red v Blue, but good to allow to seed one version."
+
+`03-lab-plan.md` proposes both sizes, seeding in both, and a rule knob that needs a second engine.
+
+## 13. Paddles, SaveKey, AtariVox, and the QuadTari if it helps
+
+**Status:** Accepted, 2026-11-29. Michael: "Given this is AI and we're not trying to show what could have been done at release in 1983, let's allow paddles, SaveKey and AtariVox (if somehow the 4 joysticks adaptor helps, use that as well)."
+
+The joystick does everything. The extras are used when plugged in. The QuadTari is low on the list: it takes both ports and paddles do most of what it would. There is no speech input; the AtariVox only speaks.
+
+## 14. The network's arithmetic is `sims/nn_model.py`, and the 6507 must match it to the bit
+
+**Status:** Proposed, 2026-11-29.
+
+`04-maths-spec.md` describes it: 8-bit activations, 16-bit weights, one exact multiply rounded down, two 256-byte tables, a learning rate of 1 to 16 as a shift. The quarter-squares multiply (2K of tables, 119 cycles) over shift and add (303 cycles). Measured, it learns XOR every time with a hidden layer and never without, and the 6507 code matches the model exactly.
+
+## 15. 128K is the size, and rooms are independent programs
+
+**Status:** Accepted, 2026-11-29. Michael asked whether going past 128K gains much, and if not to settle on 128K. It does not, so 128K. On rooms: "treat each interactive exercise as independent... only running one simulation or demo at a time." Rooms share routines where they can.
+
+The real-cartridge test now needs only `selftest-128k.bin`, `gridtest.bin` and `broken-64k.bin`. It decides whether the Harmony is served at launch, and does not block the specification.
+
+## 16. Paddles in port 1 and an AtariVox in port 2 is the full setup
+
+**Status:** Accepted, 2026-11-29. Michael: paddles add "the dialling in effect" and leave the other port for the AtariVox.
+
+So every screen, the menu included, has to work with a pair of paddles alone, as well as with a joystick alone.
+
+## 17. Rooms from AI Toys, and its house rules
+
+**Status:** Accepted, 2026-11-29. Michael: "Yes to all." Rooms taken from a toy keep the toy's name, so a class can play the web toy and then the 2600 one. Michael offered his AI Toys for adapting.
+
+`05-ai-toys.md`: eight toys become rooms and two merge into planned ones, a new theme "Data and doubt", and four house rules for every room, the "wait, what?" moment above all. The toys' frozen data goes into ROM so the console reaches the same moments.
+
+## 18. The joystick does everything; paddles where something slides
+
+**Status:** Accepted, 2026-11-29. Michael asked whether paddles cause problems and whether some rooms should be joystick rooms.
+
+Paddles are never required. They are offered for any knob that is a sliding quantity. Grid and list work (placing, drawing, playing, choosing, the menu) is joystick work. `05-ai-toys.md` has the reasoning.
+
+## 19. Build it, on GitHub, playable in the browser
+
+**Status:** Accepted, 2026-11-29. Michael: "Let's get building, love to see this live on GitHub and playable in the browser."
+
+At `retroverse-studios/hands-on-ai-lab`, laid out as B3/S23 is: the landing page at the root, the Stellerator player in `play/`, the ROM in `downloads/`, served by GitHub Pages. Early build 0.1 is the framework and Iced or hot.
+
+## Not yet decided
+
+- Which rooms go in. `03-lab-plan.md` lists 33.
+- A "wait, what?" moment for each room not taken from AI Toys.
+- Whether anything needs typing, and so a keyboard controller.
+- Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.
+- Whether the keyboard controller is worth supporting for ELIZA.
+- Iced or hot, or milk and lemon, for the XOR puzzle.
+- Whether to credit VectorFall as the inspiration in what is published, and how.
