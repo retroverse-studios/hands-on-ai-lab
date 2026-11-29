@@ -11,13 +11,13 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 - **K-Means Stepper.** Sixty points sorted into groups a step at a time, from the [AI Toys](https://aitoys.borck.education/) toy of the same name. Two starts, two confident answers.
 - **Flock.** Twelve birds, three rules each, no leader. Steer the hawk into them.
 - **Decision tree.** Two kinds of point, parted by yes or no questions, each a straight line. On the drinks pattern it gives up, until it is told to ask a question that looks useless.
-- **One neuron.** A straight line, nudged by each point it has wrong. On the tree's own points: ten nudges for the slant that took the tree 17 questions, and never an answer for the drinks pattern the tree solved in three.
+- **Dividing line.** One straight line between two kinds of point, nudged by each point it has wrong: a perceptron, one neuron by itself. On the tree's own points: ten nudges for the slant that took the tree 17 questions, and never an answer for the drinks pattern the tree solved in three.
 
 About 29 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
-![Decision tree](assets/tree-iced.png) ![One neuron](assets/neuron-slope.png)
+![Decision tree](assets/tree-iced.png) ![Dividing line](assets/neuron-slope.png)
 
 ## What is checked
 
@@ -28,7 +28,7 @@ About 29 more rooms are planned (`docs/03-lab-plan.md`).
 - **The Chaos game.** Driven with the joystick, its picture equals `sims/chaos_model.py`'s dot for dot at five settings, and after a corner is moved and after RESET (`tests/test_chaos.py`).
 - **K-Means Stepper and the Flock.** The same way: after every step, and after every frame, the cartridge's state and picture equal the model's (`tests/test_kmeans.py`, `tests/test_flock.py`).
 - **Decision tree.** Each question asked by joystick: after every one the picture equals `sims/tree_model.py`'s dot for dot, and at the end so do both scores, on all four sets (`tests/test_tree.py`).
-- **One neuron.** Each nudge by joystick: after every one the weights, the counts and the picture equal `sims/neuron_model.py`'s, with the line learned, placed by hand, and never learned on the drinks pattern (`tests/test_neuron.py`).
+- **Dividing line.** Each nudge by joystick: after every one the weights, the counts and the picture equal `sims/neuron_model.py`'s, with the line learned, placed by hand, and never learned on the drinks pattern (`tests/test_neuron.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.

@@ -197,6 +197,12 @@ A textbook tree takes the best split whatever it gains. On 32 points that hides 
 
 The cost: on the slanted set, cutting in halves gives a comb of 17 lines where the plan promised a staircase.
 
+## 29. The neuron's room is called Dividing line
+
+**Status:** Accepted, 2026-11-29. Michael, the day it was built as One neuron: "'One neuron' I think will confuse people. It looks more like linear regression, which is confusing, but 'neuron' feels like a neural network or something."
+
+The room is named for what is on screen: a line between two kinds of point. The name was chosen here, and is his to change. `rooms/dividing-line.md` has the reasoning. A rule for later rooms follows from it: name a room for what the player sees and does, and put the technical word in the help page or the document.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

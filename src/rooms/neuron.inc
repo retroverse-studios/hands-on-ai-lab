@@ -1,6 +1,7 @@
-; One neuron: two kinds of point and one straight line. Each point it has
-; wrong nudges the line: Rosenblatt's perceptron rule.
-; docs/rooms/one-neuron.md is the specification; sims/neuron_model.py the
+; Dividing line: two kinds of point and one straight line between them.
+; Each point it has wrong nudges the line: Rosenblatt's perceptron rule, so
+; the room is one neuron, and the names in this file say so.
+; docs/rooms/dividing-line.md is the specification; sims/neuron_model.py the
 ; model this must match. Every number is 16 bits, signed.
 ;
 ; A set's data, at (OP): 32 columns, then 32 rows. Both are even, and a

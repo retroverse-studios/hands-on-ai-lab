@@ -50,7 +50,7 @@ After it is built, a text page prints the tree as its questions, which is the po
 
 Knobs: DEPTH, the fewest points a region may hold, and which set.
 
-**Its moment:** the diagonal set. The staircase needs a dozen questions and is still rough, where One neuron draws the line at once. Then Iced or hot, where the tree wins and the neuron loses. No method is best everywhere, which is Technique Picker's lesson without the reading.
+**Its moment:** the diagonal set. The staircase needs a dozen questions and is still rough, where Dividing line (then called One neuron) draws the line at once. Then Iced or hot, where the tree wins and the neuron loses. No method is best everywhere, which is Technique Picker's lesson without the reading.
 
 ## K-means: yes, it steps
 

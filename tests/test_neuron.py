@@ -1,4 +1,4 @@
-"""Check the One neuron room in the cycle-exact 6507 (kit/tools/vcs.py).
+"""Check the Dividing line room in the cycle-exact 6507 (kit/tools/vcs.py).
 
     python3 tests/test_neuron.py
 
@@ -95,7 +95,7 @@ def main():
     lab.press(fire=True)
     lab.frames(60)
     r.results.append((lab.z("room") == 6 and lab.z("OROOM") == 0,
-                      "the menu's sixth room opens One neuron's help page"))
+                      "the menu's sixth room opens Dividing line's help page"))
     r.press(fire=True)
 
     r.stepped(nm.Neuron("CLUMPS"), "CLUMPS")

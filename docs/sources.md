@@ -24,7 +24,7 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 
 | Decision tree: CLUMPS takes 1 question; ICED 0 questions and 16 of 32 right when told to stop, 3 questions and 32 right when told to ask; SLOPE 1 question for 27, 17 for 32; NOISY at depth 1 gets 27 right and 27 fresh, at depth 5 gets 32 right and 17 fresh. The cartridge's picture equals the model's after every question. Trying one question takes at most 2,467 cycles | `tests/test_tree.py`, `sims/tree_model.py`'s own checks and `make run`, run 2026-11-29 |
 
-| One neuron: CLUMPS is learned in 3 nudges and SLOPE in 10; ICED is never learned, best 10 wrong of 32 after 2,000 nudges, and the best of the 1,056 lines the knobs can make has 8 wrong; the largest sum met is under 11,197. On the cartridge every nudge equals the model's, at about 3.2 nudges a second | `tests/test_neuron.py`, `sims/neuron_model.py`'s own checks and `make run`, run 2026-11-29 |
+| Dividing line: CLUMPS is learned in 3 nudges and SLOPE in 10; ICED is never learned, best 10 wrong of 32 after 2,000 nudges, and the best of the 1,056 lines the knobs can make has 8 wrong; the largest sum met is under 11,197. On the cartridge every nudge equals the model's, at about 3.2 nudges a second | `tests/test_neuron.py`, `sims/neuron_model.py`'s own checks and `make run`, run 2026-11-29 |
 
 | K-Means Stepper: from the toy's 60 points and starts, the cartridge converges to groups of 28, 20, 12 from start A and 18, 30, 12 from B, 10 points apart, with distances 6.15 and 6.27 (the toy: 6.18 and 6.26). Flock: bird for bird equal to the model through 2,300 turns; each bird moves 9 times a second | `tests/test_kmeans.py`, `tests/test_flock.py`, and the two models' own checks, run 2026-11-29 |
 

@@ -41,7 +41,7 @@ SsTV    .byte "   1", "   2", "   3", "   4", "   5"
         .byte "STOP", " ASK"
         .byte "  NO", " YES"
 
-; One neuron's. 0-2: the counts. 3-5: what it is doing. 6, 7: two knobs' names.
+; Dividing line's. 0-2: the counts. 3-5: what it is doing. 6, 7: two knobs' names.
 ; It borrows the Decision tree's set names, AUTO, NO and YES, and the knob line's ends.
 SsN0    .byte "NUDGES"
 SsN1    .byte "WRONG "

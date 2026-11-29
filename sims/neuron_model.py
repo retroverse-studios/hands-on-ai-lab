@@ -1,8 +1,9 @@
-"""One neuron: the reference model, in whole numbers.
+"""Dividing line: the reference model, in whole numbers.
 
     python3 sims/neuron_model.py
 
-Two kinds of point and one straight line. The neuron says "box" for a point
+Two kinds of point and one straight line between them. The room is one
+neuron, a perceptron. The neuron says "box" for a point
 on one side of the line and "plus" for the other. Each time it is shown a
 point it has wrong, the line is nudged towards getting it right: Rosenblatt's
 perceptron rule. The points are the Decision tree's four sets, so the two

@@ -1,4 +1,4 @@
-; One neuron's variables.
+; Dividing line's variables. The room is one neuron, and its names here say so.
 OW1     ds 2                    ; the three weights, 16 bits, signed: the column's,
 OW2     ds 2                    ; the row's,
 OC      ds 2                    ; and the constant. (These six are copied as a block.)

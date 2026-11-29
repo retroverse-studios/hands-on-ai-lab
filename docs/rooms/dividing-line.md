@@ -1,16 +1,24 @@
-# One neuron: room specification
+# Dividing line: room specification
 
-**Status, 2026-11-29:** built, in early build 0.5. The plan's One neuron room (`03-lab-plan.md`), on the Decision tree's four sets of points so the two rooms can be played against each other. The model is `sims/neuron_model.py`.
+**Status, 2026-11-29:** built, in early build 0.5. The room `03-lab-plan.md` planned as One neuron, renamed (see The name, below), on the Decision tree's four sets of points so the two rooms can be played against each other. The model is `sims/neuron_model.py`.
 
 ## The one thing it teaches
 
-**A neuron is a straight line, and it learns by being nudged.** It is shown a point. If the point is on the wrong side, the line moves a little towards getting it right. Nothing else happens. That is Rosenblatt's perceptron rule of 1958, and it is enough for anything one line can part and useless for anything it cannot.
+**One neuron is a straight line that parts two kinds of point, and it learns by being nudged.** It is shown a point. If the point is on the wrong side, the line moves a little towards getting it right. Nothing else happens. That is Rosenblatt's perceptron rule of 1958, and it is enough for anything one line can part and useless for anything it cannot.
 
 ## The "wait, what?" moment
 
 > Set SET to SLOPE and AUTO to YES. The line starts level, with 9 points wrong. A white dot lands on a point it has wrong, the line swings, and the count changes. After ten nudges it says LEARNED, WRONG 0, and the line lies along the slant. Next door, the Decision tree took 17 questions to part the same 32 points. Now set SET to ICED. The line swings and swings and never settles. After 80 nudges BEST is still 10. Take the stick and try it yourself with TILT and SLIDE: of the 1,056 lines the knobs can make, the best has 8 wrong. Next door, the tree gets all 32 with three questions.
 
 Neither room wins. The tree is clumsy on a slant and the neuron is helpless on the drinks pattern, and they are looking at the same points.
+
+## The name
+
+Michael, 2026-11-29: "'One neuron' I think will confuse people. It looks more like linear regression, which is confusing, but 'neuron' feels like a neural network or something."
+
+Both halves are fair. A line among points looks like a line of best fit, and this is the opposite job: the line runs between the points, not through them. And "neuron" promises a network, which is Iced or hot. So the room is named for what the player sees. The help page says which side each kind belongs on. The word neuron stays in this document, in the source and on the landing page's card, since that is what the line is.
+
+A Best fit room is planned (`05-ai-toys.md`). When it is built the two should be told apart on their help pages: that one's line goes through the points, this one's between them.
 
 ## The screen
 

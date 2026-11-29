@@ -8,7 +8,7 @@ chaos_tables.inc  DefX, DefY: the Chaos game's starting corners for 3, 4 and
 kmeans_tables.inc  the K-Means Stepper's 60 points and its starting centres,
             from sims/kmeans_model.py.
 tree_tables.inc  the Decision tree's four sets of points, from sims/tree_model.py.
-neuron_tables.inc  the same four sets for One neuron, and TILT's 32 directions.
+neuron_tables.inc  the same four sets for Dividing line, and TILT's 32 directions.
 starts.inc  StartLo, StartHi: the 16 starts' seeds, the same as
             sims/nn_model.py's SEEDS[0:16], so start 3 is the same network
             on the console and in the model.

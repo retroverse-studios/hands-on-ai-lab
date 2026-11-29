@@ -16,7 +16,7 @@ SL_KMEANS       = 4             ; the K-Means Stepper
 SL_DATA         = 5             ; shared data: the network's two tables, every room's help page
 SL_FLOCK        = 6             ; the Flock
 SL_TREE         = 7             ; the Decision tree
-SL_NEURON       = 8             ; One neuron
+SL_NEURON       = 8             ; Dividing line: one neuron
 
         include "kit_defs.inc"
 
@@ -117,11 +117,11 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         include "rooms/tree.inc"
         ECHO "slice 7, Decision tree:", [$F800 - *]d, "bytes free"
 
-; Slice 8: One neuron.
+; Slice 8: Dividing line.
         org SL_NEURON * $800
         rorg $F000
         include "rooms/neuron.inc"
-        ECHO "slice 8, One neuron:", [$F800 - *]d, "bytes free"
+        ECHO "slice 8, Dividing line:", [$F800 - *]d, "bytes free"
 
 ; Slices 9 to 62: empty, for the rooms to come.
         org 9 * $800

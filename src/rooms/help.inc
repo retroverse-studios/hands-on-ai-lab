@@ -57,10 +57,10 @@ HelpTree
 
 HelpNeuron
         .byte 0, 16, 24, 32, 48, 56, 72
-        .byte "      ONE NEURON        "
-        .byte "TWO KINDS OF POINT AND  "
-        .byte "ONE STRAIGHT LINE. EACH "
-        .byte "MISTAKE NUDGES THE LINE "
+        .byte "     DIVIDING LINE      "
+        .byte "ONE LINE PARTS PLUSES   "
+        .byte "FROM BOXES. A POINT ON  "
+        .byte "THE WRONG SIDE NUDGES IT"
         .byte "OR PLACE IT YOURSELF    "
         .byte "WITH TILT AND SLIDE     "
         .byte "FIRE TO START           "
