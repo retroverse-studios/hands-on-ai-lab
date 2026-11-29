@@ -203,6 +203,18 @@ The cost: on the slanted set, cutting in halves gives a comb of 17 lines where t
 
 The room is named for what is on screen: a line between two kinds of point. The name was chosen here, and is his to change. `rooms/dividing-line.md` has the reasoning. A rule for later rooms follows from it: name a room for what the player sees and does, and put the technical word in the help page or the document.
 
+## 30. Life is 96 by 64, worked out a row at a time from the room's own slice
+
+**Status:** Accepted, 2026-11-29. Michael: "Add the simple high res version of game of life (well, same resolution as the current games appear), have some starting seed and allow seeding using joystick."
+
+Three choices follow from the kit as it is:
+
+- **96 by 64, with the lab's two text lines under it.** B3/S23's 96 by 80 fills the picture and has a status line of its own above; the kit's picture is the whole screen.
+- **The engine is in the room's slice, and the picture comes to it a row at a time.** B3/S23's engine sits in ROM that stays in reach of the grid. Here that is the fixed slice, which had 313 bytes free. `GetRow` and `PutRow` took 142 of them and serve any room that wants the picture's bits. The engine keeps no sums between rows, because a room has 86 bytes.
+- **Its controls are its own.** The stick has to move a cursor, so there is no knob line. Fire pauses; paused, a tap flips a cell and fire held still runs, as on B3/S23. RESET steps through the seeds, since SELECT is the menu's.
+
+`rooms/life.md` has the rest. The rule knob the landing page promised is not in this build.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

@@ -8,6 +8,7 @@ chaos_tables.inc  DefX, DefY: the Chaos game's starting corners for 3, 4 and
 kmeans_tables.inc  the K-Means Stepper's 60 points and its starting centres,
             from sims/kmeans_model.py.
 tree_tables.inc  the Decision tree's four sets of points, from sims/tree_model.py.
+life_tables.inc  Life's seeds and their names, from sims/life_model.py.
 neuron_tables.inc  the same four sets for Dividing line, and TILT's 32 directions.
 starts.inc  StartLo, StartHi: the 16 starts' seeds, the same as
             sims/nn_model.py's SEEDS[0:16], so start 3 is the same network
@@ -20,6 +21,7 @@ import chaos_model  # noqa: E402
 import kmeans_model  # noqa: E402
 import tree_model  # noqa: E402
 import neuron_model  # noqa: E402
+import life_model  # noqa: E402
 
 
 def main(out):
@@ -68,6 +70,30 @@ def main(out):
         f.write("; The 32 directions of TILT, as the column's weight and the row's. Signed.\n")
         f.write("NeDirX  .byte " + ",".join(str(d[0] & 255) for d in nm.DIRS) + "\n")
         f.write("NeDirY  .byte " + ",".join(str(d[1] & 255) for d in nm.DIRS) + "\n")
+    lm = life_model
+    with open(os.path.join(out, "life_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/life_model.py. Do not edit.\n")
+        f.write(f"L_SEEDS = {len(lm.SEEDS)}\n")
+        f.write(f"L_SOUP_N = {lm.NAMES.index('SOUP')}\n")
+        f.write(f"L_SOUP_SEED = ${lm.SOUP_SEED:04X}\n")
+        lists = [f"LfPat{i}" if cells else "LfNone" for i, (_, cells) in enumerate(lm.SEEDS)]
+        f.write("LfPatLo .byte " + ",".join("<" + n for n in lists) + "\n")
+        f.write("LfPatHi .byte " + ",".join(">" + n for n in lists) + "\n")
+        f.write("LfNameLo .byte " + ",".join(f"<(LfNames+{12 * i})" for i in range(len(lm.SEEDS))) + "\n")
+        f.write("LfNameHi .byte " + ",".join(f">(LfNames+{12 * i})" for i in range(len(lm.SEEDS))) + "\n")
+        f.write("LfNames\n")
+        for name in lm.NAMES:
+            assert len(name) <= 12
+            f.write(f'        .byte "{name:12s}"\n')
+        f.write("; A seed's cells: column, row, and $FF to end.\n")
+        for i, (name, cells) in enumerate(lm.SEEDS):
+            if cells:
+                assert len(cells) < 127 and all(0 <= x < lm.W and 0 <= y < lm.H for x, y in cells)
+                f.write(f"LfPat{i}                  ; {name}\n")
+                for k in range(0, len(cells), 8):
+                    f.write("        .byte " + ",".join(f"{x},{y}" for x, y in cells[k:k + 8]) + "\n")
+                f.write("        .byte $FF\n")
+        f.write("LfNone  .byte $FF\n")
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")

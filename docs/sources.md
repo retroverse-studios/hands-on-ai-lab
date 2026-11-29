@@ -24,6 +24,8 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 
 | Decision tree: CLUMPS takes 1 question; ICED 0 questions and 16 of 32 right when told to stop, 3 questions and 32 right when told to ask; SLOPE 1 question for 27, 17 for 32; NOISY at depth 1 gets 27 right and 27 fresh, at depth 5 gets 32 right and 17 fresh. The cartridge's picture equals the model's after every question. Trying one question takes at most 2,467 cycles | `tests/test_tree.py`, `sims/tree_model.py`'s own checks and `make run`, run 2026-11-29 |
 
+| Life: the grid equals the model's on each of 2,011 frames checked, for every seed and for cells drawn by joystick. Generations a second: glider 9.8, acorn 8.7, R-pentomino 7.0, gun 6.5, a quarter-full grid 1.3. A byte of new cells takes 210 cycles. In the model: the glider is back where it began after 768 generations; DIEHARD has 2 cells at generation 129 and none at 130; the R-pentomino has 121 cells after 100; the gun has made one glider after 30 | `tests/test_life.py`, `sims/life_model.py`'s own checks and `make run`, run 2026-11-29 |
+
 | Dividing line: CLUMPS is learned in 3 nudges and SLOPE in 10; ICED is never learned, best 10 wrong of 32 after 2,000 nudges, and the best of the 1,056 lines the knobs can make has 8 wrong; the largest sum met is under 11,197. On the cartridge every nudge equals the model's, at about 3.2 nudges a second | `tests/test_neuron.py`, `sims/neuron_model.py`'s own checks and `make run`, run 2026-11-29 |
 
 | K-Means Stepper: from the toy's 60 points and starts, the cartridge converges to groups of 28, 20, 12 from start A and 18, 30, 12 from B, 10 points apart, with distances 6.15 and 6.27 (the toy: 6.18 and 6.26). Flock: bird for bird equal to the model through 2,300 turns; each bird moves 9 times a second | `tests/test_kmeans.py`, `tests/test_flock.py`, and the two models' own checks, run 2026-11-29 |
@@ -53,6 +55,7 @@ Every one of these should be checked before it is published.
 - Shannon generated near-English text from counts of which letter follows which.
 - The chaos game on a triangle draws a Sierpinski triangle.
 - The Cray-1 and the Atari 2600 arrived within a year or so of each other.
+- That the R-pentomino takes 1,103 generations to settle on an open plane, that Gosper's gun makes a glider every 30, and that DIEHARD dies at 130. The last two are also checked by `sims/life_model.py`; the first is not, since this grid wraps.
 - Rosenblatt's perceptron and its learning rule date from 1958. That the rule always finishes when a line can part the points, and that the weights stay bounded when none can, are theorems recalled and not checked here; `sims/neuron_model.py` checks the sizes for these four sets only.
 - Minsky and Papert showed in 1969 that one neuron cannot learn XOR, and their book helped stall neural network research for over a decade.
 - A 2-2-1 network sometimes gets stuck on XOR when trained with real fractions.

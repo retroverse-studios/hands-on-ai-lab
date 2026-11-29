@@ -2,12 +2,13 @@
 ; four to a page. A name is 22 characters. NITEMS, in main.asm, says how many.
 
 MenuTitle .byte "    HANDS-ON AI LAB     "
-ItemLo  .byte <I0, <I1, <I2, <I3, <I4, <I5
-ItemHi  .byte >I0, >I1, >I2, >I3, >I4, >I5
-MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK, ROOM_TREE, ROOM_NEURON
+ItemLo  .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6
+ItemHi  .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6
+MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK, ROOM_TREE, ROOM_NEURON, ROOM_LIFE
 I0      .byte "ICED OR HOT           "
 I1      .byte "CHAOS GAME            "
 I2      .byte "K-MEANS STEPPER       "
 I3      .byte "FLOCK                 "
 I4      .byte "DECISION TREE         "
 I5      .byte "DIVIDING LINE         "
+I6      .byte "LIFE                  "

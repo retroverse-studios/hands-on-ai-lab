@@ -18,14 +18,14 @@ Four rooms of about 35 are built: Iced or hot, Chaos game, K-Means Stepper, Floc
 | Room data in the cartridge's RAM | A room has 86 bytes of its own. Life's grid, MENACE's matchboxes, K-means with your own points and a bigger flock all need the 32K the cartridge has, and a way for a room to reach it |
 | Sound | There is none yet |
 | Paddles, SaveKey, AtariVox | Accepted in decision 13, not started |
-| The data slice | 97 bytes left, after six help pages and two rooms' strings. The next room's help page is 175 bytes, so it needs a second data slice and a `HelpStep` that can find it |
+| The data slice | 297 bytes left, after seven help pages: room for one more. The rooms' strings moved to a slice of their own. After that it needs a second data slice and a `HelpStep` that can find it |
 | The three real cartridges | The ROM has only run in emulators. `tests/3e/HARDWARE.md` is still to do |
 
 **A suggested order for the rooms:**
 
 1. **Decision tree.** Built, in build 0.5: `rooms/decision-tree.md`.
 2. **Dividing line**, planned as One neuron. Built, in build 0.5: `rooms/dividing-line.md`. The Perceptron's second mode is still to do.
-3. **Life.** B3/S23's engines exist. It needs the RAM work above.
+3. **Life.** Built: `rooms/life.md`. It did not need the RAM work: it fetches and stores a row at a time.
 4. **Mandelbrot with its shortcuts.**
 5. **The quick AI Toys with a dial:** Threshold dial, Ball on a slope, Squares, Mean vs median, Datasaurus.
 6. **Nearly English, then the Tiny transformer.** The transformer's arithmetic has to be written in whole numbers first, as the network's was.

@@ -9,7 +9,7 @@ GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc src/maths/*.inc src/rooms/*.inc $(KIT)/src/*.inc)
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/nn_tables.inc
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/life_tables.inc $(GEN)/nn_tables.inc
 
 all: $(ROM)
 
@@ -24,7 +24,7 @@ $(GEN)/squares.inc: $(KIT)/tools/make_squares.py
 	@mkdir -p $(GEN)
 	$(PY) $(KIT)/tools/make_squares.py $@
 # This cartridge's.
-$(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc: tools/make_tables.py sims/nn_model.py sims/chaos_model.py sims/kmeans_model.py sims/tree_model.py sims/neuron_model.py
+$(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/life_tables.inc: tools/make_tables.py sims/nn_model.py sims/chaos_model.py sims/kmeans_model.py sims/tree_model.py sims/neuron_model.py sims/life_model.py
 	@mkdir -p $(GEN)
 	$(PY) tools/make_tables.py $(GEN)
 $(GEN)/nn_tables.inc: sims/nn_model.py
@@ -46,6 +46,7 @@ test: $(ROM)
 	$(PY) tests/test_flock.py
 	$(PY) tests/test_tree.py
 	$(PY) tests/test_neuron.py
+	$(PY) tests/test_life.py
 	$(PY) $(KIT)/tests/test_mul.py
 	sh $(KIT)/tests/3e/run.sh
 
@@ -55,8 +56,8 @@ release: $(ROM)
 
 # Frame by frame in the 6507 model, with the longest time of each unit of work:
 #   make run ARGS="--frames 900 down@15 fire@60 fire@120"
-WATCH := MenuLine@0,IcedUnit@2,IcedText@2,NetHid@2,NetOut@2,NetUpdHid@2,NetUpdOut@2,CellDone@2,ChaosText@3,ChaosFrame@3,Dot@3,ClearStep@3,KmUnit@4,KmText@4,KmInput@4,FLook@6,FSteer@6,FCount@6,FlockMake@6,FlockText@6,FlockFrame@6,TrUnit@7,TrText@7,TrInput@7,OnUnit@8,OnText@8,OnInput@8,DrawStr,DrawCell,HelpStep,Plot,ClearCol,SetCursor
+WATCH := MenuLine@0,IcedUnit@2,IcedText@2,NetHid@2,NetOut@2,NetUpdHid@2,NetUpdOut@2,CellDone@2,ChaosText@3,ChaosFrame@3,Dot@3,ClearStep@3,KmUnit@4,KmText@4,KmInput@4,FLook@6,FSteer@6,FCount@6,FlockMake@6,FlockText@6,FlockFrame@6,TrUnit@7,TrText@7,TrInput@7,OnUnit@8,OnText@8,OnInput@8,LfUnit@9,LfText@9,LfInput@9,GetRow,PutRow,DrawStr,DrawCell,HelpStep,Plot,ClearCol,SetCursor
 run: $(ROM)
-	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) --split IcedUnit:kk --split KmUnit:X --split TrUnit:X --split OnUnit:X $(ARGS)
+	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) --split IcedUnit:kk --split KmUnit:X --split TrUnit:X --split OnUnit:X --split LfUnit:X $(ARGS)
 
 .PHONY: all test release run
