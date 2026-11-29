@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-ai.retroverse.studio/assets/art/hero-c.jpg">
 <meta property="og:url" content="https://hands-on-ai.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Machines that learn, on an Atari 2600. Seven rooms so far, each one idea about AI you can play with. The console does every sum.">
+<meta name="description" content="Machines that learn, on an Atari 2600. Eight rooms so far, each one idea about AI you can play with. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a040'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, in the manner of The Deep Six
@@ -140,7 +140,7 @@ footer p { max-width: 48rem; }
   <div class="screens">
     <figure><img src="assets/sure.png" width="640" height="424" alt="Iced or hot: a shaded map with two opposite corners lit, and SURE AFTER 197 EPOCHS"><figcaption>A network, learned</figcaption></figure>
     <figure><img src="assets/chaos.png" width="640" height="424" alt="The Chaos game: a triangle made of triangles, in dots"><figcaption>Order from dice</figcaption></figure>
-    <figure><img src="assets/kmeans-converged.png" width="640" height="424" alt="K-Means Stepper: three star-shaped groups and the word CONVERGED"><figcaption>A confident answer</figcaption></figure>
+    <figure><img src="assets/kmeans-converged.png" width="640" height="424" alt="K-Means Stepper: three groups marked with pluses, boxes and crosses, and the word CONVERGED"><figcaption>A confident answer</figcaption></figure>
     <figure><img src="assets/flock.png" width="640" height="424" alt="The Flock: twelve small marks flying together"><figcaption>Nobody leading</figcaption></figure>
   </div>
 </section>
@@ -150,7 +150,7 @@ footer p { max-width: 48rem; }
   <p>Hands-on AI Lab is a set of rooms for the Atari 2600. Each room is one idea about artificial intelligence, cut down until a console with 128 bytes of memory can run it, and given knobs so you can change it and see what happens. A neural network trains while you watch. A flock forms with nobody in charge. A sorting machine gives two confident answers to one question. A tree of questions gives up, until it is told to ask anyway.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>7 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>8 rooms so far</small></a>
     <a class="btn" href="downloads/hands-on-ai-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on AI Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. Space runs and pauses; while a room is paused, left and right choose a knob and up and down change it. Life is the exception: paused, the arrows move a cursor, a tap of Space flips a cell, and Space held down runs it. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. Space runs and pauses; while a room is paused, left and right choose a knob and up and down change it. Life is the exception: paused, the arrows move a cursor, a tap of Space flips a cell, and Space held down runs it. In Datasaurus, left and right change the set. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Seven are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Eight are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -187,11 +187,11 @@ footer p { max-width: 48rem; }
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 3</span><span class="b-no">3</span>
         <span class="b-title">K-Means</span><span class="b-tag">Two starts, two truths</span><span class="b-rules"></span>
-        <img src="assets/kmeans-assign.png" alt="Lines from sixty points to three centres"></span>
+        <img src="assets/kmeans-assign.png" alt="Sixty points, each marked with a plus, a box or a cross for its group"></span>
       <div class="no">03 &middot; Playable</div>
       <h3>K-Means Stepper</h3>
       <div class="where">Machines that learn &middot; from AI Toys</div>
-      <p><b>Sixty points sorted into groups, a step at a time.</b> From start A it converges. From start B it converges too, and ten of the sixty points have changed sides. It is as sure of one answer as the other.</p>
+      <p><b>Sixty points sorted into groups, a step at a time.</b> From start A it converges. From start B it converges too, and ten of the sixty points have changed sides. It is as sure of one answer as the other. Five sets of points, or place your own, and the centres too.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 4</span><span class="b-no">4</span>
@@ -229,8 +229,17 @@ footer p { max-width: 48rem; }
       <div class="where">Simple rules, lifelike results</div>
       <p><b>One rule about a cell and its eight neighbours.</b> Conway's Game of Life on 6,144 cells, after <a href="https://retroverse-studios.github.io/b3s23/">B3/S23</a>. Seven seeds to start from: a glider, a gun that fires them, seven cells that die out at generation 130. Pause it and draw your own with the stick.</p>
     </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 8</span><span class="b-no">8</span>
+        <span class="b-title">Datasaurus</span><span class="b-tag">Same numbers, different animal</span><span class="b-rules"></span>
+        <img src="assets/datasaurus-dino.png" alt="A dinosaur drawn in dots over three lines of statistics"></span>
+      <div class="no">08 &middot; Playable</div>
+      <h3>Datasaurus</h3>
+      <div class="where">Data and doubt &middot; from AI Toys</div>
+      <p><b>Thirteen sets of points with the same mean, spread and correlation.</b> One is a dinosaur, one a star, one a bullseye. The console adds each set up from nothing, 142 points at a time, and gets the same five numbers every time.</p>
+    </li>
     <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">8</span>
+      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">9</span>
         <span class="b-title">Tiny GPT</span><span class="b-rules"></span><span class="b-window">Coming soon</span></span>
       <div class="no">Later</div>
       <h3>Tiny transformer</h3>
@@ -243,7 +252,7 @@ footer p { max-width: 48rem; }
   <div class="themes">
     <div><b>Machines that learn</b>Perceptron: approved or rejected &middot; the drink mixer &middot; Matchboxes: hexapawn and MENACE &middot; Mouse in a maze &middot; Memory that repairs &middot; Ball on a slope &middot; Squares &middot; Twenty questions</div>
     <div><b>Simple rules, lifelike results</b>Langton's ant &middot; One-line worlds &middot; Wires and brains &middot; Breeding</div>
-    <div><b>Data and doubt</b>Threshold dial &middot; Datasaurus &middot; Mean vs median &middot; Rigged exam</div>
+    <div><b>Data and doubt</b>Threshold dial &middot; Mean vs median &middot; Rigged exam</div>
     <div><b>Chance and belief</b>Darts for pi &middot; Peg board &middot; Random walkers &middot; Biased coin &middot; Twelve steps</div>
     <div><b>Search and shape</b>Mandelbrot and Julia &middot; Shortest route</div>
     <div><b>Words</b>Nearly English &middot; Next word &middot; Good or bad &middot; Real or fake &middot; Tokens &middot; ELIZA</div>

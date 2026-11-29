@@ -215,6 +215,29 @@ Three choices follow from the kit as it is:
 
 `rooms/life.md` has the rest. The rule knob the landing page promised is not in this build.
 
+## 31. K-means gets sets, placing and marks, and rooms get the cartridge's RAM
+
+**Status:** Accepted, 2026-11-29. Michael asked to see the centres move, to place the centres and the data points with the stick, for a few data sets with obvious groups, and for a colour for each group. Then: "Okay to increase memory if needed, add a Superchip or something, anything except ARM", and "different dot, plus, box works, save drawing a line from the centre to each point, so we see the centre and the clusters."
+
+- **No chip was added.** The 3E cartridge already carries up to 32K of RAM, and the picture used 1K. What was missing was a way for a room to reach the rest. `RamRd`, `RamWr` and `FarRd`, 52 bytes of the fixed slice, read and write a byte of a second RAM bank and read a byte of another slice.
+- **A room may be two slices.** K-means outgrew 2K. Its text and its placing went to a second slice, called through `KmFar`, 17 bytes of the fixed slice.
+- **A mark for each group, and no spokes.** One colour is all the picture has, so a group has a shape. The spokes went at Michael's word.
+- **The toy's data is one set of five**, with the toy's starts for all of them, and OWN for points and centres the player places.
+
+The cost is the fixed slice: 101 bytes left of 2K. The next thing that wants a routine there will have to move something out of it first, or the kit will have to make room.
+
+`rooms/k-means-stepper.md` has the room.
+
+## 32. Datasaurus is a room, on the toy's own figures
+
+**Status:** Accepted, 2026-11-29. Michael asked whether the Datasaurus Dozen was worth a room of its own, and said yes to the order: the RAM, then K-means, then this.
+
+- **The figures are the toy's, two bytes a coordinate.** One byte would have fitted in two slices where this takes five, and the spreads then differ between sets in the last digit. The room's point is that the numbers are the same without anyone arranging it, so the data is not rounded and not nudged.
+- **The console works the numbers out, and blanks them first.** Five sums as the points are drawn, then twenty steps of 48-bit arithmetic. The numbers go blank when a set is chosen, so that their coming back is seen.
+- **One decimal place**, as the toy shows, for the reason the toy gives: at two the sets differ.
+
+The fixed slice is now at 94 bytes free, and each new room takes 7 of them for its place in the kit's tables. `rooms/datasaurus.md` has the room.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

@@ -2,8 +2,8 @@
 ; draws them. A page is seven rows (the picture row of each line), then
 ; seven lines of 24 characters. Page numbers are the HELP_ constants in main.asm.
 
-HelpLo  .byte <HelpIced, <HelpChaos, <HelpKmeans, <HelpFlock, <HelpTree, <HelpNeuron, <HelpLife
-HelpHi  .byte >HelpIced, >HelpChaos, >HelpKmeans, >HelpFlock, >HelpTree, >HelpNeuron, >HelpLife
+HelpLo  .byte <HelpIced, <HelpChaos, <HelpKmeans, <HelpFlock, <HelpTree, <HelpNeuron, <HelpLife, <HelpDsaur
+HelpHi  .byte >HelpIced, >HelpChaos, >HelpKmeans, >HelpFlock, >HelpTree, >HelpNeuron, >HelpLife, >HelpDsaur
 
 HelpIced
         .byte 0, 16, 24, 32, 48, 56, 72
@@ -26,13 +26,13 @@ HelpChaos
         .byte "FIRE TO START           "
 
 HelpKmeans
-        .byte 0, 16, 24, 32, 40, 56, 72
+        .byte 0, 16, 24, 32, 48, 56, 72
         .byte "    K-MEANS STEPPER     "
-        .byte "60 SUPPORT TICKETS AS   "
-        .byte "DOTS. SIMILAR ONES SIT  "
-        .byte "CLOSE. THE MACHINE WILL "
-        .byte "SORT THEM INTO K GROUPS "
+        .byte "DOTS THAT SIT CLOSE ARE "
+        .byte "ALIKE. THE MACHINE SORTS"
+        .byte "THEM INTO K GROUPS      "
         .byte "ARE THE GROUPS REAL?    "
+        .byte "SET OWN: PLACE YOUR OWN "
         .byte "FIRE TO START           "
 
 HelpFlock
@@ -73,4 +73,14 @@ HelpLife
         .byte "WITH 2 OR 3. ELSE: DEAD "
         .byte "FIRE PAUSES. THEN THE   "
         .byte "STICK AND FIRE DRAW     "
+        .byte "FIRE TO START           "
+
+HelpDsaur
+        .byte 0, 16, 24, 32, 48, 56, 72
+        .byte "       DATASAURUS       "
+        .byte "142 POINTS. THE CONSOLE "
+        .byte "ADDS THEM UP: THE MEANS,"
+        .byte "THE SPREADS, AND R      "
+        .byte "LEFT OR RIGHT: 12 MORE  "
+        .byte "SETS. WATCH THE NUMBERS "
         .byte "FIRE TO START           "

@@ -17,6 +17,7 @@ Four rooms of about 35 are built: Iced or hot, Chaos game, K-Means Stepper, Floc
 | A menu with pages or themes | The menu is one screen of eight lines and holds four rooms. A fifth needs it |
 | Room data in the cartridge's RAM | A room has 86 bytes of its own. Life's grid, MENACE's matchboxes, K-means with your own points and a bigger flock all need the 32K the cartridge has, and a way for a room to reach it |
 | Sound | There is none yet |
+| Room data in the cartridge's RAM | Done for this cartridge, 2026-11-29: `RamRd` and `RamWr` in `cart_fixed.inc` reach a second RAM bank a byte at a time, `FarRd` reads another slice, and `KmFar` lets one room run from two slices. They belong in the kit. The fixed slice has 101 bytes left |
 | Paddles, SaveKey, AtariVox | Accepted in decision 13, not started |
 | The data slice | 297 bytes left, after seven help pages: room for one more. The rooms' strings moved to a slice of their own. After that it needs a second data slice and a `HelpStep` that can find it |
 | The three real cartridges | The ROM has only run in emulators. `tests/3e/HARDWARE.md` is still to do |

@@ -104,3 +104,60 @@ PutRow  lda #RAM_PIC
         lda curslice
         sta $3F
         rts
+
+; The rooms' own RAM: bank 1 of the cartridge's, 1K in four pages. Only one
+; room runs at a time, so they share it.
+RAM_ROOM = 1
+
+; RamRd: A = byte Y of page X (0-3). Changes X and mw; the flags are not A's.
+        SUBROUTINE
+RamRd   txa
+        ora #$F0
+        sta mw+1
+        lda #0
+        sta mw
+        lda #RAM_ROOM
+        sta $3E
+        lda (mw),y
+        ldx curslice
+        stx $3F
+        rts
+
+; RamWr: byte Y of page X (0-3) = A. Changes X and mw. (A page starts at
+; $xx00, so the indexed write never crosses one.)
+        SUBROUTINE
+RamWr   pha
+        txa
+        ora #$F4
+        sta mw+1
+        lda #0
+        sta mw
+        lda #RAM_ROOM
+        sta $3E
+        pla
+        sta (mw),y
+        ldx curslice
+        stx $3F
+        rts
+
+; FarRd: A = the byte at (mw),Y in slice X: a room's data that will not fit
+; in its own slice. Changes X.
+        SUBROUTINE
+FarRd   stx $3F
+        lda (mw),y
+        ldx curslice
+        stx $3F
+        rts
+
+; KmFar: call entry X of the K-Means Stepper's second slice, and come back
+; to its first. curslice follows, so that the kit's routines return to
+; whichever slice called them.
+        SUBROUTINE
+KmFar   lda #SL_KM2
+        sta curslice
+        sta $3F
+        jsr Km2Go
+        lda #SL_KMEANS
+        sta curslice
+        sta $3F
+        rts

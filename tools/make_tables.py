@@ -5,9 +5,10 @@ font, the dither and the multiply's tables.
 
 chaos_tables.inc  DefX, DefY: the Chaos game's starting corners for 3, 4 and
             5 corners, one after another, from sims/chaos_model.py.
-kmeans_tables.inc  the K-Means Stepper's 60 points and its starting centres,
+kmeans_tables.inc  the K-Means Stepper's five sets of 60 points and its starting centres,
             from sims/kmeans_model.py.
 tree_tables.inc  the Decision tree's four sets of points, from sims/tree_model.py.
+datasaurus_*.inc  Datasaurus's thirteen sets, three a slice, their addresses and their names.
 life_tables.inc  Life's seeds and their names, from sims/life_model.py.
 neuron_tables.inc  the same four sets for Dividing line, and TILT's 32 directions.
 starts.inc  StartLo, StartHi: the 16 starts' seeds, the same as
@@ -22,6 +23,7 @@ import kmeans_model  # noqa: E402
 import tree_model  # noqa: E402
 import neuron_model  # noqa: E402
 import life_model  # noqa: E402
+import datasaurus_model  # noqa: E402
 
 
 def main(out):
@@ -33,16 +35,19 @@ def main(out):
     km = kmeans_model
     with open(os.path.join(out, "kmeans_tables.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/kmeans_model.py. Do not edit.\n")
-        f.write("; The 60 points, in the model's units.\n")
-        rows = (("KmPX", [p[0] for p in km.POINTS]), ("KmPY", [p[1] for p in km.POINTS]))
-        for name, vals in rows:
-            f.write(f"{name}\n")
-            for i in range(0, 60, 15):
-                f.write("        .byte " + ",".join(str(v) for v in vals[i:i + 15]) + "\n")
+        f.write("; A slice of its own: the room copies a set to RAM through FarRd.\n")
+        f.write("; Each set: its 60 points' places across, then down, in the model's units.\n")
+        for i, name in enumerate(km.SETS):
+            pts = km.POINTSETS[name]
+            assert len(pts) == 60
+            f.write(f"KdSet{i}                  ; {name}\n")
+            for vals in ([p[0] for p in pts], [p[1] for p in pts]):
+                for k in range(0, 60, 15):
+                    f.write("        .byte " + ",".join(str(v) for v in vals[k:k + 15]) + "\n")
         f.write("; The starting centres: for K 2, 3, 4, 5, starts A, B, C, K centres each.\n")
         cents = [c for k in (2, 3, 4, 5) for s_ in "ABC" for c in km.START[k][s_]]
-        f.write("KmStX   .byte " + ",".join(str(c[0]) for c in cents) + "\n")
-        f.write("KmStY   .byte " + ",".join(str(c[1]) for c in cents) + "\n")
+        f.write("KdStX   .byte " + ",".join(str(c[0]) for c in cents) + "\n")
+        f.write("KdStY   .byte " + ",".join(str(c[1]) for c in cents) + "\n")
     tm = tree_model
     with open(os.path.join(out, "tree_tables.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/tree_model.py. Do not edit.\n")
@@ -94,6 +99,30 @@ def main(out):
                     f.write("        .byte " + ",".join(f"{x},{y}" for x, y in cells[k:k + 8]) + "\n")
                 f.write("        .byte $FF\n")
         f.write("LfNone  .byte $FF\n")
+    dm = datasaurus_model
+    per = 3                                 # sets a slice: 568 bytes each
+    for k in range((len(dm.SETS) + per - 1) // per):
+        with open(os.path.join(out, f"datasaurus_{k}.inc"), "w") as f:
+            f.write("; made by tools/make_tables.py from data/datasaurus.txt. Do not edit.\n")
+            f.write("; A set: 142 low bytes of x in hundredths, 142 high bytes, then y the same.\n")
+            for i in range(k * per, min(len(dm.SETS), (k + 1) * per)):
+                name, pts = dm.SETS[i]
+                f.write(f"DdSet{i}                  ; {name}\n")
+                for vals in ([p[0] & 255 for p in pts], [p[0] >> 8 for p in pts],
+                             [p[1] & 255 for p in pts], [p[1] >> 8 for p in pts]):
+                    for j in range(0, dm.N, 24):
+                        f.write("        .byte " + ",".join(str(v) for v in vals[j:j + 24]) + "\n")
+    with open(os.path.join(out, "datasaurus_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py. Do not edit. Where each set's figures are.\n")
+        n = len(dm.SETS)
+        f.write("DsSetLo .byte " + ",".join(f"<DdSet{i}" for i in range(n)) + "\n")
+        f.write("DsSetHi .byte " + ",".join(f">DdSet{i}" for i in range(n)) + "\n")
+        f.write("DsSetSl .byte " + ",".join(f"SL_DS0+{i // per}" for i in range(n)) + "\n")
+    with open(os.path.join(out, "datasaurus_names.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py. Do not edit. The sets' names, ten characters each.\n")
+        for name, _ in dm.SETS:
+            assert len(name) <= 10
+            f.write(f'        .byte "{name:10s}"\n')
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")

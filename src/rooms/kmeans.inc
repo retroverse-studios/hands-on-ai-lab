@@ -1,21 +1,35 @@
-; K-Means Stepper: 60 points sorted into K groups, a step at a time.
-; From AI Toys' K-Means Stepper, with its points and starts.
+; K-Means Stepper: up to 60 points sorted into K groups, a step at a time.
+; From AI Toys' K-Means Stepper, with its points and starts, four more sets,
+; and points and centres the player can place.
 ; docs/rooms/k-means-stepper.md is the specification; sims/kmeans_model.py
 ; the model this must match.
+;
+; The room is two slices. This one steps and draws. kmeans2.inc has the text
+; and the placing, called through KmFar in the fixed slice.
 
 NPOINTS         = 60
+K_HIST          = 16            ; places a centre's track holds
+K_GRP           = 128           ; RAM page 0: where the groups are
+K_PY            = 64            ; and the points' places down
+K_HOLD          = 40            ; frames fire is held still, placing points, to finish
+K_DELAY         = 14            ; frames before a held stick repeats
+K_RATE          = 2
 
 ; The jobs. Each runs as units that fit the time left in a frame.
-KJ_CLEAR        = 1             ; clear the picture: KI steps to go
-KJ_POINTS       = 2             ; draw the points, six a unit
-KJ_MARKS        = 3             ; draw the centres' marks, one a unit
-KJ_DIST         = 4             ; ASSIGN: point KI's nearest centre
-KJ_ROOT         = 5             ; its distance, its group, and its spoke set up
-KJ_SPOKE        = 6             ; the spoke, eight dots a unit
-KJ_MOVE         = 7             ; MOVE: KI = centre x 5 + part: four parts of summing, one of dividing
-; Timer ticks each needs: its longest time measured with tools/run_lab.py, plus 2.
-KmNeed  .byte 0, 16, 23, 24, 37, 31, 27, 28
-KM_TEXT_TICKS   = 38            ; half a line with the distance worked out: 36 measured
+KJ_LOAD         = 1             ; copy a set's points to RAM, three a unit
+KJ_CLEAR        = 2             ; clear the picture: KI columns to go
+KJ_POINTS       = 3             ; draw the points, each as its group's mark, one a unit
+KJ_TRACK        = 4             ; the next piece of a centre's track, made ready
+KJ_TLINE        = 5             ; and drawn, eight steps a unit
+KJ_MARKS        = 6             ; draw the centres' marks, one a unit
+KJ_DIST         = 7             ; ASSIGN: point KI's nearest centre
+KJ_ROOT         = 8             ; its distance, and its group
+KJ_PMARK        = 9             ; and its mark
+KJ_MOVE         = 10            ; MOVE: KI = centre x 9 + part: eight parts of summing, one of dividing
+; Timer ticks each needs: its longest time measured with `make run`, plus 2.
+; (The last unit of a load goes on into KmFresh.)
+KmNeed  .byte 0, 36, 23, 24, 11, 23, 24, 37, 28, 24, 30
+KM_TEXT_TICKS   = 40            ; half a line with the distance worked out
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
@@ -23,15 +37,30 @@ KmInit  lda #0
         sta KST
         sta KDIRTY
         sta KKNOB
+        sta KSET
         sta KSTART
         sta KAUTO
         sta KJOB
+        sta KMODE
         lda #3
         sta KK
         rts
 
-; KmFresh: the starting centres for K and START, nothing assigned, and the
-; picture drawn again.
+; KmLoad: the chosen set's points into RAM, then a fresh start.
+KmLoad  lda #0
+        sta KI
+        sta KMODE
+        lda #NPOINTS
+        sta KN
+        lda #KJ_LOAD
+        sta KJOB
+        lda #$FF
+        sta cur
+        rts
+
+; KmFresh: the starting centres, nothing assigned, and the picture drawn
+; again. START A, B and C are the toy's; OWN is where the player put them,
+; which is the first place of each track.
         SUBROUTINE
 KmFresh ldx KK
         lda KmStBase-2,x        ; where this K's starts begin
@@ -41,40 +70,103 @@ KmFresh ldx KK
         adc KK                  ; each start is K centres
         dey
         bne .add
-.have   tay
-        ldx #0
-.c      lda KmStX,y
+.have   sta KTMP                ; (unused for OWN)
+        lda #0
+        sta KTMP+1              ; the centre
+.c      lda KSTART
+        cmp #3
+        beq .own
+        lda #<KdStX
+        sta mw
+        lda #>KdStX
+        sta mw+1
+        ldy KTMP
+        ldx #SL_KDATA
+        jsr FarRd
+        ldx KTMP+1
         sta KCX,x
-        lda KmStY,y
+        lda KTMP
+        clc
+        adc #KdStY-KdStX
+        tay
+        ldx #SL_KDATA
+        jsr FarRd
+        ldx KTMP+1
         sta KCY,x
-        iny
-        inx
-        cpx KK
+        jsr KmHist0             ; the track starts here
+        jmp .next
+.own    lda KTMP+1
+        asl
+        asl
+        asl
+        asl
+        tay
+        ldx #1
+        jsr RamRd
+        ldx KTMP+1
+        sta KCX,x
+        txa
+        asl
+        asl
+        asl
+        asl
+        ora #$80
+        tay
+        ldx #1
+        jsr RamRd
+        ldx KTMP+1
+        sta KCY,x
+.next   inc KTMP
+        inc KTMP+1
+        lda KTMP+1
+        cmp KK
         bne .c
-        lda #$FF
-        ldx #29
-.a      sta KA,x
-        dex
-        bpl .a
         lda #0
         sta KPHASE
         sta KITER
         sta KMOVED
         sta KTOT
         sta KTOT+1
+        sta KHN
         lda #1
         sta KFIRST
         lda #$0F
         sta KDIRTY
-; KmRedraw: clear the picture, then the points and the centres' marks.
+; KmRedraw: clear the picture, then the points, the tracks and the centres' marks.
 KmRedraw
-        lda #KJ_CLEAR
+        lda #0
+        sta KASG
+KmClr   lda #KJ_CLEAR
         sta KJOB
         lda #12
         sta KI
         rts
 
 KmStBase .byte 0, 6, 15, 27
+
+; KmHist0: centre X's place is the first of its track.
+        SUBROUTINE
+KmHist0 stx t0
+        txa
+        asl
+        asl
+        asl
+        asl
+        tay
+        lda KCX,x
+        ldx #1
+        jsr RamWr
+        lda t0
+        asl
+        asl
+        asl
+        asl
+        ora #$80
+        tay
+        ldx t0
+        lda KCY,x
+        ldx #1
+        jmp RamWr
 
 ; ---------------------------------------------------------------- each frame
         SUBROUTINE
@@ -86,7 +178,7 @@ KmWork  ldx KST
         bpl .help
         lda #1                  ; fire: into the room
         sta KST
-        jmp KmFresh
+        jmp KmLoad
 .help   lda KDIRTY
         cmp #14
         bcs .out
@@ -104,17 +196,21 @@ KmWork  ldx KST
         beq .job
         TIME_LEFT KM_TEXT_TICKS
         bcc .out
-        jsr KmText
+        ldx #0
+        jsr KmFar
         jmp .sched
 .job    ldx KJOB
         bne .unit
         lda KAUTO               ; idle: with AUTO, the next step by itself
         beq .out
+        lda KMODE
+        bne .out
         lda KPHASE
         cmp #2
         beq .out
         jsr KmStep
         ldx KJOB
+        beq .out
 .unit   lda INTIM
         bmi .out
         cmp KmNeed,x
@@ -125,8 +221,12 @@ KmWork  ldx KST
 
 ; ---------------------------------------------------------------- the controls
         SUBROUTINE
-KmInput lda btnNew
-        and #$01                ; RESET: this K and START again
+KmInput lda KMODE
+        beq .normal
+        ldx #1
+        bne .far
+.normal lda btnNew
+        and #$01                ; RESET: these points and starts again
         beq .noreset
         jmp KmFresh
 .noreset
@@ -142,13 +242,13 @@ KmInput lda btnNew
         and #$80
         beq .left
         inx
-        cpx #3
+        cpx #4
         bne .k
         ldx #0
         beq .k
 .left   dex
         bpl .k
-        ldx #2
+        ldx #3
 .k      stx KKNOB
         lda KDIRTY
         ora #$0C
@@ -170,10 +270,28 @@ KmInput lda btnNew
         inc KKV,x
 .changed
         lda KDIRTY
-        ora #$08
+        ora #$0C
         sta KDIRTY
-        cpx #2                  ; AUTO changes nothing else
+        txa
+        bne .notset
+        lda KSET                ; SET: OWN is placed by the player, the others come from ROM
+        cmp #5
+        bne .load
+        ldx #2
+        bne .far
+.load   jmp KmLoad
+.notset cpx #3                  ; AUTO changes nothing else
         beq .done
+        lda KSTART              ; K or START. With START at OWN the player places the centres
+        cmp #3
+        beq .cen
+        jmp KmFresh
+.cen    ldx #3
+.far    jsr KmFar               ; the placing is in the room's second slice,
+        lda KREQ                ; which may ask for a fresh start
+        beq .done
+        lda #0
+        sta KREQ
         jmp KmFresh
 .done   rts
 
@@ -188,13 +306,13 @@ KmStep  lda KPHASE
         lda #0
         sta KI
 .done   rts
-.assign lda #KJ_DIST
-        sta KJOB
-        lda #0
-        sta KI
+.assign lda #0                  ; the picture is cleared first: every point is drawn again, as its group's mark
         sta KMOVED
         sta KTOT
         sta KTOT+1
+        jsr KmClr
+        lda #1
+        sta KASG
         rts
 
 ; ---------------------------------------------------------------- the work
@@ -206,28 +324,32 @@ KmUnit  lda KmJobHi,x
         pha
         rts
 
-KmJobLo .byte 0, <(KmClear-1), <(KmPoints-1), <(KmMarks-1), <(KmDist-1), <(KmRoot-1), <(KmSpoke-1), <(KmMove-1)
-KmJobHi .byte 0, >(KmClear-1), >(KmPoints-1), >(KmMarks-1), >(KmDist-1), >(KmRoot-1), >(KmSpoke-1), >(KmMove-1)
+KmJobLo .byte 0, <(KmLoadU-1), <(KmClear-1), <(KmPoints-1), <(KmTrack-1), <(KmTLine-1), <(KmMarks-1)
+        .byte <(KmDist-1), <(KmRoot-1), <(KmPMark-1), <(KmMove-1)
+KmJobHi .byte 0, >(KmLoadU-1), >(KmClear-1), >(KmPoints-1), >(KmTrack-1), >(KmTLine-1), >(KmMarks-1)
+        .byte >(KmDist-1), >(KmRoot-1), >(KmPMark-1), >(KmMove-1)
 
-; Clear the picture's twelve columns, last first.
+; Copy the set's points from ROM to RAM, three a unit.
         SUBROUTINE
-KmClear dec KI
-        ldx KI
-        bne .col
-        lda #KJ_POINTS          ; (column 0 is this unit's; the points come next)
-        sta KJOB
-.col    jmp ClearCol
-
-; Draw the points, six a unit.
-        SUBROUTINE
-KmPoints
-        lda #6
+KmLoadU lda #3
         sta KTMP
-.p      ldx KI
-        jsr KmPoint
-        ldx LX1
-        ldy LY1
-        jsr Plot
+.p      lda KI
+        jsr .get
+        ldy KI
+        ldx #0
+        jsr RamWr
+        lda KI
+        clc
+        adc #NPOINTS
+        jsr .get
+        pha
+        lda KI
+        clc
+        adc #K_PY
+        tay
+        pla
+        ldx #0
+        jsr RamWr
         inc KI
         lda KI
         cmp #NPOINTS
@@ -235,16 +357,179 @@ KmPoints
         dec KTMP
         bne .p
         rts
-.done   lda #KJ_MARKS
-        sta KJOB
+.done   jmp KmFresh
+.get    tay                     ; A = byte A of the set, which is 60 places across then 60 down
+        ldx KSET
+        lda KmSetLo,x
+        sta mw
+        lda KmSetHi,x
+        sta mw+1
+        ldx #SL_KDATA
+        jmp FarRd
+
+; Clear the picture's twelve columns, last first. Before anything is
+; assigned, each unit also puts five points in no group.
+        SUBROUTINE
+KmClear dec KI
+        lda KFIRST
+        beq .col
+        lda KI                  ; points KI x 5 to KI x 5 + 4
+        asl
+        asl
+        adc KI                  ; (carry is clear)
+        adc #K_GRP
+        sta KTMP
+        lda #5
+        sta KTMP+1
+.g      ldy KTMP
+        lda #$FF
+        ldx #0
+        jsr RamWr
+        inc KTMP
+        dec KTMP+1
+        bne .g
+.col    ldx KI
+        bne .go
+        lda #0                  ; (column 0 is this unit's.) For an assign the points come later, each when its group is known
+        sta KI
+        sta KTS
+        lda #KJ_TRACK
+        ldy KASG
+        bne .st
+        ldy KN
+        beq .st
+        lda #KJ_POINTS
+.st     sta KJOB
+.go     jmp ClearCol
+
+; Draw point KI as its group's mark.
+        SUBROUTINE
+KmPoints
+        ldx KI
+        jsr KmPoint
+        lda KI
+        clc
+        adc #K_GRP
+        tay
+        ldx #0
+        jsr RamRd
+        jsr KmShape
+        inc KI
+        lda KI
+        cmp KN
+        bne .x
         lda #0
         sta KI
+        sta KTS
+        lda #KJ_TRACK
+        sta KJOB
+.x      rts
+
+; KmShape: at LX1, LY1, the mark of group A: a plus, a box, a cross, a bar,
+; a post, and for no group a dot. Each is a run of one list of dots.
+        SUBROUTINE
+KmShape cmp #5
+        bcc .g
+        lda #5
+.g      tax
+        lda KmRunB,x
+        sta KTMP+1
+        lda KmRunA,x
+        sta KTMP
+.m      ldx KTMP
+        lda LY1
+        clc
+        adc KmShY,x
+        tay
+        lda LX1
+        clc
+        adc KmShX,x
+        tax
+        jsr Plot
+        inc KTMP
+        lda KTMP
+        cmp KTMP+1
+        bne .m
         rts
 
-; Draw centre KI's mark: an X five dots across. The points and the starts
-; keep every centre at least two dots from the picture's edges.
+KmShX   .byte $FF, 1, 0, 0, 0,  0, $FF, 1, $FF, 1,  $FF, 1, 0, 0
+KmShY   .byte 0, 0, 0, $FF, 1,  0, $FF, $FF, 1, 1,  0, 0, $FF, 1
+KmRunA  .byte 0, 6, 5, 0, 2, 2
+KmRunB  .byte 5, 14, 10, 3, 5, 3
+
+; The tracks: for each centre, a dotted line from each place it has been to
+; the next. This unit makes the next piece ready; KI is the centre and KTS
+; the move.
         SUBROUTINE
-KmMarks ldx KI
+KmTrack lda KTS
+        cmp KHN
+        bcc .piece
+        lda #0                  ; this centre's track is drawn: the next centre's
+        sta KTS
+        inc KI
+        lda KI
+        cmp KK
+        bcc KmTrack
+        lda #0                  ; all drawn: the centres' marks
+        sta KI
+        lda #KJ_MARKS
+        sta KJOB
+        rts
+.piece  lda KI
+        asl
+        asl
+        asl
+        asl
+        ora KTS
+        sta KTMP                ; where the piece starts, in the track
+        jsr .at
+        lda LX1
+        sta LX
+        lda LY1
+        sta LY
+        inc KTMP
+        jsr .at
+        lda #$40                ; dotted
+        jsr KmLine0
+        lda #KJ_TLINE
+        sta KJOB
+        rts
+.at     ldy KTMP                ; place KTMP of the tracks, on screen, into LX1, LY1
+        ldx #1
+        jsr RamRd
+        pha
+        lda KTMP
+        ora #$80
+        tay
+        ldx #1
+        jsr RamRd
+        tay
+        pla
+        jmp KmScr
+
+; A piece of track, eight steps a unit.
+KmTLine jsr KmLineU
+        bcc .more
+        inc KTS
+        lda #KJ_TRACK
+        sta KJOB
+.more   rts
+
+; Draw the centres' marks from centre KI on: an X five dots across. The
+; points and the starts keep every centre at least two dots from the
+; picture's edges. While the player is placing them, only those that are down.
+        SUBROUTINE
+KmMarks ldx KK
+        lda KMODE
+        beq .all
+        ldx #0                  ; (placing points: none)
+        cmp #2
+        beq .all
+        ldx KPL
+.all    cpx KI
+        beq .end
+        bcc .end
+        ldx KI
         jsr KmScreen            ; LX1, LY1: where the centre is drawn
         lda #4
         sta KTMP                ; d + 2, for d = 2 down to -2
@@ -273,10 +558,17 @@ KmMarks ldx KI
         dec KTMP
         bpl .d
         inc KI
-        lda KI
-        cmp KK
-        bne .x
-        lda #0                  ; the picture is drawn
+        rts
+.end    lda #0                  ; the picture is drawn. An assign goes on to its points
+        sta KJOB
+        lda KASG
+        beq .x
+        lda #0
+        sta KASG
+        sta KI
+        lda KN
+        beq .x
+        lda #KJ_DIST
         sta KJOB
 .x      rts
 
@@ -312,19 +604,33 @@ KmScr   sta KTMP+1
         ror LX1
         rts
 
-; KmPoint: point X's place on screen into LX1, LY1.
-KmPoint ldy KmPY,x
-        lda KmPX,x
+; KmPoint: point X's place into KPX, KPY, and on screen into LX1, LY1.
+KmPoint txa
+        pha
+        tay
+        ldx #0
+        jsr RamRd
+        sta KPX
+        pla
+        clc
+        adc #K_PY
+        tay
+        ldx #0
+        jsr RamRd
+        sta KPY
+        tay
+        lda KPX
         jmp KmScr
 
 ; ASSIGN, first unit: the nearest centre to point KI. Distance squared is
 ; (x - cx)^2 + (y - cy)^2, each square from the lab's multiply.
         SUBROUTINE
-KmDist  lda #0
+KmDist  ldx KI
+        jsr KmPoint
+        lda #0
         sta KTMP                ; the centre
 .c      ldx KTMP
-        ldy KI
-        lda KmPX,y
+        lda KPX
         sec
         sbc KCX,x
         bcs .px
@@ -340,8 +646,7 @@ KmDist  lda #0
         lda r1
         sta KD+1
         ldx KTMP
-        ldy KI
-        lda KmPY,y
+        lda KPY
         sec
         sbc KCY,x
         bcs .py
@@ -349,6 +654,8 @@ KmDist  lda #0
         adc #1
 .py     sta mw
         sta mb
+        lda #0
+        sta mw+1
         jsr MulQS
         clc
         lda KD
@@ -385,7 +692,7 @@ KmDist  lda #0
         rts
 
 ; ASSIGN, second unit: the distance, to the nearest whole number, onto the
-; total; the point's group; and its spoke made ready.
+; total; and the point's group.
         SUBROUTINE
 KmRoot  asl KBD                 ; 4 x the distance squared: 19 bits
         rol KBD+1
@@ -444,24 +751,58 @@ KmRoot  asl KBD                 ; 4 x the distance squared: 19 bits
         lda KTOT+1
         adc mw+1
         sta KTOT+1
-        ldx KI                  ; the point's group: has it changed?
-        jsr KmGet
+        lda KI                  ; the point's group: has it changed?
+        clc
+        adc #K_GRP
+        tay
+        sty KTMP
+        ldx #0
+        jsr RamRd
         cmp KBEST
         beq .same
         inc KMOVED
-        ldx KI
+        ldy KTMP
         lda KBEST
-        jsr KmSet
-.same   ldx KI                  ; the spoke: from the point to its centre
+        ldx #0
+        jsr RamWr
+.same   lda #KJ_PMARK
+        sta KJOB
+        rts
+
+; ASSIGN, third unit: the point's mark. Then the next point, or the assign is over.
+        SUBROUTINE
+KmPMark ldx KI
         jsr KmPoint
-        lda LX1
-        sta LX
-        lda LY1
-        sta LY
-        ldx KBEST
-        jsr KmScreen
+        lda KBEST
+        jsr KmShape
+        inc KI
+        lda KI
+        cmp KN
+        beq .over
+        lda #KJ_DIST
+        sta KJOB
+        rts
+.over   lda #0
+        sta KJOB
+        inc KITER
+        ldx #1                  ; a move comes next,
+        lda KFIRST
+        bne .move
+        lda KMOVED
+        bne .move
+        inx                     ; unless nothing changed: converged
+.move   stx KPHASE
         lda #0
-        sta LDIR
+        sta KFIRST
+        lda KDIRTY
+        ora #$03
+        sta KDIRTY
+        rts
+
+; KmLine0: make a line ready, from (LX, LY) to (LX1, LY1). A = $40 for a
+; dotted one, as the tracks are; 0 would be solid.
+        SUBROUTINE
+KmLine0 sta LDIR
         lda LX1
         sec
         sbc LX
@@ -491,18 +832,23 @@ KmRoot  asl KBD                 ; 4 x the distance squared: 19 bits
         lda LDY
 .wide   lsr
         sta LERR                ; half the longer side
-        lda #KJ_SPOKE
-        sta KJOB
         rts
 
-; ASSIGN, the spoke: up to eight dots a unit, from (LX, LY) to (LX1, LY1).
+; KmLineU: up to eight steps of the line. Carry set when its last dot is drawn.
         SUBROUTINE
-KmSpoke lda #8
+KmLineU lda #8
         sta KTMP
-.dot    ldx LX
+.dot    bit LDIR
+        bvc .plot
+        lda LDIR                ; dotted: every other dot, the first one drawn
+        eor #4
+        sta LDIR
+        and #4
+        beq .noplot
+.plot   ldx LX
         ldy LY
         jsr Plot
-        lda LX
+.noplot lda LX
         cmp LX1
         bne .on
         lda LY
@@ -533,6 +879,9 @@ KmSpoke lda #8
 .ey     sta LERR
 .next   dec KTMP
         bne .dot
+        clc
+        rts
+.end    sec
         rts
 .stepx  lda LDIR
         lsr
@@ -548,42 +897,20 @@ KmSpoke lda #8
         rts
 .up     dec LY
         rts
-.end    inc KI                  ; the next point, or the assign is over
-        lda KI
-        cmp #NPOINTS
-        beq .over
-        lda #KJ_DIST
-        sta KJOB
-        rts
-.over   lda #0
-        sta KJOB
-        inc KITER
-        ldx #1                  ; a move comes next,
-        lda KFIRST
-        bne .move
-        lda KMOVED
-        bne .move
-        inx                     ; unless nothing changed: converged
-.move   stx KPHASE
-        lda #0
-        sta KFIRST
-        lda KDIRTY
-        ora #$03
-        sta KDIRTY
-        rts
 
-; MOVE: each centre to the middle of its points. KI = centre x 5 + part.
-; Parts 0 to 3 add up fifteen points each; part 4 divides.
+; MOVE: each centre to the middle of its points. KI = centre x 9 + part.
+; Parts 0 to 7 add up eight points each; part 8 divides, and adds the new
+; place to the centre's track.
         SUBROUTINE
 KmMove  lda KI
         ldx #0
-.c5     cmp #5                  ; centre = KI / 5, part = what is left
+.c9     cmp #9                  ; centre = KI / 9, part = what is left
         bcc .have
-        sbc #5
+        sbc #9
         inx
-        bne .c5
-.have   stx KTMP                ; the centre
-        cmp #4
+        bne .c9
+.have   stx KBEST               ; the centre (KBEST is free in a move)
+        cmp #8
         beq .divide
         tay
         bne .sum
@@ -592,24 +919,38 @@ KmMove  lda KI
         sta KSUMY
         sta KSUMY+1
         sta KCNT
-.sum    lda KmPart,y            ; the part's first point
-        sta KTMP+1
-        lda #15
+.sum    tya
+        asl
+        asl
+        asl
+        sta KTMP+1              ; the part's first point
+        lda #8
         sta LERR                ; a counter (no line is being drawn)
-.p      ldx KTMP+1
-        jsr KmGet
-        cmp KTMP
+.p      lda KTMP+1
+        cmp KN
+        bcs .skip
+        adc #K_GRP              ; (carry is clear)
+        tay
+        ldx #0
+        jsr RamRd
+        cmp KBEST
         bne .skip
         ldy KTMP+1
+        ldx #0
+        jsr RamRd
         clc
-        lda KSUMX
-        adc KmPX,y
+        adc KSUMX
         sta KSUMX
         bcc .sx
         inc KSUMX+1
-.sx     clc
-        lda KSUMY
-        adc KmPY,y
+.sx     lda KTMP+1
+        clc
+        adc #K_PY
+        tay
+        ldx #0
+        jsr RamRd
+        clc
+        adc KSUMY
         sta KSUMY
         bcc .sy
         inc KSUMY+1
@@ -625,26 +966,56 @@ KmMove  lda KI
         sta mw
         lda KSUMX+1
         sta mw+1
-        jsr .div
-        ldx KTMP
+        jsr KmDiv
+        ldx KBEST
         sta KCX,x
         lda KSUMY
         sta mw
         lda KSUMY+1
         sta mw+1
-        jsr .div
-        ldx KTMP
+        jsr KmDiv
+        ldx KBEST
         sta KCY,x
-.stay   inc KI
-        ldx KTMP
+.stay   lda KHN                 ; its new place joins its track. A full track forgets its last place
+        cmp #K_HIST-1
+        bcs .full
+        adc #1                  ; (carry is clear)
+.full   sta KTMP
+        lda KBEST
+        asl
+        asl
+        asl
+        asl
+        ora KTMP
+        sta KTMP
+        tay
+        ldx KBEST
+        lda KCX,x
+        ldx #1
+        jsr RamWr
+        lda KTMP
+        ora #$80
+        tay
+        ldx KBEST
+        lda KCY,x
+        ldx #1
+        jsr RamWr
+        inc KI
+        ldx KBEST
         inx
         cpx KK
         bne .x
-        lda #0                  ; all moved: an assign comes next, and the
+        lda KHN
+        cmp #K_HIST-1
+        bcs .hn
+        inc KHN
+.hn     lda #0                  ; all moved: an assign comes next, and the
         sta KPHASE              ; picture is drawn again without spokes
         jmp KmRedraw
 .x      rts
-.div    lda #0                  ; mw / KCNT, rounded down: the answer fits a byte
+
+; KmDiv: mw / KCNT, rounded down. The answer fits a byte.
+KmDiv   lda #0
         ldx #16
 .dl     asl mw
         rol mw+1
@@ -658,238 +1029,9 @@ KmMove  lda KI
         lda mw
         rts
 
-KmPart  .byte 0, 15, 30, 45
-
-; KmGet: A = point X's group. KmSet: point X's group = A.
-        SUBROUTINE
-KmGet   txa
-        lsr
-        tay
-        lda KA,y
-        bcc .even
-        lsr
-        lsr
-        lsr
-        lsr
-.even   and #$0F
-        rts
-
-        SUBROUTINE
-KmSet   sta t0
-        txa
-        lsr
-        tay
-        bcc .even
-        lda t0
-        asl
-        asl
-        asl
-        asl
-        sta t0
-        lda KA,y
-        and #$0F
-        bcc .put                ; (the last asl left carry clear)
-.even   lda KA,y
-        and #$F0
-.put    ora t0
-        sta KA,y
-        rts
-
-; ---------------------------------------------------------------- the text
-; Each half line is one unit. KDIRTY bit 0, 1: the status line's halves.
-; 2, 3: the knob line's. Strings are drawn in pairs, so every length is even.
-        SUBROUTINE
-KmText  lda #ST_ROW
-        sta trow
-        lda #0
-        sta tcol
-        lda KDIRTY
-        lsr
-        bcs .t0
-        lsr
-        bcs .t1
-        lda #KN_ROW
-        sta trow
-        lda KDIRTY
-        and #$04
-        beq .go3
-        jmp .t2
-.go3    jmp .t3
-.t0     lda KDIRTY              ; the status line, left: what has happened
-        and #$FE
-        sta KDIRTY
-        lda KFIRST
-        beq .some
-        ldx #0
-        jsr KmStr
-        rts
-.some   lda KPHASE
-        cmp #2
-        bne .moved
-        ldx #1
-        jsr KmStr
-        rts
-.moved  STR KmSMoved, 6
-        lda KMOVED              ; 0-60 as two digits, no leading zero
-        ldx #" "
-        cmp #10
-        bcc .units
-        ldx #"0"
-.tens   sbc #10                 ; (carry is set)
-        inx
-        cmp #10
-        bcs .tens
-.units  ora #"0"
-        sta KNUM+1
-        stx KNUM
-        lda #2
-        jsr KmNum
-        ldx #2
-        jsr KmStr
-        rts
-.t1     lda KDIRTY              ; the status line, right: the total distance
-        and #$FD
-        sta KDIRTY
-        lda #12
-        sta tcol
-        lda KFIRST
-        beq .dist
-        ldx #3
-        jsr KmStr
-        rts
-.dist   STR KmSDist, 4
-        jsr KmShown
-        lda #6
-        jmp KmNum
-.t2     lda KDIRTY              ; the knob line, left: the knob's name
-        and #$FB
-        sta KDIRTY
-        ldx #4
-        jsr KmStr
-        ldx KKNOB
-        lda KmNameLo,x
-        sta tptr
-        lda #>KmN0
-        sta tptr+1
-        lda #10
-        sta tlen
-        jmp DrawStr
-.t3     lda KDIRTY              ; the knob line, right: its value
-        and #$F7
-        sta KDIRTY
-        lda #12
-        sta tcol
-        ldx KKNOB
-        lda KKV,x
-        sec
-        sbc KmMin,x
-        asl
-        asl
-        clc
-        adc KmValBase,x
-        clc
-        adc #<KmVals
-        sta tptr
-        lda #>KmVals
-        adc #0
-        sta tptr+1
-        lda #4
-        sta tlen
-        jsr DrawStr
-        ldx #5
-        jsr KmStr
-        rts
-
-; KmStr: draw string number X at tcol, trow.
-KmStr   lda KmStrLo,x
-        sta tptr
-        lda KmStrHi,x
-        sta tptr+1
-        lda KmStrLen,x
-        sta tlen
-        jmp DrawStr
-
-KmStrLo .byte <KmS60, <KmSConv, <KmSBlank, <KmSBlank, <KmSLeft, <KmSEnd
-KmStrHi .byte >KmS60, >KmSConv, >KmSBlank, >KmSBlank, >KmSLeft, >KmSEnd
-KmStrLen .byte 12, 12, 2, 12, 2, 8
-
-; KmNum: A characters (even) from KNUM.
-KmNum   sta tlen
-        lda #KNUM
-        sta tptr
-        lda #0
-        sta tptr+1
-        jmp DrawStr
-
-; KmShown: the total distance into KNUM as " NN.NN". The total x 102 / 256
-; is hundredths of the toy's unit.
-        SUBROUTINE
-KmShown lda KTOT
-        sta mw
-        lda KTOT+1
-        sta mw+1
-        lda #102
-        sta mb
-        jsr MulQS               ; r1 r2: hundredths, 0-9999
-        ldy #0                  ; thousands, hundreds and tens, by taking them off
-.digit  ldx #"0"
-.sub    lda r1
-        sec
-        sbc KmPowLo,y
-        sta t0
-        lda r2
-        sbc KmPowHi,y
-        bcc .got
-        sta r2
-        lda t0
-        sta r1
-        inx
-        bne .sub
-.got    stx KD,y                ; (KD is free between the units of a job)
-        iny
-        cpy #3
-        bne .digit
-        lda #" "
-        sta KNUM
-        lda KD
-        cmp #"0"
-        bne .th
-        lda #" "                ; no leading zero
-.th     sta KNUM+1
-        lda KD+1
-        sta KNUM+2
-        lda #"."
-        sta KNUM+3
-        lda KD+2
-        sta KNUM+4
-        lda r1
-        ora #"0"
-        sta KNUM+5
-        rts
-
 ; ---------------------------------------------------------------- tables
-        include "kmeans_tables.inc"
-
-KmPowLo .byte <1000, <100, <10
-KmPowHi .byte >1000, >100, >10
-KmMin   .byte 2, 0, 0
-KmMax   .byte 5, 2, 1
-KmValBase .byte 0, 16, 28
-KmVals  .byte "   2", "   3", "   4", "   5"
-        .byte "   A", "   B", "   C"
-        .byte "  NO", " YES"
-KmNameLo .byte <KmN0, <KmN1, <KmN2
-KmN0    .byte "K         "
-KmN1    .byte "START     "
-KmN2    .byte "AUTO      "
-        IF >KmN0 != >KmN2
-            ECHO "the K-means knob names must share a page"
-            ERR
-        ENDIF
-KmS60   .byte "60 POINTS   "
-KmSConv .byte "CONVERGED   "
-KmSMoved .byte "MOVED "
-KmSDist .byte "DIST"
-KmSBlank .byte "            "
-KmSLeft .byte "< "
-KmSEnd  .byte " > FIRE "
+KmMin   .byte 0, 2, 0, 0
+KmMax   .byte 5, 5, 3, 1
+; Where each set's points are, in the K-means data slice.
+KmSetLo .byte <KdSet0, <KdSet1, <KdSet2, <KdSet3, <KdSet4
+KmSetHi .byte >KdSet0, >KdSet1, >KdSet2, >KdSet3, >KdSet4

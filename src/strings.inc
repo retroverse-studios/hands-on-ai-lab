@@ -3,19 +3,36 @@
 ; Lengths are even. A room's strings start at its ST_ number.
 ST_TREE = 0
 ST_NEURON = 27
+ST_KM = 35
+ST_DS = 58
 
 StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsT9, <SsT10, <SsT11, <SsT12, <SsT13, <SsT14, <SsT15, <SsT16, <SsT17
         .byte <SsTV, <(SsTV+4), <(SsTV+8), <(SsTV+12), <(SsTV+16), <(SsTV+20), <(SsTV+24), <(SsTV+28), <(SsTV+32)
         .byte <SsN0, <SsN1, <SsN2, <SsN3, <SsN4, <SsN5, <SsN6, <SsN7
+        .byte <SsK0, <SsK1, <SsK2, <SsK3, <SsK4, <SsK5, <SsK6, <SsK7, <SsK8, <SsK9, <SsK10, <SsK11, <SsK12
+        .byte <(SsKS+0), <(SsKS+10), <(SsKS+20), <(SsKS+30), <(SsKS+40), <(SsKS+50)
+        .byte <(SsKV+0), <(SsKV+4), <(SsKV+8), <(SsKV+12)
+        .byte <SsD0, <SsD1, <SsD2, <SsD3, <SsD4
+        .byte <(SsDN+0), <(SsDN+10), <(SsDN+20), <(SsDN+30), <(SsDN+40), <(SsDN+50), <(SsDN+60), <(SsDN+70), <(SsDN+80), <(SsDN+90), <(SsDN+100), <(SsDN+110), <(SsDN+120)
 StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsT9, >SsT10, >SsT11, >SsT12, >SsT13, >SsT14, >SsT15, >SsT16, >SsT17
         .byte >SsTV, >(SsTV+4), >(SsTV+8), >(SsTV+12), >(SsTV+16), >(SsTV+20), >(SsTV+24), >(SsTV+28), >(SsTV+32)
         .byte >SsN0, >SsN1, >SsN2, >SsN3, >SsN4, >SsN5, >SsN6, >SsN7
+        .byte >SsK0, >SsK1, >SsK2, >SsK3, >SsK4, >SsK5, >SsK6, >SsK7, >SsK8, >SsK9, >SsK10, >SsK11, >SsK12
+        .byte >(SsKS+0), >(SsKS+10), >(SsKS+20), >(SsKS+30), >(SsKS+40), >(SsKS+50)
+        .byte >(SsKV+0), >(SsKV+4), >(SsKV+8), >(SsKV+12)
+        .byte >SsD0, >SsD1, >SsD2, >SsD3, >SsD4
+        .byte >(SsDN+0), >(SsDN+10), >(SsDN+20), >(SsDN+30), >(SsDN+40), >(SsDN+50), >(SsDN+60), >(SsDN+70), >(SsDN+80), >(SsDN+90), >(SsDN+100), >(SsDN+110), >(SsDN+120)
 StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 10, 10, 10, 10, 10, 10, 10, 8, 12
         .byte 4, 4, 4, 4, 4, 4, 4, 4, 4
         .byte 6, 6, 6, 12, 12, 12, 10, 10
+        .byte 10, 12, 6, 4, 12, 4, 6, 12, 12, 12, 12, 10, 10
+        .byte 10, 10, 10, 10, 10, 10
+        .byte 4, 4, 4, 4
+        .byte 6, 4, 6, 4, 6
+        .byte 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
 
 ; The Decision tree's. 0-3: what it is doing. 4-7: the score. 8-17: the knob
 ; line. 18-26: the knobs' values: DEPTH 1 to 5, STUCK, AUTO.
@@ -51,3 +68,30 @@ SsN4    .byte "LEARNING    "
 SsN5    .byte "LEARNED     "
 SsN6    .byte "TILT      "
 SsN7    .byte "SLIDE     "
+
+; The K-Means Stepper's. 0-6: the status line. 7-10: what the controls do while placing.
+; 11, 12: two knobs' names. 13-18: the sets. 19-22: START's values.
+SsK0    .byte " POINTS   "
+SsK1    .byte "CONVERGED   "
+SsK2    .byte "MOVED "
+SsK3    .byte "    "
+SsK4    .byte "            "
+SsK5    .byte "DIST"
+SsK6    .byte "CENTRE"
+SsK7    .byte "STICK MOVES "
+SsK8    .byte "FIRE: DROP  "
+SsK9    .byte "FIRE: POINT "
+SsK10   .byte "HOLD: DONE  "
+SsK11   .byte "K         "
+SsK12   .byte "START     "
+SsKS    .byte "SET TOY   ", "SET TWO   ", "SET THREE ", "SET FOUR  ", "SET BANDS ", "SET OWN   "
+SsKV    .byte "   A", "   B", "   C", " OWN"
+
+; Datasaurus's. 0-3: the labels. 4: a number not worked out yet. 5-17: the sets' names.
+SsD0    .byte "MEAN X"
+SsD1    .byte "   Y"
+SsD2    .byte "SD   X"
+SsD3    .byte "> R "
+SsD4    .byte "      "
+SsDN
+        include "datasaurus_names.inc"
