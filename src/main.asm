@@ -15,19 +15,25 @@ SL_CHAOS        = 3             ; the Chaos game
 SL_KMEANS       = 4             ; the K-Means Stepper
 SL_DATA         = 5             ; shared data: the network's two tables, every room's help page
 SL_FLOCK        = 6             ; the Flock
+SL_TREE         = 7             ; the Decision tree
+SL_NEURON       = 8             ; One neuron
 
         include "kit_defs.inc"
 
-NROOMS          = 5
-NITEMS          = 4             ; rooms on the menu
+NROOMS          = 7
+NITEMS          = 6             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
 ROOM_FLOCK      = 4
+ROOM_TREE       = 5
+ROOM_NEURON     = 6
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
 HELP_FLOCK      = 3
+HELP_TREE       = 4
+HELP_NEURON     = 5
 
 ; Each room's variables, laid over one another from ROOMZP.
         org ROOMZP
@@ -45,8 +51,14 @@ KMEANSZP_END
         org ROOMZP
         include "rooms/flock_zp.inc"
 FLOCKZP_END
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4
+        org ROOMZP
+        include "rooms/tree_zp.inc"
+TREEZP_END
+        org ROOMZP
+        include "rooms/neuron_zp.inc"
+NEURONZP_END
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -90,6 +102,7 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         rorg $F000
         include "nn_tables.inc"
         include "rooms/help.inc"
+        include "strings.inc"
         ECHO "slice 5, data:", [$F800 - *]d, "bytes free"
 
 ; Slice 6: the Flock.
@@ -98,9 +111,21 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         include "rooms/flock.inc"
         ECHO "slice 6, Flock:", [$F800 - *]d, "bytes free"
 
-; Slices 7 to 62: empty, for the rooms to come.
-        org 7 * $800
+; Slice 7: the Decision tree.
+        org SL_TREE * $800
         rorg $F000
-        ds (SLICES - 8) * $800, $FF
+        include "rooms/tree.inc"
+        ECHO "slice 7, Decision tree:", [$F800 - *]d, "bytes free"
+
+; Slice 8: One neuron.
+        org SL_NEURON * $800
+        rorg $F000
+        include "rooms/neuron.inc"
+        ECHO "slice 8, One neuron:", [$F800 - *]d, "bytes free"
+
+; Slices 9 to 62: empty, for the rooms to come.
+        org 9 * $800
+        rorg $F000
+        ds (SLICES - 10) * $800, $FF
 
         include "kit_fixed.inc"

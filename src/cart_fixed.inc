@@ -16,3 +16,24 @@ GetDer  lda #SL_DATA
         pla
         rts
 
+; DataStr: draw string number X of strings.inc, which is in the data slice,
+; at tcol, trow. PutPair puts curslice back after each pair of characters,
+; so curslice is the data slice while the string is drawn.
+        SUBROUTINE
+DataStr lda curslice
+        pha
+        lda #SL_DATA
+        sta curslice
+        sta $3F
+        lda StrLo,x
+        sta tptr
+        lda StrHi,x
+        sta tptr+1
+        lda StrLen,x
+        sta tlen
+        jsr DrawStr
+        pla
+        sta curslice
+        sta $3F
+        rts
+

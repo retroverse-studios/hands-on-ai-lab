@@ -179,6 +179,24 @@ This settles decision 25. Three folders side by side:
 
 A change to the kit is made in the kit's repository, tested there, and copied into each cartridge when that cartridge is ready for it.
 
+## 27. A room's strings may live in the data slice
+
+**Status:** Accepted, 2026-11-29. Forced by the Decision tree, whose first build was 306 bytes over its 2K slice.
+
+`src/strings.inc` holds strings in the shared data slice, numbered, and `DataStr` in the fixed slice draws string number X. It costs 30 bytes of the fixed slice once, and about 40 cycles a string. The tree's 27 strings and their tables left its slice, 280 bytes. A room that fits keeps its strings at home, as the first four do.
+
+The same build packed a point's kind into bit 0 of its column, the columns being even, and made a region's end the column past its last, so one compare tests each edge.
+
+This belongs in the kit, where the security cartridge could use it too. It is in this cartridge's `cart_fixed.inc` for now, and moves when the kit is next changed.
+
+## 28. The tree asks only when a question gains 3, and STUCK decides the rest
+
+**Status:** Accepted, 2026-11-29. From tuning `sims/tree_model.py` until each of the four sets showed its lesson.
+
+A textbook tree takes the best split whatever it gains. On 32 points that hides the XOR lesson: some sliver always puts one more point right by luck, so the tree never looks stuck. Here a question is asked only if it puts 3 more points right. When none does, the STUCK knob chooses: stop, or cut the points in half and look again. `rooms/decision-tree.md` has the rule in full.
+
+The cost: on the slanted set, cutting in halves gives a comb of 17 lines where the plan promised a staircase.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

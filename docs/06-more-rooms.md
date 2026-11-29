@@ -25,6 +25,8 @@ Boxes can be wrong: a thin thread of the set can cross a box without touching it
 
 ## Decision tree: a new room
 
+**Built, in early build 0.5.** `rooms/decision-tree.md` is what was built and where it differs from this plan: 32 points a set, a STUCK knob in place of "fewest points", no page of questions yet, and no staircase on the slanted set.
+
 Two kinds of point on the map, and a machine that separates them by asking yes or no questions about one measurement at a time: "is the day hotter than 40?" Each question is a straight line across or down the picture, which suits the 96 by 80 screen exactly.
 
 **It steps.** A decision tree is built by a search, and every stage of the search can be shown:

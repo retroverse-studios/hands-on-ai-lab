@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-11-29: the menu has pages
+
+Four rooms to a page, up to 36 rooms. Going down past the fourth turns the page, and line 1 shows `PAGE 1 OF 3` when there is more than one. `NITEMS` may now be 1 to 36.
+
+A cartridge has nothing to change. The menu's variables grew from 4 bytes to 7, which matters to nobody: they are the menu's own.
+
 ## 2026-11-29: lifted out of Hands-on AI Lab
 
 The framework as it stood in Hands-on AI Lab's build 0.4, split from that cartridge. Its ROM, rebuilt on the split source, was byte for byte the same in 63 of its 64 slices; the menu's slice differs because the menu's tables were put in a new order.

@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-ai.retroverse.studio/assets/art/hero-c.jpg">
 <meta property="og:url" content="https://hands-on-ai.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Machines that learn, on an Atari 2600. Four rooms so far, each one idea about AI you can play with. The console does every sum.">
+<meta name="description" content="Machines that learn, on an Atari 2600. Six rooms so far, each one idea about AI you can play with. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a040'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, in the manner of The Deep Six
@@ -147,10 +147,10 @@ footer p { max-width: 48rem; }
 
 <section class="intro">
   <p>In 1981 the box showed a starfighter and the screen showed four blocks. This box does the same, and tells you so. Under the painting is a cartridge of green dots, and in the dots are real machines that learn.</p>
-  <p>Hands-on AI Lab is a set of rooms for the Atari 2600. Each room is one idea about artificial intelligence, cut down until a console with 128 bytes of memory can run it, and given knobs so you can change it and see what happens. A neural network trains while you watch. A flock forms with nobody in charge. A sorting machine gives two confident answers to one question.</p>
+  <p>Hands-on AI Lab is a set of rooms for the Atari 2600. Each room is one idea about artificial intelligence, cut down until a console with 128 bytes of memory can run it, and given knobs so you can change it and see what happens. A neural network trains while you watch. A flock forms with nobody in charge. A sorting machine gives two confident answers to one question. A tree of questions gives up, until it is told to ask anyway.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>4 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>6 rooms so far</small></a>
     <a class="btn" href="downloads/hands-on-ai-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
@@ -159,12 +159,12 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on AI Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. Up and down choose a room, Space enters it, and Space again starts it. Space runs and pauses; while a room is paused, left and right choose a knob and up and down change it. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. Up and down choose a room, and past the fourth is a second page. Space enters a room, and Space again starts it. Space runs and pauses; while a room is paused, left and right choose a knob and up and down change it. SELECT goes back to the menu. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Four are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Six are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -202,16 +202,34 @@ footer p { max-width: 48rem; }
       <div class="where">Simple rules, lifelike results</div>
       <p><b>Twelve birds, three rules each.</b> Each sees only its neighbours, and a flock forms that is written nowhere in the program. Turn one rule off and it becomes a swarm of midges. Steer the hawk into them.</p>
     </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 5</span><span class="b-no">5</span>
+        <span class="b-title">Decision tree</span><span class="b-tag">Ask a useless question</span><span class="b-rules"></span>
+        <img src="assets/tree-iced.png" alt="Plus signs and boxes in four quarters, parted by three dotted lines"></span>
+      <div class="no">05 &middot; Playable</div>
+      <h3>Decision tree</h3>
+      <div class="where">Machines that learn</div>
+      <p><b>Two kinds of point, parted by yes or no questions.</b> Each question is a straight line, and fire asks the next. On the drinks pattern no one question helps, so the machine gives up at 16 of 32. Tell it to ask anyway and three lines get them all.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 6</span><span class="b-no">6</span>
+        <span class="b-title">One neuron</span><span class="b-tag">A line that gets nudged</span><span class="b-rules"></span>
+        <img src="assets/neuron-mid.png" alt="A slanted line between plus signs and boxes, half way to parting them"></span>
+      <div class="no">06 &middot; Playable</div>
+      <h3>One neuron</h3>
+      <div class="where">Machines that learn</div>
+      <p><b>A neuron is a straight line, and every mistake nudges it.</b> The same points as the Decision tree. The slant that cost the tree 17 questions takes this ten nudges. The drinks pattern the tree solved in three, this never learns. Try it by hand with TILT and SLIDE.</p>
+    </li>
     <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">5</span>
+      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">7</span>
         <span class="b-title">Life</span><span class="b-rules"></span><span class="b-window">Coming soon</span></span>
-      <div class="no">05 &middot; Coming soon</div>
+      <div class="no">07 &middot; Coming soon</div>
       <h3>Life</h3>
       <div class="where">Simple rules, lifelike results</div>
       <p>Conway's Game of Life, from <a href="https://retroverse-studios.github.io/b3s23/">B3/S23</a>, with a knob for the rule itself.</p>
     </li>
     <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">6</span>
+      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">8</span>
         <span class="b-title">Tiny GPT</span><span class="b-rules"></span><span class="b-window">Coming soon</span></span>
       <div class="no">Later</div>
       <h3>Tiny transformer</h3>
@@ -222,7 +240,7 @@ footer p { max-width: 48rem; }
 
   <h2>And the rest of the plan</h2>
   <div class="themes">
-    <div><b>Machines that learn</b>One neuron and Perceptron &middot; the drink mixer &middot; Matchboxes: hexapawn and MENACE &middot; Mouse in a maze &middot; Memory that repairs &middot; Decision tree &middot; Ball on a slope &middot; Squares &middot; Twenty questions</div>
+    <div><b>Machines that learn</b>Perceptron: approved or rejected &middot; the drink mixer &middot; Matchboxes: hexapawn and MENACE &middot; Mouse in a maze &middot; Memory that repairs &middot; Ball on a slope &middot; Squares &middot; Twenty questions</div>
     <div><b>Simple rules, lifelike results</b>Langton's ant &middot; One-line worlds &middot; Wires and brains &middot; Breeding</div>
     <div><b>Data and doubt</b>Threshold dial &middot; Datasaurus &middot; Mean vs median &middot; Rigged exam</div>
     <div><b>Chance and belief</b>Darts for pi &middot; Peg board &middot; Random walkers &middot; Biased coin &middot; Twelve steps</div>
