@@ -57,7 +57,7 @@ make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with
 
 | Path | What |
 |---|---|
-| `kit/` | The lab kit, the framework this cartridge shares with others: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, the menu, the multiply, a cycle-exact 6507 and the test tools. A copy of [atari-lab-kit](../atari-lab-kit); `kit/KIT.md` is its manual. Not edited here |
+| `kit/` | The lab kit, the framework this cartridge shares with others: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, the menu, the multiply, a cycle-exact 6507 and the test tools. A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit); `kit/KIT.md` is its manual. Not edited here |
 | `src/main.asm` | The cartridge: its slices, its rooms and their variables. `cart_rooms.inc`, `cart_menu.inc` and `cart_fixed.inc` are what it hands the kit |
 | `src/rooms/` | One file per room. Each room is its own program in its own slice |
 | `src/maths/` | The multiply and the network |
