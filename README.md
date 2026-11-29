@@ -2,7 +2,7 @@
 
 Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to turn. No processor in the cartridge: the console's own 6507 does every sum.
 
-**▶ [Play it in the browser](https://retroverse-studios.github.io/hands-on-ai-lab/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
+**▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
 **Status, 2026-11-29: early build 0.3.** The framework and two rooms. **Iced or hot**: a neural network learns which drinks you enjoy, on the console. With one neuron it never gets all four right; give it a hidden layer and it does. **Chaos game**: a dot jumps half way to a corner picked by dice, and a triangle of triangles appears; move the corners with the stick. About 33 more rooms are planned (`docs/03-lab-plan.md`).
 

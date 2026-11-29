@@ -101,7 +101,7 @@ def tall_lines(img):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=os.path.join(REPO, "build", "page"))
-    ap.add_argument("--base", default="", help="e.g. https://retroverse-studios.github.io/hands-on-ai-lab")
+    ap.add_argument("--base", default="", help="e.g. https://hands-on-ai.retroverse.studio")
     args = ap.parse_args()
     global BASE
     BASE = args.base.rstrip("/")
