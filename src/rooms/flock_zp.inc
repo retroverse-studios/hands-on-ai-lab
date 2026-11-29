@@ -14,12 +14,13 @@ FALI    ds 1                    ; ALIGN 0-3
 FCOH    ds 1                    ; COHERE 0-3
 FSIGHT  ds 1                    ; SIGHT 0-2: near, mid, far
 FSPEED  ds 1                    ; SPEED 0-2
-FKNOB   ds 1                    ; the knob chosen, 0-4
+FPOSTS  ds 1                    ; POSTS 0-2
+FKNOB   ds 1                    ; the knob chosen, 0-5
 FST     ds 1                    ; 0 the help page, 1 the room
 FRUN    ds 1                    ; 0 paused, 1 running
 FDIRTY  ds 1                    ; help: half lines drawn. Room: bit 0 the count, 1 and 2 the knob line's halves
 FI      ds 1                    ; whose turn it is
-FPH     ds 1                    ; how far its turn has got: 0, 1 looking; 2 steering and moving; 3 the round's count
+FPH     ds 1                    ; how far its turn has got: 0, 1 looking; 2 steering and moving; 3 the round's count; 4 the posts
 FCX     ds 1                    ; what the bird saw: the sum of where its neighbours are,
 FCY     ds 1
 FAX     ds 1                    ; of how their speeds differ from its own, an eighth each,
@@ -29,4 +30,3 @@ FSY     ds 1
 FJ      ds 1                    ; the bird being looked at
 FSTEP   ds 1                    ; birds flying the flock's way, at the last round's end
 FCLR    ds 1                    ; a new flock: steps to go. 24-13 clear a column, 12-1 make a bird
-FNUM    ds 2                    ; a number as characters

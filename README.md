@@ -4,24 +4,26 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.5.** The framework and eight rooms, each checked against a Python model of itself:
+**Status, 2026-11-29: early build 0.5.** The framework and nine rooms, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
 - **K-Means Stepper.** Sixty points sorted into groups a step at a time, from the [AI Toys](https://aitoys.borck.education/) toy of the same name. Two starts, two confident answers. Five sets of points, or place your own points and centres with the stick.
-- **Flock.** Twelve birds, three rules each, no leader. Steer the hawk into them.
+- **Flock.** Twelve birds, three rules each, no leader. Steer the hawk into them, or put posts in their way.
 - **Decision tree.** Two kinds of point, parted by yes or no questions, each a straight line. On the drinks pattern it gives up, until it is told to ask a question that looks useless.
 - **Dividing line.** One straight line between two kinds of point, nudged by each point it has wrong: a perceptron, one neuron by itself. On the tree's own points: ten nudges for the slant that took the tree 17 questions, and never an answer for the drinks pattern the tree solved in three.
 - **Life.** Conway's Game of Life on 96 by 64 cells that wrap at the edges, after [B3/S23](https://retroverse-studios.github.io/b3s23/). Seven seeds, and a cursor to draw your own.
 - **Datasaurus.** Thirteen sets of points with the same mean, spread and correlation: a dinosaur, a star, a bullseye. The console adds each one up itself. From the [AI Toys](https://aitoys.borck.education/) toy, with its figures.
+- **Best fit.** A line through eighteen points and a square on every point it misses. Move the line's ends until the squares are as small as the machine's. From the [AI Toys](https://aitoys.borck.education/) toy, with its points.
 
-About 27 more rooms are planned (`docs/03-lab-plan.md`).
+About 26 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
 ![Decision tree](assets/tree-iced.png) ![Dividing line](assets/neuron-slope.png)
 ![Life](assets/life-soup.png) ![Life, paused](assets/life-paused.png)
 ![Datasaurus](assets/datasaurus-dino.png) ![Datasaurus: the star](assets/datasaurus-star.png)
+![Best fit: the level line](assets/bestfit-flat.png) ![Best fit: matched](assets/bestfit-matched.png)
 
 ## What is checked
 
@@ -35,6 +37,7 @@ About 27 more rooms are planned (`docs/03-lab-plan.md`).
 - **Dividing line.** Each nudge by joystick: after every one the weights, the counts and the picture equal `sims/neuron_model.py`'s, with the line learned, placed by hand, and never learned on the drinks pattern (`tests/test_neuron.py`).
 - **Life.** Its grid equals `sims/life_model.py`'s after every frame, part way through a generation included, for every seed and for patterns drawn with the stick (`tests/test_life.py`).
 - **Datasaurus.** For all thirteen sets the five sums equal `sims/datasaurus_model.py`'s to the last bit, and so do the numbers shown and the picture (`tests/test_datasaurus.py`).
+- **Best fit.** The machine's line as the cartridge works it out equals `sims/bestfit_model.py`'s, and for every line set by joystick so do the area and the picture (`tests/test_bestfit.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.

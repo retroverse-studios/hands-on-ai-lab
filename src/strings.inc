@@ -5,6 +5,7 @@ ST_TREE = 0
 ST_NEURON = 27
 ST_KM = 35
 ST_DS = 58
+ST_BF = 76
 
 StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsT9, <SsT10, <SsT11, <SsT12, <SsT13, <SsT14, <SsT15, <SsT16, <SsT17
@@ -15,6 +16,7 @@ StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <(SsKV+0), <(SsKV+4), <(SsKV+8), <(SsKV+12)
         .byte <SsD0, <SsD1, <SsD2, <SsD3, <SsD4
         .byte <(SsDN+0), <(SsDN+10), <(SsDN+20), <(SsDN+30), <(SsDN+40), <(SsDN+50), <(SsDN+60), <(SsDN+70), <(SsDN+80), <(SsDN+90), <(SsDN+100), <(SsDN+110), <(SsDN+120)
+        .byte <SsB0, <SsB1, <SsB2, <SsB3
 StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsT9, >SsT10, >SsT11, >SsT12, >SsT13, >SsT14, >SsT15, >SsT16, >SsT17
         .byte >SsTV, >(SsTV+4), >(SsTV+8), >(SsTV+12), >(SsTV+16), >(SsTV+20), >(SsTV+24), >(SsTV+28), >(SsTV+32)
@@ -24,6 +26,7 @@ StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >(SsKV+0), >(SsKV+4), >(SsKV+8), >(SsKV+12)
         .byte >SsD0, >SsD1, >SsD2, >SsD3, >SsD4
         .byte >(SsDN+0), >(SsDN+10), >(SsDN+20), >(SsDN+30), >(SsDN+40), >(SsDN+50), >(SsDN+60), >(SsDN+70), >(SsDN+80), >(SsDN+90), >(SsDN+100), >(SsDN+110), >(SsDN+120)
+        .byte >SsB0, >SsB1, >SsB2, >SsB3
 StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 10, 10, 10, 10, 10, 10, 10, 8, 12
         .byte 4, 4, 4, 4, 4, 4, 4, 4, 4
@@ -33,6 +36,7 @@ StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 4, 4, 4, 4
         .byte 6, 4, 6, 4, 6
         .byte 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+        .byte 6, 6, 10, 10
 
 ; The Decision tree's. 0-3: what it is doing. 4-7: the score. 8-17: the knob
 ; line. 18-26: the knobs' values: DEPTH 1 to 5, STUCK, AUTO.
@@ -95,3 +99,9 @@ SsD3    .byte "> R "
 SsD4    .byte "      "
 SsDN
         include "datasaurus_names.inc"
+
+; Best fit's. 0, 1: the two areas. 2, 3: the line's two ends.
+SsB0    .byte "YOURS "
+SsB1    .byte "BEST  "
+SsB2    .byte "LEFT      "
+SsB3    .byte "RIGHT     "

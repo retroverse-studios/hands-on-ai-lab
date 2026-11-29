@@ -2,8 +2,8 @@
 ; draws them. A page is seven rows (the picture row of each line), then
 ; seven lines of 24 characters. Page numbers are the HELP_ constants in main.asm.
 
-HelpLo  .byte <HelpIced, <HelpChaos, <HelpKmeans, <HelpFlock, <HelpTree, <HelpNeuron, <HelpLife, <HelpDsaur
-HelpHi  .byte >HelpIced, >HelpChaos, >HelpKmeans, >HelpFlock, >HelpTree, >HelpNeuron, >HelpLife, >HelpDsaur
+HelpLo  .byte <HelpIced, <HelpChaos, <HelpKmeans, <HelpFlock, <HelpTree, <HelpNeuron, <HelpLife, <HelpDsaur, <HelpBfit
+HelpHi  .byte >HelpIced, >HelpChaos, >HelpKmeans, >HelpFlock, >HelpTree, >HelpNeuron, >HelpLife, >HelpDsaur, >HelpBfit
 
 HelpIced
         .byte 0, 16, 24, 32, 48, 56, 72
@@ -83,4 +83,14 @@ HelpDsaur
         .byte "THE SPREADS, AND R      "
         .byte "LEFT OR RIGHT: 12 MORE  "
         .byte "SETS. WATCH THE NUMBERS "
+        .byte "FIRE TO START           "
+
+HelpBfit
+        .byte 0, 16, 24, 32, 48, 56, 72
+        .byte "        BEST FIT        "
+        .byte "A LINE THROUGH POINTS   "
+        .byte "EACH POINT IT MISSES    "
+        .byte "MAKES A SQUARE          "
+        .byte "UP, DOWN: MOVE AN END   "
+        .byte "FIRE: THE MACHINE'S LINE"
         .byte "FIRE TO START           "

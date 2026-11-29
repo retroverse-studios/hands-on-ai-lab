@@ -13,21 +13,23 @@ SL_SQUARES      = 1             ; MulQS's tables, all 2K of the slice
 SL_ICED         = 2             ; the network and the Iced or hot room
 SL_CHAOS        = 3             ; the Chaos game
 SL_KMEANS       = 4             ; the K-Means Stepper
-SL_DATA         = 5             ; shared data: the network's two tables, every room's help page
+SL_DATA         = 5             ; every room's help page: the kit's HelpStep reads them from here
 SL_FLOCK        = 6             ; the Flock
 SL_TREE         = 7             ; the Decision tree
 SL_NEURON       = 8             ; Dividing line: one neuron
 SL_LIFE         = 9             ; Life
+SL_BFIT         = 19            ; Best fit
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
 SL_KM2          = 12            ; the K-Means Stepper's second slice: its text and its placing
 SL_KDATA        = 11            ; the K-Means Stepper's sets of points and its starts, read through FarRd
+SL_NN           = SL_KDATA      ; and the network's two tables, read through GetSig and GetDer
 SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr in the fixed slice
 
         include "kit_defs.inc"
 
-NROOMS          = 9
-NITEMS          = 8             ; rooms on the menu, four to a page
+NROOMS          = 10
+NITEMS          = 9             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -36,6 +38,7 @@ ROOM_TREE       = 5
 ROOM_NEURON     = 6
 ROOM_LIFE       = 7
 ROOM_DSAUR      = 8
+ROOM_BFIT       = 9
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -44,6 +47,7 @@ HELP_TREE       = 4
 HELP_NEURON     = 5
 HELP_LIFE       = 6
 HELP_DSAUR      = 7
+HELP_BFIT       = 8
 
 ; Each room's variables, laid over one another from ROOMZP.
         org ROOMZP
@@ -73,9 +77,12 @@ LIFEZP_END
         org ROOMZP
         include "rooms/datasaurus_zp.inc"
 DSAURZP_END
+        org ROOMZP
+        include "rooms/bestfit_zp.inc"
+BFITZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -117,7 +124,6 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
 ; Slice 5: shared data, read through the fixed slice.
         org SL_DATA * $800
         rorg $F000
-        include "nn_tables.inc"
         include "rooms/help.inc"
         ECHO "slice 5, data:", [$F800 - *]d, "bytes free"
 
@@ -155,7 +161,8 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         org SL_KDATA * $800
         rorg $F000
         include "kmeans_tables.inc"
-        ECHO "slice 11, K-means data:", [$F800 - *]d, "bytes free"
+        include "nn_tables.inc"
+        ECHO "slice 11, K-means data and the network's tables:", [$F800 - *]d, "bytes free"
 
 ; Slice 12: the K-Means Stepper's second slice.
         org SL_KM2 * $800
@@ -186,9 +193,15 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         rorg $F000
         include "datasaurus_4.inc"
 
-; Slices 19 to 62: empty, for the rooms to come.
-        org 19 * $800
+; Slice 19: Best fit.
+        org SL_BFIT * $800
         rorg $F000
-        ds (SLICES - 20) * $800, $FF
+        include "rooms/bestfit.inc"
+        ECHO "slice 19, Best fit:", [$F800 - *]d, "bytes free"
+
+; Slices 20 to 62: empty, for the rooms to come.
+        org 20 * $800
+        rorg $F000
+        ds (SLICES - 21) * $800, $FF
 
         include "kit_fixed.inc"

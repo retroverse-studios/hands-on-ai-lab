@@ -17,6 +17,9 @@ FEAR = 12                # the hawk is seen this far off
 EDGE = 12                # this near an edge, a bird turns back
 VMAX = (20, 28, 36)      # the SPEED knob: the most a bird moves each way, in sixteenths of a dot a turn
 SIGHT = (5, 8, 11)       # the SIGHT knob: how far a bird sees, each way, in dots
+POSTS = ((32, 24), (64, 40))    # the POSTS knob: none, the first, or both
+POST_NEAR = 6            # a post is seen this far off
+POST_PUSH = 16           # and pushes this hard: the hawk pushes 24
 
 
 def sat(a, b):
@@ -26,14 +29,27 @@ def sat(a, b):
     return 127 if r > 127 else -127 if r < -128 else r
 
 
+def part(a, k):
+    """a over 2 to the k, rounded towards nought. Rounding down instead, as a
+    plain shift does, pulls every bird up and to the left a little each
+    turn, and the flock ends its days in the top left corner."""
+    return -((-a) >> k) if a < 0 else a >> k
+
+
+def post_dots(n):
+    """The dots of the first n posts: a block three dots each way."""
+    return {(x + dx, y + dy) for x, y in POSTS[:n] for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+
+
 def sign_dead(v):
     """Which way a speed points, for the tail: 0 if it is under half a dot a turn."""
     return 0 if -8 < v < 8 else (1 if v > 0 else -1)
 
 
 class Flock:
-    def __init__(self, sep=2, ali=2, coh=2, sight=1, speed=1, rng=SEED, hawk=(2, 2)):
+    def __init__(self, sep=2, ali=2, coh=2, sight=1, speed=1, rng=SEED, hawk=(2, 2), posts=0):
         self.sep, self.ali, self.coh, self.sight, self.speed = sep, ali, coh, sight, speed
+        self.posts = posts
         self.rng = rng
         self.hawk = hawk
         self.restart()
@@ -54,6 +70,13 @@ class Flock:
         self.lit = set()
         for i in range(N):
             self.lit.update(self.marks(i))
+        self.lit |= post_dots(self.posts)
+
+    def set_posts(self, n):
+        """The POSTS knob: every post is rubbed out, and those there now are drawn."""
+        self.posts = n
+        self.lit -= post_dots(len(POSTS))
+        self.lit |= post_dots(n)
 
     def rand8(self):
         for _ in range(8):
@@ -78,15 +101,15 @@ class Flock:
                 continue
             cx += dx                         # COHERE: towards the middle of those it sees
             cy += dy
-            ax += (self.vx[j] - vx) >> 3     # ALIGN: towards their speed (rounded down)
-            ay += (self.vy[j] - vy) >> 3
+            ax += part(self.vx[j] - vx, 3)   # ALIGN: towards their speed, an eighth of the way
+            ay += part(self.vy[j] - vy, 3)
             if abs(dx) < NEAR and abs(dy) < NEAR:
                 sx -= dx                     # SEPARATE: away from the ones too near
                 sy -= dy
         sx = max(-31, min(31, sx)) * 4
         sy = max(-31, min(31, sy)) * 4
         for _ in range(self.coh):
-            vx, vy = sat(vx, cx >> 2), sat(vy, cy >> 2)
+            vx, vy = sat(vx, part(cx, 2)), sat(vy, part(cy, 2))
         for _ in range(self.ali):
             vx, vy = sat(vx, ax), sat(vy, ay)
         for _ in range(self.sep):
@@ -95,6 +118,11 @@ class Flock:
         if abs(hx) < FEAR and abs(hy) < FEAR:          # away from the hawk
             vx = sat(vx, -24 if hx >= 0 else 24)
             vy = sat(vy, -24 if hy >= 0 else 24)
+        for px, py in reversed(POSTS[:self.posts]):    # and from each post, less hard
+            dx, dy = px - x, py - y
+            if abs(dx) < POST_NEAR and abs(dy) < POST_NEAR:
+                vx = sat(vx, -POST_PUSH if dx >= 0 else POST_PUSH)
+                vy = sat(vy, -POST_PUSH if dy >= 0 else POST_PUSH)
         if x < EDGE:                                   # and back from the edges
             vx = sat(vx, 10)
         if x >= W - EDGE:
@@ -125,7 +153,8 @@ class Flock:
         self.lit.update(self.marks(i))
         self.turn = (i + 1) % N
         self.turns += 1
-        if self.turn == 0:                             # a round is over: how many fly the flock's way?
+        if self.turn == 0:                             # a round is over: the posts are drawn again, in case a bird crossed one,
+            self.lit |= post_dots(self.posts)          # and how many fly the flock's way?
             tx, ty = sum(self.vx) >= 0, sum(self.vy) >= 0
             self.in_step = sum((a >= 0) == tx and (b >= 0) == ty for a, b in zip(self.vx, self.vy))
 
@@ -163,6 +192,30 @@ class Flock:
         return out / N
 
 
+def roam(rounds=3000, **knobs):
+    """The share of the birds' time spent in the fullest quarter of the picture."""
+    f = Flock(**knobs).run(100)
+    q = [0, 0, 0, 0]
+    for _ in range(rounds):
+        f.run(1)
+        for x, y in zip(f.x, f.y):
+            q[(x >= W // 2) + 2 * (y >= H // 2)] += 1
+    return max(q) / sum(q)
+
+
+def crossings(rounds=3000, **knobs):
+    """How often a bird is on a post, and how often within sight of one, as shares of all bird turns."""
+    f = Flock(**knobs).run(100)
+    on = near = 0
+    for _ in range(rounds):
+        f.run(1)
+        for x, y in zip(f.x, f.y):
+            d = min(max(abs(x - px), abs(y - py)) for px, py in POSTS[:f.posts])
+            on += d <= 1
+            near += d < POST_NEAR
+    return on / (rounds * N), near / (rounds * N)
+
+
 def measure(rounds=400, **knobs):
     f = Flock(**knobs).run(200)
     tog = spr = 0
@@ -185,6 +238,13 @@ def checks():
     out.append((nc > sp * 1.4, f"COHERE at 0: the nearest neighbour is {nc:.1f} dots off, not {sp:.1f}"))
     _, ns = measure(sep=0)
     out.append((ns < 1.2, f"SEPARATE at 0: they pile up, {ns:.1f} dots apart"))
+    full = roam()
+    out.append((full < 0.4, f"left alone they roam: the fullest quarter of the picture has {100 * full:.0f}% of their time"))
+    on, near = crossings(posts=2)
+    tp, _ = measure(posts=2)
+    out.append((on < 0.002 and near > 0.01 and tp > 0.6,
+                f"two posts: a bird is within sight of one {100 * near:.1f}% of the time and on one {100 * on:.2f}%; "
+                f"they still fly together, {tp:.2f}"))
     return out
 
 

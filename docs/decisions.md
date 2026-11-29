@@ -238,6 +238,28 @@ The cost is the fixed slice: 101 bytes left of 2K. The next thing that wants a r
 
 The fixed slice is now at 94 bytes free, and each new room takes 7 of them for its place in the kit's tables. `rooms/datasaurus.md` has the room.
 
+## 33. Best fit, as the toy has it: the player sets the line and the squares are drawn
+
+**Status:** Accepted, 2026-11-29. Michael: "OK, best fit, how is that different from Dividing line."
+
+I had proposed a room about one outlier dragging the line. The toy's lesson is a different one, that best fit means least squares, and the house rule is that a room from AI Toys keeps the toy's lesson. So the room is the toy's: its eighteen points, a line set by its two ends, a literal square on each miss, and the machine's line to reveal. The outlier is left for when the room can take the player's own points.
+
+- **BEST is the area of the machine's line as drawn**, its ends rounded to whole points of score, added up the way the player's is. The exact optimum's area is 107.6 and rounds to the same 108. This way the player can reach BEST and cannot pass it.
+- **While the line moves, no squares.** Redrawing them takes most of a second. The line and the number follow the stick, and the squares come back when it is let go.
+- **How it differs from Dividing line** is set out in `rooms/best-fit.md`, since the question will be asked again.
+
+To make room for its help page, the network's two tables moved from the help-page slice to the K-means data slice, which the kit does not care about.
+
+## 34. The Flock gets posts, and stops drifting into a corner
+
+**Status:** Accepted, 2026-11-29. Michael: "I love the eagle, but is it possible to say somehow also add a pylon or some other obstacle. It's interesting to see the split and move... Should we make the eagle look like an eagle or leave everything as dots?" To the offer of posts: "yes".
+
+- **Posts on a knob**, 0, 1 or 2, at fixed places. A post pushes a bird as the hawk does, from half as far and two thirds as hard, so the flock parts round it and does not flee.
+- **Everything stays dots.** The picture uses both sprites; the hawk is the one object left, a single white dot.
+- **A fault found on the way.** Placing the posts meant asking where the birds spend their time, and the answer was the top left corner, 94% of it. The room's shifts rounded down, a small pull up and left on every bird every turn. They now round towards nought, and the flock roams. The figures in `rooms/flock.md` are the new ones; the lessons are unchanged and a little sharper, since the birds also fly together more.
+
+The fault had passed every check, because the cartridge matched the model and the model had the same shift. The model's own checks now ask where the flock spends its time.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

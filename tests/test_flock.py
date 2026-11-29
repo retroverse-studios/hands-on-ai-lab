@@ -19,6 +19,9 @@ from test_lab import Lab            # noqa: E402
 import flock_model as fm            # noqa: E402
 
 
+ALL_POSTS = fm.post_dots(len(fm.POSTS))
+
+
 def s8(v):
     return v - 256 if v & 0x80 else v
 
@@ -68,14 +71,19 @@ class Room:
         m = self.model
         m.sep, m.ali, m.coh, m.sight, m.speed = (self.z(k) for k in ("FSEP", "FALI", "FCOH", "FSIGHT", "FSPEED"))
         m.hawk = (self.z("FHX"), self.z("FHY"))
+        if self.z("FPOSTS") != m.posts:
+            m.set_posts(self.z("FPOSTS"))
         if clr:
             return
         guard = 0
         while m.turn != self.z("FI") and guard < fm.N:
             m.step()
             guard += 1
-        same = self.birds() == (m.x, m.y, m.fx, m.fy, m.vx, m.vy) and self.picture() == m.lit
-        if self.z("FPH") != 3 and m.turns >= fm.N:
+        got, want = self.picture(), m.lit
+        if self.z("FPH") >= 3:                  # the round's count and the posts' redrawing are still to come:
+            got, want = got - ALL_POSTS, want - ALL_POSTS    # until then the posts' own dots may differ
+        same = self.birds() == (m.x, m.y, m.fx, m.fy, m.vx, m.vy) and got == want
+        if self.z("FPH") < 3 and m.turns >= fm.N:
             same &= self.z("FSTEP") == m.in_step
         self.compared += 1
         if not same and self.first_bad is None:
@@ -140,7 +148,7 @@ def main():
     r.stage("far sight and fast")
 
     r.press(fire=True)                      # SEPARATE 0: they pile up
-    r.press("R")
+    r.press("R"); r.press("R")              # past POSTS, round to the first knob
     r.press("D"); r.press("D")
     r.press(fire=True)
     r.run(250)
@@ -151,6 +159,36 @@ def main():
     r.run(200)
     r.results.append((r.restarts == 2, "RESET makes a new flock"))
     r.stage("after RESET")
+
+    r.press(fire=True)                      # SEPARATE back to 2, then POSTS 1
+    r.press("U"); r.press("U")
+    r.press("L")                            # the knob before the first is the last: POSTS
+    r.press("U")
+    r.run(10)
+    one = fm.post_dots(1) <= r.picture() and not (fm.post_dots(2) - fm.post_dots(1)) & r.picture()
+    r.press(fire=True)
+    r.run(400)
+    r.results.append((r.z("FPOSTS") == 1 and one, "POSTS 1: one post is drawn, while it is paused"))
+    r.stage("with one post")
+    r.press(fire=True)
+    r.press("U")
+    r.press(fire=True)
+    r.run(500)
+    near = sum(1 for x, y in zip(*r.birds()[:2]) for px, py in fm.POSTS if max(abs(x - px), abs(y - py)) <= 1)
+    r.results.append((r.z("FPOSTS") == 2 and fm.post_dots(2) <= r.model.lit | ALL_POSTS,
+                      f"POSTS 2: two posts, and {near} birds on one of them at the end"))
+    r.stage("with two posts")
+    r.press(reset=True)
+    r.run(150)
+    r.stage("a new flock with the posts still there")
+    r.press(fire=True)
+    r.press("D"); r.press("D")
+    r.run(10)
+    r.results.append((r.z("FPOSTS") == 0 and not ALL_POSTS & r.picture() - r.model.lit,
+                      "POSTS 0: the posts are rubbed out"))
+    r.press(fire=True)
+    r.run(100)
+    r.stage("and with none again")
 
     r.results += fm.checks()                # the moment, from the model
 

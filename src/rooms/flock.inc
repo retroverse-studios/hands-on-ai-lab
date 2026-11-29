@@ -9,10 +9,12 @@ NBIRDS          = 12
 F_NEAR          = 4             ; closer than this each way, and they push apart
 F_FEAR          = 12            ; the hawk is seen this far off
 F_EDGE          = 12            ; this near an edge, a bird turns back
+F_PNEAR         = 6             ; a post is seen this far off,
+F_PPUSH         = 16            ; and pushes this hard: the hawk pushes 24
 ; Timer ticks each unit needs: its longest time measured with tools/run_lab.py, plus 2.
 F_CLEAR_TICKS   = 16
 F_MAKE_TICKS    = 22
-FNeed   .byte 21, 21, 29, 19    ; by FPH: looking, looking, steering and moving, counting
+FNeed   .byte 20, 20, 33, 19, 24    ; by FPH: looking, looking, steering and moving, counting, a post
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
@@ -35,6 +37,8 @@ FlockInit
         lda #1
         sta FSIGHT
         sta FSPEED
+        lda #0
+        sta FPOSTS
         rts
 
 ; FlockRestart: clear the picture, then twelve new birds from the dice.
@@ -102,10 +106,12 @@ FlockWork
         bcc .out
         jsr FlockText
         jmp .sched
-.turn   lda FRUN
+.turn   ldx FPH
+        cpx #4                  ; (the posts are drawn even when it is paused)
+        beq .go
+        lda FRUN
         beq .out
-        ldx FPH
-        lda INTIM
+.go     lda INTIM
         bmi .out
         cmp FNeed,x
         bcc .out
@@ -144,8 +150,9 @@ FlockFrame
         lda FRUN
         beq .paused
         lda joy                 ; running: the stick moves the hawk, a dot a frame
-        beq .done
-        bpl .nr                 ; bit 7: right
+        bne .stick
+        rts
+.stick  bpl .nr                 ; bit 7: right
         lda FHX
         cmp #94
         bcs .nr
@@ -176,13 +183,13 @@ FlockFrame
         and #$80
         beq .left
         inx
-        cpx #5
+        cpx #6
         bne .k
         ldx #0
         beq .k
 .left   dex
         bpl .k
-        ldx #4
+        ldx #5
 .k      stx FKNOB
         lda FDIRTY
         ora #6
@@ -205,6 +212,23 @@ FlockFrame
         lda FDIRTY
         ora #4
         sta FDIRTY
+        lda FPH                 ; the bird whose turn it is looks again, with the knobs as they now are
+        cmp #3
+        bcs .mid
+        lda #0
+        sta FPH
+.mid    cpx #5                  ; POSTS: rub them all out now, and draw those there are next.
+        bne .done               ; The bird whose turn it is starts its turn again
+        lda #$80
+        sta pDH
+        ldy #1
+        jsr FPost
+        ldy #0
+        jsr FPost
+        lda #0
+        sta FJ
+        lda #4
+        sta FPH
 .done   rts
 
 ; FlockMake: one step of a new flock: bird 12 - FCLR, at random, and drawn.
@@ -251,6 +275,9 @@ FlockMake
         bne .more
         lda #0
         sta FI
+        sta FJ
+        lda #4                  ; all made: the posts next
+        sta FPH
 .more   rts
 
 ; FRand: eight steps of the shift register: a roll of 0-255 in A.
@@ -275,7 +302,10 @@ FlockUnit
         bcc FLook
         bne .count
         jmp FSteer
-.count  jmp FCount
+.count  cpx #3
+        bne .posts
+        jmp FCount
+.posts  jmp FPosts
 
 ; Looking: six of the twelve birds a unit. Each one near enough to see adds to the sums.
         SUBROUTINE
@@ -296,8 +326,9 @@ FLook   txa
 .j      ldy FJ
         ldx FI
         cpy FI
-        beq .next
-        lda FX,y
+        bne .other
+        jmp .next
+.other  lda FX,y
         sec
         sbc FX,x
         sta mb                  ; how far across the other is
@@ -329,10 +360,13 @@ FLook   txa
         lda FCY
         adc pSL
         sta FCY
-        lda FVX,y               ; an eighth of how its speed differs from mine, rounded down
-        sec
+        lda FVX,y               ; an eighth of how its speed differs from mine, rounded towards
+        sec                     ; nought: rounding down pulls the whole flock up and to the left
         sbc FVX,x
-        cmp #$80
+        bpl .a1
+        clc
+        adc #7
+.a1     cmp #$80
         ror
         cmp #$80
         ror
@@ -344,7 +378,10 @@ FLook   txa
         lda FVY,y
         sec
         sbc FVY,x
-        cmp #$80
+        bpl .a2
+        clc
+        adc #7
+.a2     cmp #$80
         ror
         cmp #$80
         ror
@@ -397,8 +434,11 @@ FTimes  cpy #0
 ; {1} the speed, {2} the neighbours' sum, {3} the speeds' sum, {4} the push,
 ; {5} the place, {6} the hawk's place, {7} how wide the picture is that way.
         MAC FAXIS
-        lda {2}                 ; COHERE: a quarter of the way to the middle of those it sees
-        cmp #$80
+        lda {2}                 ; COHERE: a quarter of the way to the middle of those it sees,
+        bpl .cp                 ; rounded towards nought
+        clc
+        adc #3
+.cp     cmp #$80
         ror
         cmp #$80
         ror
@@ -471,43 +511,29 @@ FSteer  lda #$80
         ldx FI
         FAXIS FVX, FCX, FAX, FSX
         FAXIS FVY, FCY, FAY, FSY
-        lda FHX                 ; the hawk: near enough both ways?
-        sec
-        sbc FX,x
-        sta pSL
-        bpl .hx
-        eor #$FF
-        clc
-        adc #1
-.hx     cmp #F_FEAR
-        bcs .nohawk
+        lda FHX                 ; away from the hawk
+        sta pDL
         lda FHY
-        sec
-        sbc FY,x
-        sta pSH
-        bpl .hy
-        eor #$FF
-        clc
-        adc #1
-.hy     cmp #F_FEAR
-        bcs .nohawk
-        ldy #$E8                ; away from it: -24 if it is to the right or level, 24 if to the left
-        lda pSL
-        bpl .h1
-        ldy #24
-.h1     sty mb
-        lda FVX,x
-        jsr FSat
-        sta FVX,x
-        ldy #$E8
-        lda pSH
-        bpl .h2
-        ldy #24
-.h2     sty mb
-        lda FVY,x
-        jsr FSat
-        sta FVY,x
-.nohawk
+        sta pDH
+        lda #24
+        sta pSL+1
+        lda #F_FEAR
+        jsr FAway
+        ldy FPOSTS              ; and from each post, less hard
+.post   dey
+        bmi .noposts
+        sty pSH+1
+        lda FPostX,y
+        sta pDL
+        lda FPostY,y
+        sta pDH
+        lda #F_PPUSH
+        sta pSL+1
+        lda #F_PNEAR
+        jsr FAway
+        ldy pSH+1
+        jmp .post
+.noposts
         FEDGE FVX, FX, 96
         FEDGE FVY, FY, 64
         ldy FSPEED
@@ -727,9 +753,99 @@ FCount  lda #0
 .no     dex
         bpl .c
         sty FSTEP
-        lda #0
+        lda #0                  ; the posts are drawn again each round, in case a bird crossed one
+        sta FJ
+        lda #4
         sta FPH
         rts
+
+; FAway: bird X turns from the place at column pDL, row pDH, if it is
+; within A dots of it both ways: by the push in pSL+1, away from it. A place
+; level with the bird, or straight above or below, counts as to its right or
+; below it.
+        SUBROUTINE
+FAway   sta t0
+        lda pDL
+        sec
+        sbc FX,x
+        sta pSL
+        bpl .ax
+        eor #$FF
+        clc
+        adc #1
+.ax     cmp t0
+        bcs .no
+        lda pDH
+        sec
+        sbc FY,x
+        sta pSH
+        bpl .ay
+        eor #$FF
+        clc
+        adc #1
+.ay     cmp t0
+        bcs .no
+        lda pSL+1
+        ldy pSL
+        bmi .p1
+        eor #$FF
+        clc
+        adc #1
+.p1     sta mb
+        lda FVX,x
+        jsr FSat
+        sta FVX,x
+        lda pSL+1
+        ldy pSH
+        bmi .p2
+        eor #$FF
+        clc
+        adc #1
+.p2     sta mb
+        lda FVY,x
+        jsr FSat
+        sta FVY,x
+.no     rts
+
+; FPosts: draw the posts there are. FPost: post Y's nine dots, drawn, or
+; rubbed out if pDH bit 7 is set.
+        SUBROUTINE
+FPosts  lda #0                  ; one post a unit: FJ counts them
+        sta pDH
+        ldy FJ
+        cpy FPOSTS
+        bcc .one
+        sta FPH                 ; (A is 0) all drawn: the birds' turns again
+        rts
+.one    inc FJ
+FPost   sty pSH+1
+        lda #8
+        sta pSL+1
+.d      ldy pSH+1
+        ldx pSL+1
+        lda FPostY,y
+        clc
+        adc FOffY,x
+        pha
+        lda FPostX,y
+        clc
+        adc FOffX,x
+        tax
+        pla
+        tay
+        bit pDH
+        bmi .rub
+        jsr Plot
+        jmp .n
+.rub    jsr Unplot
+.n      dec pSL+1
+        bpl .d
+.x      rts
+
+FPostX  .byte 32, 64
+FPostY  .byte 24, 40
+FOffX   .byte $FF, 0, 1, $FF, 0, 1, $FF, 0, 1
+FOffY   .byte $FF, $FF, $FF, 0, 0, 0, 1, 1, 1
 
 ; ---------------------------------------------------------------- the text
 ; Each half line is one unit. FDIRTY bit 0: the count. 1 and 2: the knob line.
@@ -754,9 +870,9 @@ FlockText
         sbc #10
         ldx #"1"
 .units  ora #"0"
-        sta FNUM+1
-        stx FNUM
-        lda #FNUM
+        sta pDL+1               ; (scratch: the two characters)
+        stx pDL
+        lda #pDL
         sta tptr
         lda #0
         sta tptr+1
@@ -827,18 +943,19 @@ FSRun   .byte "STICK MOVES "
 FSRun2  .byte "THE HAWK    "
 FSLeft  .byte "< "
 FSEnd   .byte " > FIRE "
-FKMax   .byte 3, 3, 3, 2, 2
-FValBase .byte 0, 0, 0, 16, 28
+FKMax   .byte 3, 3, 3, 2, 2, 2
+FValBase .byte 0, 0, 0, 16, 28, 0
 FVals   .byte "   0", "   1", "   2", "   3"
         .byte "NEAR", " MID", " FAR"
         .byte "SLOW", " MID", "FAST"
-FNameLo .byte <FN0, <FN1, <FN2, <FN3, <FN4
+FNameLo .byte <FN0, <FN1, <FN2, <FN3, <FN4, <FN5
 FN0     .byte "SEPARATE  "
 FN1     .byte "ALIGN     "
 FN2     .byte "COHERE    "
 FN3     .byte "SIGHT     "
 FN4     .byte "SPEED     "
-        IF >FN0 != >FN4
+FN5     .byte "POSTS     "
+        IF >FN0 != >FN5
             ECHO "the Flock's knob names must share a page"
             ERR
         ENDIF

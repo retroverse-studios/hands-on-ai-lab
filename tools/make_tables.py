@@ -9,6 +9,7 @@ kmeans_tables.inc  the K-Means Stepper's five sets of 60 points and its starting
             from sims/kmeans_model.py.
 tree_tables.inc  the Decision tree's four sets of points, from sims/tree_model.py.
 datasaurus_*.inc  Datasaurus's thirteen sets, three a slice, their addresses and their names.
+bestfit_tables.inc  Best fit's eighteen points.
 life_tables.inc  Life's seeds and their names, from sims/life_model.py.
 neuron_tables.inc  the same four sets for Dividing line, and TILT's 32 directions.
 starts.inc  StartLo, StartHi: the 16 starts' seeds, the same as
@@ -24,6 +25,7 @@ import tree_model  # noqa: E402
 import neuron_model  # noqa: E402
 import life_model  # noqa: E402
 import datasaurus_model  # noqa: E402
+import bestfit_model  # noqa: E402
 
 
 def main(out):
@@ -123,6 +125,12 @@ def main(out):
         for name, _ in dm.SETS:
             assert len(name) <= 10
             f.write(f'        .byte "{name:10s}"\n')
+    bm = bestfit_model
+    with open(os.path.join(out, "bestfit_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/bestfit_model.py. Do not edit.\n")
+        f.write("; The eighteen points: half hours, and scores.\n")
+        f.write("BfPH    .byte " + ",".join(str(h) for h, _ in bm.POINTS) + "\n")
+        f.write("BfPY    .byte " + ",".join(str(y) for _, y in bm.POINTS) + "\n")
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")

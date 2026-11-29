@@ -18,7 +18,7 @@ Michael, 2026-11-29: "'One neuron' I think will confuse people. It looks more li
 
 Both halves are fair. A line among points looks like a line of best fit, and this is the opposite job: the line runs between the points, not through them. And "neuron" promises a network, which is Iced or hot. So the room is named for what the player sees. The help page says which side each kind belongs on. The word neuron stays in this document, in the source and on the landing page's card, since that is what the line is.
 
-A Best fit room is planned (`05-ai-toys.md`). When it is built the two should be told apart on their help pages: that one's line goes through the points, this one's between them.
+Best fit is built (`best-fit.md`), and its document has a table setting the two rooms side by side. Its help page begins A LINE THROUGH POINTS; this one's says the line parts pluses from boxes.
 
 ## The screen
 

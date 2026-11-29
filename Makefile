@@ -9,7 +9,7 @@ GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc src/maths/*.inc src/rooms/*.inc $(KIT)/src/*.inc)
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/life_tables.inc $(GEN)/datasaurus_tables.inc $(GEN)/nn_tables.inc
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/life_tables.inc $(GEN)/datasaurus_tables.inc $(GEN)/bestfit_tables.inc $(GEN)/nn_tables.inc
 
 all: $(ROM)
 
@@ -24,7 +24,7 @@ $(GEN)/squares.inc: $(KIT)/tools/make_squares.py
 	@mkdir -p $(GEN)
 	$(PY) $(KIT)/tools/make_squares.py $@
 # This cartridge's.
-$(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/life_tables.inc $(GEN)/datasaurus_tables.inc: tools/make_tables.py sims/datasaurus_model.py data/datasaurus.txt sims/nn_model.py sims/chaos_model.py sims/kmeans_model.py sims/tree_model.py sims/neuron_model.py sims/life_model.py
+$(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/kmeans_tables.inc $(GEN)/tree_tables.inc $(GEN)/neuron_tables.inc $(GEN)/life_tables.inc $(GEN)/datasaurus_tables.inc $(GEN)/bestfit_tables.inc: tools/make_tables.py sims/bestfit_model.py sims/datasaurus_model.py data/datasaurus.txt sims/nn_model.py sims/chaos_model.py sims/kmeans_model.py sims/tree_model.py sims/neuron_model.py sims/life_model.py
 	@mkdir -p $(GEN)
 	$(PY) tools/make_tables.py $(GEN)
 $(GEN)/nn_tables.inc: sims/nn_model.py
@@ -48,6 +48,7 @@ test: $(ROM)
 	$(PY) tests/test_neuron.py
 	$(PY) tests/test_life.py
 	$(PY) tests/test_datasaurus.py
+	$(PY) tests/test_bestfit.py
 	$(PY) $(KIT)/tests/test_mul.py
 	sh $(KIT)/tests/3e/run.sh
 
@@ -57,8 +58,8 @@ release: $(ROM)
 
 # Frame by frame in the 6507 model, with the longest time of each unit of work:
 #   make run ARGS="--frames 900 down@15 fire@60 fire@120"
-WATCH := MenuLine@0,IcedUnit@2,IcedText@2,NetHid@2,NetOut@2,NetUpdHid@2,NetUpdOut@2,CellDone@2,ChaosText@3,ChaosFrame@3,Dot@3,ClearStep@3,KmUnit@4,KmText@12,KmPlace@12,KmInput@4,KmFresh@4,FLook@6,FSteer@6,FCount@6,FlockMake@6,FlockText@6,FlockFrame@6,TrUnit@7,TrText@7,TrInput@7,OnUnit@8,OnText@8,OnInput@8,LfUnit@9,LfText@9,LfInput@9,DsAdd@13,DsStat@13,DsText@13,DsClear@13,GetRow,PutRow,DrawStr,DrawCell,HelpStep,Plot,ClearCol,SetCursor
+WATCH := MenuLine@0,IcedUnit@2,IcedText@2,NetHid@2,NetOut@2,NetUpdHid@2,NetUpdOut@2,CellDone@2,ChaosText@3,ChaosFrame@3,Dot@3,ClearStep@3,KmUnit@4,KmText@12,KmPlace@12,KmInput@4,KmFresh@4,FLook@6,FSteer@6,FCount@6,FPosts@6,FPost@6,FlockMake@6,FlockText@6,FlockFrame@6,TrUnit@7,TrText@7,TrInput@7,OnUnit@8,OnText@8,OnInput@8,LfUnit@9,LfText@9,LfInput@9,DsAdd@13,DsStat@13,DsText@13,DsClear@13,BfUnit@19,BfText@19,BfInput@19,BfCalc@19,GetRow,PutRow,DrawStr,DrawCell,HelpStep,Plot,ClearCol,SetCursor
 run: $(ROM)
-	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) --split IcedUnit:kk --split KmUnit:X --split TrUnit:X --split OnUnit:X --split LfUnit:X --split DsStat:X $(ARGS)
+	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) --split IcedUnit:kk --split KmUnit:X --split TrUnit:X --split OnUnit:X --split LfUnit:X --split DsStat:X --split BfUnit:X --split BfCalc:X $(ARGS)
 
 .PHONY: all test release run
