@@ -170,7 +170,7 @@ There is no speech input. The AtariVox only speaks: it has no microphone, and no
 - A maths library: multiply, divide, random numbers, the sigmoid table, a table of squares.
 - B3/S23's way of splitting work into units that each fit the time left in a frame, so no room can make the picture roll.
 
-**Each room is its own program.** Only one runs at a time, and it has the whole machine while it does: all the RAM, all the time in each frame. Choosing another room from the menu throws the first away, as B3/S23 moves between its three programs. Nothing is kept from one room to the next except what is saved to a SaveKey. So rooms can be built, tested and changed one at a time without touching the others.
+**Each room is its own program.** Only one runs at a time, and it has the whole machine while it does: all the RAM, all the time in each frame. Its variables in the console's 128 bytes start at `ROOMZP`, after the framework's and the multiply's 29, and are laid over every other room's (`src/rooms/*_zp.inc`); each must end by $F4, leaving 12 bytes for the stack. Choosing another room from the menu throws the first away, as B3/S23 moves between its three programs. Nothing is kept from one room to the next except what is saved to a SaveKey. So rooms can be built, tested and changed one at a time without touching the others.
 
 Rooms share code, not state. The kernels, the font, the knob line, the multiply and the rest above are written once and called by any room that wants them. A room that needs something different, such as its own picture, writes its own.
 

@@ -1,3 +1,5 @@
+# The first experiment, 2026-11-29: does XOR learn with whole numbers at all?
+# Superseded by sims/nn_model.py, which is the specification. Kept for the record.
 # Run: python3 sims/xor_fixed.py   (takes under a minute)
 # XOR with integer-only maths as a 6507 would do it.
 # activations: 0..255 means 0..1. weights: signed 16-bit, 8.8 (256 = 1.0).

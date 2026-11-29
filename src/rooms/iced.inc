@@ -17,10 +17,13 @@ ISURE   = rs+12                 ; and within 64 of the target
 IDIRTY  = rs+13                 ; help: bit n is line n. Room: bits 0, 1 the status line's halves, 2, 3 the knob line's
 ILAST   = rs+14                 ; IRIGHT of the last whole epoch
 IHALF   = rs+15                 ; the help page: which half of the line is next
+; IcedNext's answer, kept only until IcedUnit reads it, so it borrows two of
+; the network's scratch bytes, which no unit uses before reading them.
+IKIND   = kk                    ; the kind of the next unit
+IARG    = wb                    ; and its neuron or weight
 
-UNIT_TICKS      = 28            ; 1,792 cycles: room for any network unit
 TEXT_TICKS      = 32            ; 2,048: room for half a line of text
-CELLS_PER_EPOCH = 8
+CELLS_PER_EPOCH = 4             ; map squares redrawn after each epoch: all 96 every 24 epochs
 ST_ROW          = 64            ; the status line
 KN_ROW          = 72            ; the knob line
 
@@ -68,7 +71,11 @@ IcedWork
         bcc .out
         jsr IcedText
         jmp .sched
-.job    TIME_LEFT UNIT_TICKS
+.job    jsr IcedNext            ; the next unit, and the time it needs
+        sta t0
+        lda INTIM
+        bmi .out                ; the timer has run out
+        cmp t0
         bcc .out
         jsr IcedUnit
         jmp .sched
@@ -157,28 +164,52 @@ Restart ldx ISTART
         sta rngL
         lda StartHi,x
         sta rngH
-        jsr NetInit
         lda #0
         sta IRUN
         sta IEPL
         sta IEPH
         sta ISTEP
-        sta IJOB
         sta IRIGHT
         sta ISURE
         sta ILAST
         sta ICELL
         sta ILEFT
+        sta IUNIT
+        lda #3                  ; the job: new weights, a unit at a time
+        sta IJOB
         lda #$0F
         sta IDIRTY
         rts
 
 ; ---------------------------------------------------------------- the work
-; IcedUnit: one unit of the job under way, or start the next job.
+; Jobs: 1 a training step, 2 a map square, 3 new weights. A job runs to its
+; end before another starts, so the network's state is never shared.
+; Each unit has a kind, and each kind the timer ticks it needs: its longest
+; time, measured with tools/run_lab.py at HIDDEN 4, plus 2 ticks of margin.
+K_INIT0 = 0                     ; NetInitStart
+K_INITW = 1                     ; NetInitW, one weight
+K_HID   = 2                     ; NetHid, one hidden neuron
+K_OUT   = 3                     ; NetOut, then score the drink
+K_DOUT  = 4                     ; NetDeltaOut
+K_DHID  = 5                     ; NetDeltaHid, one hidden neuron
+K_UHID  = 6                     ; NetUpdHid, one hidden neuron
+K_UOUT  = 7                     ; NetUpdOut, then the step is done
+K_COUT  = 8                     ; NetOut, then the map square is drawn
+
+; Measured worst cases at HIDDEN 4, in cycles: 84, 443, 814, 1291, 211, 440,
+; 905, 1595, 1504. Each need is that over 64, rounded up, plus 2.
+Need    .byte 4, 9, 15, 23, 6, 9, 17, 27, 26
+KindLo  .byte <(NetInitStart-1), <(UInitW-1), <(NetHid-1), <(UOut-1), <(NetDeltaOut-1)
+        .byte <(NetDeltaHid-1), <(NetUpdHid-1), <(UUpdOut-1), <(UCellOut-1)
+KindHi  .byte >(NetInitStart-1), >(UInitW-1), >(NetHid-1), >(UOut-1), >(NetDeltaOut-1)
+        .byte >(NetDeltaHid-1), >(NetUpdHid-1), >(UUpdOut-1), >(UCellOut-1)
+
+; IcedNext: start a job if none is under way; set IKIND and IARG for its
+; next unit; A = the ticks that unit needs.
         SUBROUTINE
-IcedUnit
+IcedNext
         lda IJOB
-        bne .go
+        bne .have
         lda IRUN                ; choose the next job
         cmp #1
         bne .cell
@@ -211,47 +242,105 @@ IcedUnit
 .start  sta IJOB
         lda #0
         sta IUNIT
-.go     ldx IUNIT
-        inc IUNIT
-        cpx nh
-        bcs .past               ; units 0 to nh-1: the hidden neurons
-        jmp NetHid
+.have   lda IUNIT
+        ldx IJOB
+        cpx #3
+        bne .net
+        tax                     ; new weights: unit 0 the sizes, then a weight each
+        beq .k0
+        dex
+        stx IARG
+        lda #K_INITW
+        bne .set
+.k0     lda #K_INIT0            ; 0: so beq, not bne, always branches here
+        beq .set
+.net    cmp nh                  ; units 0 to nh-1: the hidden neurons
+        bcs .past
+        sta IARG
+        lda #K_HID
+        bne .set
 .past   bne .after
-        jsr NetOut              ; unit nh: the output
-        lda IJOB
-        cmp #1
-        beq .score
+        lda #K_OUT              ; unit nh: the output
+        cpx #1
+        beq .set
+        lda #K_COUT
+        bne .set
+.after  sec                     ; training only from here: d = unit - nh - 1
+        sbc nh
+        sbc #1
+        beq .dout
+        sec
+        sbc #1                  ; the hidden deltas
+        cmp nh
+        bcs .uh
+        sta IARG
+        lda #K_DHID
+        bne .set
+.uh     sec                     ; the hidden updates
+        sbc nh
+        cmp nh
+        bcs .uo
+        sta IARG
+        lda #K_UHID
+        bne .set
+.uo     lda #K_UOUT
+        bne .set
+.dout   lda #K_DOUT
+.set    sta IKIND
+        tax
+        lda Need,x
+        rts
+
+; IcedUnit: run the unit IcedNext chose.
+        SUBROUTINE
+IcedUnit
+        inc IUNIT
+        ldx IKIND
+        lda KindHi,x
+        pha
+        lda KindLo,x
+        pha
+        ldx IARG
+        rts
+
+        SUBROUTINE
+UInitW  jsr NetInitW
+        inx
+        cpx acc2                ; the last weight: the job is done
+        bne .x
+        lda #0
+        sta IJOB
+.x      rts
+
+        SUBROUTINE
+UCellOut
+        jsr NetOut
         jmp CellDone
-.score  lda outp                ; right: on the target's side of 128
+
+; UOut: the output, then score this drink. Right: on the target's side of
+; 128. Sure: within 64 of it.
+        SUBROUTINE
+UOut    jsr NetOut
+        lda outp
         eor tt
         bmi .wrong
         inc IRIGHT
-.wrong  lda tt                  ; sure: within 64 of it
+.wrong  lda tt
         bne .hi
         lda outp
         cmp #64
-        bcs .notsure
+        bcs .x
         bcc .sure
 .hi     lda outp
         cmp #192
-        bcc .notsure
+        bcc .x
 .sure   inc ISURE
-.notsure
-        rts
-.after  txa                     ; training only from here
-        sec
-        sbc nh                  ; 1: deltas; 2 to nh+1: hidden updates; nh+2: output update
-        cmp #1
-        bne .upd
-        jmp NetDeltas
-.upd    sec
-        sbc #2
-        cmp nh
-        bcs .last
-        tax
-        jmp NetUpdHid
-.last   jsr NetUpdOut
-        lda #0                  ; the step is done
+.x      rts
+
+; UUpdOut: the output's weights move, and the step is done.
+        SUBROUTINE
+UUpdOut jsr NetUpdOut
+        lda #0
         sta IJOB
         inc ISTEP
         lda ISTEP

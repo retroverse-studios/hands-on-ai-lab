@@ -23,7 +23,6 @@ nh      ds 1
 nshift  ds 1
 w2base  ds 1
 n2      ds 1
-nw      ds 1
 WL      ds NMAXW
 WH      ds NMAXW
 XB      ds 3

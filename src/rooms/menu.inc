@@ -2,10 +2,7 @@
 ; Every line of text is one unit of work, drawn when there is time.
 
 NITEMS  = 1                     ; rooms built so far
-msel    = rs                    ; the chosen item
-mdirty  = rs+1                  ; lines still to draw: bit n is line n
-mline   = rs+2
-mhalf   = rs+3                  ; which half of the line is next: 0 left, 1 right
+; Its variables are in menu_zp.inc.
 TEXT_TICKS = 32                 ; 2,048 cycles: room for half a line of text
 
 ML_ITEM0 = 2                    ; the first item's line

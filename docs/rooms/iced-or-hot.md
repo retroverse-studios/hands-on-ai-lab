@@ -38,11 +38,14 @@ Knobs: **HIDDEN** 0 to 4 (0 is one neuron), starting at 0. **RATE** 1, 2, 4, 8, 
 
 Training and drawing are split into units of work that each fit in the time left in a frame, as B3/S23 does:
 
-- a training step is: one unit per hidden neuron, one for the output, one for all the deltas, one per hidden neuron's update, one for the output's update. None is over about 1,500 cycles;
-- a map square is: one unit per hidden neuron, one for the output, one to draw the square;
-- a line of text is one unit.
+- a training step is: one unit per hidden neuron, one for the output, one for the output's delta, one per hidden neuron's delta, one per hidden neuron's update, one for the output's update;
+- a map square is: one unit per hidden neuron, then one for the output and drawing the square;
+- new weights, after a knob or RESET: one unit to size the network, then one per weight;
+- half a line of text is one unit.
 
-After each epoch (four training steps) the room redraws 8 map squares, so the whole map refreshes every 12 epochs while it trains. While paused it redraws continuously.
+Each kind of unit has a measured worst case, and starts only when the timer has that much time left, plus 2 ticks. The table is `Need` in `src/rooms/iced.inc`.
+
+After each epoch (four training steps) the room redraws 4 map squares, so the whole map refreshes every 24 epochs while it trains. While paused it redraws continuously.
 
 RIGHT and SURE count the outputs the network gave during the epoch's training steps, before each step's weights moved. That saves four extra forward passes an epoch. So the epoch at which it reports SURE can be one later than `sims/nn_model.py learn` reports, which checks after the epoch.
 
@@ -50,10 +53,11 @@ RIGHT and SURE count the outputs the network gave during the epoch's training st
 
 From `tests/test_lab.py` and `tools/run_lab.py`, in the cycle-exact 6507:
 
-- HIDDEN 2, RATE 8, start 1: every weight equals the model's through 1,500 steps; SURE after 375 epochs, as the model gives by the room's rule. About 4,400 frames, 73 seconds.
-- HIDDEN 2, RATE 16, start 1: SURE after 197 epochs, about 2,800 frames, 46 seconds. Slower than the half a minute hoped for: the map squares drawn between epochs, and units that start only when 28 timer ticks are left, cost more than estimated. To tune.
+- HIDDEN 2, RATE 8, start 1: every weight equals the model's through 1,500 steps; SURE after 375 epochs, as the model gives by the room's rule. 2,994 frames, 50 seconds.
+- HIDDEN 2, RATE 16, start 1: SURE after 197 epochs, 1,570 frames, 26 seconds. (Early build 0.1 took 46: a unit started only with 28 ticks left whatever its size, and 8 squares were drawn an epoch.)
+- HIDDEN 0 to 4 at RATE 1 and 16, with RESET and knob changes while training: every frame 262 lines.
 - HIDDEN 0, RATE 16, start 1: 801 epochs without SURE; RIGHT never above 3/4. It settles on OR.
-- The longest unit of work is a half line of text, 1,855 cycles. The longest network unit is 1,017 cycles (the deltas, HIDDEN 2).
+- The longest unit of work is a half line of text, 1,836 cycles. The longest network unit is the output's update at HIDDEN 4, 1,595 cycles with its bookkeeping. Early build 0.1 did all the deltas as one unit, 1,841 cycles at HIDDEN 4, and set up a new network in one go, about 5,000 cycles: both ran past the end of a frame. Fixed in 0.2.
 - The stack reaches $F6; the variables end at $F3.
 
 ## Must reproduce

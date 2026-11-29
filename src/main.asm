@@ -69,50 +69,30 @@ pSL     ds 2
 pSH     ds 2
 pDL     ds 2
 pDH     ds 2
-; the network (src/maths/net.inc)
-NMAXW   = 17                    ; 4 hidden x 3, then 5
-rngL    ds 1
-rngH    ds 1
-nh      ds 1
-nshift  ds 1
-w2base  ds 1
-n2      ds 1
-WL      ds NMAXW
-WH      ds NMAXW
-XB      ds 3
-HID     ds 5
-DHL     ds 4
-DHH     ds 4
-dol     ds 1
-doh     ds 1
-tt      ds 1
-outp    ds 1
-acc0    ds 1
-acc1    ds 1
-acc2    ds 1
-wi      ds 1
-ti      ds 1
-cnt     ds 1
-jj      ds 1
-kk      ds 1
-wb      ds 1
-inp     ds 2
-; each room's own, shared because only one room runs at a time
-rs      ds 16
-ZPEND
-        ECHO "zero page: $80 to", ZPEND-1, "-", [$100 - ZPEND]d, "bytes left for the stack"
-        IF ZPEND > $F4
-            ECHO "zero page leaves under 12 bytes for the stack"
+; Text and drawing use the multiply's result bytes as scratch: no room
+; draws in the middle of a multiply.
+g1      = r0
+g2      = r1
+gy      = r2
+wp      = mw                    ; and mw+1
+
+; Each room's own variables start here, laid over one another: only one
+; room runs at a time, and starting a room starts its variables afresh.
+; Every block must end by $F4, which leaves 12 bytes for the stack
+; (tests/test_lab.py measures how deep it goes).
+ROOMZP
+        org ROOMZP
+        include "rooms/menu_zp.inc"
+MENUZP_END
+        org ROOMZP
+        include "rooms/iced_zp.inc"
+ICEDZP_END
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4
+            ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
-
-; Text and drawing borrow the network's scratch bytes. They never run in
-; the middle of a network unit.
-g1      = wi
-g2      = ti
-gy      = cnt
-wp      = acc0                  ; and acc1
-NUMBUF  = DHL                   ; 8 bytes for numbers turned into text
+ZPEND   = ICEDZP_END            ; the deepest, for tests/test_lab.py
 
 ; ---------------------------------------------------------------- the slices
         seg code

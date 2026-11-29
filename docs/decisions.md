@@ -138,5 +138,4 @@ At `retroverse-studios/hands-on-ai-lab`, laid out as B3/S23 is: the landing page
 - Whether anything needs typing, and so a keyboard controller.
 - Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.
 - Whether the keyboard controller is worth supporting for ELIZA.
-- Iced or hot, or milk and lemon, for the XOR puzzle.
 - Whether to credit VectorFall as the inspiration in what is published, and how.

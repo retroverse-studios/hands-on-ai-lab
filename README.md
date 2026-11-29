@@ -4,16 +4,16 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://retroverse-studios.github.io/hands-on-ai-lab/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.1.** The framework and the first room. The menu, and **Iced or hot**: a neural network learns which drinks you enjoy, on the console. With one neuron it never gets all four right; give it a hidden layer and it does. About 32 more rooms are planned (`docs/03-lab-plan.md`).
+**Status, 2026-11-29: early build 0.2.** The framework and the first room. 0.2 fixes frames that ran long at HIDDEN 3 and 4 and when changing a knob, and learns in 26 seconds instead of 46. The menu, and **Iced or hot**: a neural network learns which drinks you enjoy, on the console. With one neuron it never gets all four right; give it a hidden layer and it does. About 32 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png)
 
 ## What is checked
 
-`make test` runs these, and each has a control that must fail:
+`make test` runs these. The arithmetic and format checks each include a control that must fail, so a pass means something:
 
 - **The arithmetic.** Both multiply routines against Python on 56,832 products each. The network's training on the 6507 against `sims/nn_model.py`, every weight after every step, for 0 to 4 hidden neurons (`tests/maths/`).
-- **The cartridge.** Driven with the joystick in a cycle-exact 6507: Iced or hot's weights equal the model's through 1,500 training steps, it reaches SURE at the epoch the model says, one neuron never does, every frame is 262 lines, and no read or write strays (`tests/test_lab.py`).
+- **The cartridge.** Driven with the joystick in a cycle-exact 6507: Iced or hot's weights equal the model's through 1,500 training steps, it reaches SURE at the epoch the model says, one neuron never does, every HIDDEN and RATE setting trains, every frame is 262 lines, and no read or write strays (`tests/test_lab.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 tools/check_page.py` checks the browser player in headless Chrome.

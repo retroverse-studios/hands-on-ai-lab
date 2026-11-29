@@ -7,8 +7,10 @@
    every weight equals sims/nn_model.py's after the same number of steps. It
    reaches SURE at the epoch the room's rule gives.
 2. HIDDEN 0, RATE 16, start 1: one neuron. Never SURE, and RIGHT never 4/4.
-3. Every frame of both is 262 lines, with no read or write outside RAM and
-   the chips, and the stack never reaches the variables.
+3. Every setting: HIDDEN 0 to 4 at RATE 1 and 16, each trained for a while,
+   with RESET and knob changes along the way.
+4. Every frame of all three is 262 lines, with no read or write outside RAM
+   and the chips, and the stack never reaches the variables.
 
 docs/rooms/iced-or-hot.md lists what the room must reproduce.
 """
@@ -130,9 +132,38 @@ def check_one_neuron(results):
     return lab
 
 
+def check_every_setting(results):
+    lab = Lab()
+    lab.into_room()
+    lab.press("R")                          # to RATE
+    for _ in range(4):
+        lab.press("D")                      # 16 -> 1
+    lab.press("L")                          # back to HIDDEN
+    seen = []
+    for rate_presses in (0, 4):             # RATE 1, then 16
+        lab.press("R")
+        for _ in range(rate_presses):
+            lab.press("U")
+        lab.press("L")
+        for hidden in range(5):
+            if hidden:
+                lab.press("U")
+            lab.press(fire=True)            # run
+            for _ in range(240):
+                lab.frame()
+            lab.press(fire=True)            # pause
+            seen.append((lab.z("nh"), 1 << lab.z("nshift"), lab.epochs()))
+        for _ in range(4):
+            lab.press("D")                  # HIDDEN back to 0
+        lab.press(reset=True)               # and the next start
+    ok = [s[:2] for s in seen] == [(h, r) for r in (1, 16) for h in range(5)] and all(s[2] > 0 for s in seen)
+    results.append((ok, "every setting trained: " + ", ".join(f"H{h} R{r} {e} epochs" for h, r, e in seen)))
+    return lab
+
+
 def main():
     results = []
-    labs = [check_learns(results), check_one_neuron(results)]
+    labs = [check_learns(results), check_one_neuron(results), check_every_setting(results)]
     for lab in labs:
         m = lab.m
         zp_end = lab.sym["ZPEND"]

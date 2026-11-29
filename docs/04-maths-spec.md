@@ -95,23 +95,24 @@ From `python3 tests/maths/test_net.py --full`. The harness is a 4K ROM run in B3
 | 3 | 7,812 |
 | 4 | 10,154 |
 
-- **RAM:** 87 bytes of the console's 128 for a network of up to 4 hidden neurons, its workings and the multiply's. In the lab it can move to a RAM bank if zero page is needed for other things. The routines read it only through zero-page addressing, so that move needs care: see below.
+- **RAM:** 85 bytes of the console's 128 for a network of up to 4 hidden neurons, its workings and the multiply's: 14 for the multiply, shared by every room, and 71 for the network. In the cartridge the network's 71 are part of the room's own variables, laid over other rooms' (`src/rooms/iced_zp.inc`).
 
 ## What that means for the room
 
 With two hidden neurons at rate 8, learning to "sure" takes 374 × 4 = 1,496 steps, about 8.2 million cycles.
 
-- With the 96 by 80 picture on screen, B3/S23 has about 5,000 cycles a frame for work. That is about one step a frame, so **about 27 seconds** to learn, watching. At rate 16, about 15 seconds.
+- With the 96 by 80 picture on screen, B3/S23 has about 5,000 cycles a frame for work. That is about one step a frame, so about 27 seconds to learn, watching. At rate 16, about 15 seconds. **Measured in the cartridge, 2026-11-29:** 50 seconds at rate 8 and 26 seconds at rate 16, including redrawing the map (`docs/rooms/iced-or-hot.md`).
 - With the picture off between updates (turbo), roughly 20,000 cycles a frame: **about 7 seconds**.
 - The map of answers, 16 by 16, needs 256 forward passes of about 2,500 cycles each: about 640,000 cycles, so a full redraw takes about two seconds with the picture on. It would be redrawn a strip at a time while the network learns, which should look like a scan line passing over it.
 
 Those last two figures are estimates built on the measured step cost and B3/S23's measured budget. The lab's own frame budget is not set yet.
 
+**As units.** In the cartridge a training step is split into units that each fit the time between pictures: one per hidden neuron forward, the output, the output's delta, one per hidden delta, one per hidden update, and the output's update. The longest is the output's update at 4 hidden neurons, 1,595 cycles with its bookkeeping. Setting up a network is units too, one weight each. `src/maths/net.inc` lists them; `Train` and `NetInit` run them in order for the tests.
+
 **Faster if needed.** Half of the training inputs are 0, and `mul(w, 0)` is always 0, so skipping those multiplies would save about a quarter of a step. Not done, because it is not needed yet.
 
 ## Open
 
-- Where the network's 87 bytes live in the lab, zero page or a RAM bank. The routines use `(inp),y` and zero-page arrays, which assume zero page.
 - Whether a preset start that gets stuck exists, for the room to show that networks can fail.
 - The drink mixer has 5 inputs, not 2. `NIN` in `src/maths/net.inc` is a constant now, and becomes a setting then.
 

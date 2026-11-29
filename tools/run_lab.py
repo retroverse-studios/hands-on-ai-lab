@@ -49,7 +49,10 @@ def main():
         trail.append((m.pc, m.sp, m.a, m.x, m.y))
         key = (m.pc, None if m.pc >= 0xF800 else (None if m.e3bank is not None else m.e3slice))
         if key in watch:
-            open_.append((watch[key], m.clk, m.sp))
+            name = watch[key]
+            if name == "IcedUnit":                    # by the kind of unit it runs
+                name = f"IcedUnit kind {m.ram[sym['kk'] & 0x7F]}"
+            open_.append((name, m.clk, m.sp))
         step()
         while open_ and m.sp > open_[-1][2]:
             name, start, _ = open_.pop()

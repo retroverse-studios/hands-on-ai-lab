@@ -8,6 +8,8 @@ sh tests/3e/run.sh
 
 The lab is settled at 128K (decision 15), so only three files matter: `selftest-128k.bin`, `gridtest.bin` and `broken-64k.bin`. The others show how far past 128K a cartridge goes, which is only of interest.
 
+Then the lab itself: `downloads/hands-on-ai-lab.bin`. The menu should come up, fire enters Iced or hot, and with HIDDEN set to 2 and RATE 16 it should say SURE AFTER 197 EPOCHS in about half a minute, the same as in the browser.
+
 The files to copy to each cartridge are in `tests/3e/build/`:
 
 | File | What it tests |
@@ -55,5 +57,7 @@ To fill in.
 | PlusCart | | | | | | | | |
 | Harmony | | | | | | | | |
 | Stella | | | | | | | | |
+
+And the lab ROM: did the menu show, and did Iced or hot reach SURE AFTER 197 EPOCHS on each?
 
 Note each cartridge's firmware version beside its row.

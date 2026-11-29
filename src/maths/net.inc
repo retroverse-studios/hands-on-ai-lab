@@ -16,9 +16,21 @@ NIN     = 2
 ; ---------------------------------------------------------------- NetInit
 ; In: rngL rngH, the seed (not 0). nh, nshift. Out: random weights, the
 ; bias inputs set. Each weight takes sixteen steps of the LFSR, then is its
-; low 9 bits less 256: -256 to 255.
+; low 9 bits less 256: -256 to 255. Hidden weights first, row by row.
+; As units: NetInitStart, then NetInitW for X = 0 to acc2-1, in order.
         SUBROUTINE
-NetInit lda nh
+NetInit jsr NetInitStart
+        ldx #0
+.w      jsr NetInitW
+        inx
+        cpx acc2
+        bne .w
+        rts
+
+; NetInitStart: the sizes and the bias inputs. acc2 = how many weights.
+        SUBROUTINE
+NetInitStart
+        lda nh
         asl
         clc
         adc nh
@@ -36,8 +48,12 @@ NetInit lda nh
         sta XB+NIN
         ldx nh
         sta HID,x               ; the hidden layer's bias
-        ldx #0
-.w      ldy #16
+        rts
+
+; NetInitW: weight X, from the next sixteen steps of the LFSR. X is kept.
+        SUBROUTINE
+NetInitW
+        ldy #16
 .s      lsr rngH
         ror rngL
         bcc .n
@@ -53,9 +69,6 @@ NetInit lda nh
         sec
         sbc #1                  ; bit 8 clear: $FF, set: $00
         sta WH,x
-        inx
-        cpx acc2
-        bne .w
         rts
 
 ; ---------------------------------------------------------------- Sum
@@ -137,7 +150,8 @@ Sum     stx wi
 ;
 ;   NetHid      X = j: hidden neuron j's output into HID+j
 ;   NetOut      the output into outp
-;   NetDeltas   the output's delta into dol/doh, the hidden deltas into DHL/DHH
+;   NetDeltaOut the output's delta into dol/doh
+;   NetDeltaHid X = j: hidden neuron j's delta into DHL+j/DHH+j
 ;   NetUpdHid   X = j: hidden neuron j's weights move
 ;   NetUpdOut   the output's weights move
 
@@ -183,8 +197,9 @@ NetOut  jsr OutInputs
         sta outp
         rts
 
+; NetDeltaOut: the output's delta into dol/doh, -63 to 63.
         SUBROUTINE
-NetDeltas
+NetDeltaOut
         lda tt                  ; e = tt - outp, signed 16-bit
         sec
         sbc outp
@@ -196,17 +211,20 @@ NetDeltas
         lda Der,x
         sta mb
         jsr MulQS
-        lda r1                  ; the output's delta, -63 to 63
+        lda r1
         sta dol
         lda r2
         sta doh
-        lda nh
-        beq .done
-        lda #0                  ; hidden deltas, from the output weights before they move
-        sta jj
-.d      lda w2base
+        rts
+
+; NetDeltaHid: X = j: hidden neuron j's delta into DHL/DHH, from the output
+; weights before any of them moves.
+        SUBROUTINE
+NetDeltaHid
+        stx jj
+        txa
         clc
-        adc jj
+        adc w2base
         tax
         lda WL,x
         sta mw
@@ -229,11 +247,7 @@ NetDeltas
         sta DHL,x
         lda r2
         sta DHH,x
-        inc jj
-        lda jj
-        cmp nh
-        bne .d
-.done   rts
+        rts
 
         SUBROUTINE
 NetUpdHid
@@ -306,7 +320,16 @@ Forward ldx #0
 ; before learning; every weight moved once.
         SUBROUTINE
 Train   jsr Forward
-        jsr NetDeltas
+        jsr NetDeltaOut
+        ldx #0
+        cpx nh
+        beq .out
+.d      stx wi
+        jsr NetDeltaHid
+        ldx wi
+        inx
+        cpx nh
+        bne .d
         ldx #0
         cpx nh
         beq .out

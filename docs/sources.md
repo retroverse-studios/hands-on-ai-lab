@@ -14,7 +14,7 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 
 | The network learns XOR from 500 of 500 random starts with 2 to 4 hidden neurons and never with one neuron. The 6507 matches the model to the bit. `MulQS` takes 119 cycles on average, `MulSA` 303. A training step with two hidden neurons takes about 5,500 cycles | `sims/nn_model.py stats 500`, `tests/maths/test_mul.py`, `tests/maths/test_net.py --full`, run 2026-11-29. `04-maths-spec.md` gives the figures |
 
-| Early build 0.1: Iced or hot matches the model to the bit through 1,500 steps, reaches SURE at 375 and 197 epochs at rates 8 and 16, every frame 262 lines | `tests/test_lab.py` and `tools/run_lab.py`, run 2026-11-29. The checker's emulator (6502.ts) shows one 260-line frame, number 51 after power-on, whatever the program does; the cycle-exact model and Gopher2600 show 262 there. Treated as a quirk of 6502.ts |
+| Iced or hot matches the model to the bit through 1,500 steps, and reaches SURE at 375 and 197 epochs at rates 8 and 16, in 50 and 26 seconds. Every frame 262 lines at every setting | `tests/test_lab.py` and `tools/run_lab.py`, run 2026-11-29. The checker's emulator (6502.ts) shows one 260-line frame, number 51 after power-on, whatever the program does; the cycle-exact model and Gopher2600 show 262 there. Treated as a quirk of 6502.ts |
 | The browser player runs the 128K 3E ROM when told the type | `tools/check_page.py` in headless Chrome, 2026-11-29 |
 
 ## 2. Read on the web
@@ -55,7 +55,6 @@ Every one of these should be checked before it is published.
 - That the full lab needs 50 to 60K of ROM.
 - That a text screen of 13 lines of 24 characters can be drawn into the 96 by 80 picture and read comfortably with its 30 Hz flicker.
 
-- That the lab will have about 5,000 cycles a frame for work with the 96 by 80 picture on, as B3/S23 does, and about 20,000 with it off. So that the network learns XOR in about 27 seconds on screen.
 
 - Every "fit" in `01-ideas.md`: good, easy, possible. No routine has been written or timed for any of them.
 - That a Mandelbrot picture would take minutes.
