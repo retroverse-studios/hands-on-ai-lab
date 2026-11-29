@@ -1,12 +1,12 @@
 ; The menu: the lab's title and its rooms. Up and down choose, fire enters.
 ; Every line of text is one unit of work, drawn when there is time.
 
-NITEMS  = 2                     ; rooms built so far
+NITEMS  = 4                     ; rooms built so far
 ; Its variables are in menu_zp.inc.
 
 ML_ITEM0 = 2                    ; the first item's line
-ITEM_BITS = %00001100           ; all the item lines' bits
-ALL_LINES = %01111111
+ITEM_BITS = %00111100           ; all the item lines' bits
+ALL_LINES = %11111111
 
         SUBROUTINE
 MenuInit
@@ -138,13 +138,12 @@ Bits    .byte 1,2,4,8,16,32,64,128
 
 ; Picture row of each line. Lines sit on multiples of 8 so they never touch
 ; rows 6 and 7 of an 8-row band.
-MLRow   .byte 0, 16, 32, 40, 56, 64, 72
-MLLo    .byte <M0, <M1, 0, 0, <M3, <M4, <M5
-MLHi    .byte >M0, >M1, 0, 0, >M3, >M4, >M5
+MLRow   .byte 0, 8, 24, 32, 40, 48, 64, 72
+MLLo    .byte <M0, <M1, 0, 0, 0, 0, <M4, <M5
+MLHi    .byte >M0, >M1, 0, 0, 0, 0, >M4, >M5
 
 M0      .byte "    HANDS-ON AI LAB     "
-M1      .byte "     CHOOSE A ROOM      "
-M3      .byte "UP DOWN  CHOOSE         "
+M1      .byte "  UP OR DOWN TO CHOOSE  "
 M4      .byte "FIRE     ENTER          "
 M5      .byte "SELECT   BACK TO MENU   "
 Mark    .byte "> "
@@ -154,8 +153,10 @@ NoMark  .byte "  "
             ERR
         ENDIF
 
-ItemLo  .byte <I0, <I1
-ItemHi  .byte >I0, >I1
-MenuRoom .byte ROOM_ICED, ROOM_CHAOS
+ItemLo  .byte <I0, <I1, <I2, <I3
+ItemHi  .byte >I0, >I1, >I2, >I3
+MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK
 I0      .byte "ICED OR HOT           "
 I1      .byte "CHAOS GAME            "
+I2      .byte "K-MEANS STEPPER       "
+I3      .byte "FLOCK                 "

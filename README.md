@@ -4,9 +4,17 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.3.** The framework and two rooms. **Iced or hot**: a neural network learns which drinks you enjoy, on the console. With one neuron it never gets all four right; give it a hidden layer and it does. **Chaos game**: a dot jumps half way to a corner picked by dice, and a triangle of triangles appears; move the corners with the stick. About 33 more rooms are planned (`docs/03-lab-plan.md`).
+**Status, 2026-11-29: early build 0.4.** The framework and four rooms, each checked against a Python model of itself:
+
+- **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
+- **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
+- **K-Means Stepper.** Sixty points sorted into groups a step at a time, from the [AI Toys](https://aitoys.borck.education/) toy of the same name. Two starts, two confident answers.
+- **Flock.** Twelve birds, three rules each, no leader. Steer the hawk into them.
+
+About 31 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
+![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
 
 ## What is checked
 
@@ -15,6 +23,7 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 - **The arithmetic.** Both multiply routines against Python on 56,832 products each. The network's training on the 6507 against `sims/nn_model.py`, every weight after every step, for 0 to 4 hidden neurons (`tests/maths/`).
 - **The cartridge.** Driven with the joystick in a cycle-exact 6507: Iced or hot's weights equal the model's through 1,500 training steps, it reaches SURE at the epoch the model says, one neuron never does, every HIDDEN and RATE setting trains, every frame is 262 lines, and no read or write strays (`tests/test_lab.py`).
 - **The Chaos game.** Driven with the joystick, its picture equals `sims/chaos_model.py`'s dot for dot at five settings, and after a corner is moved and after RESET (`tests/test_chaos.py`).
+- **K-Means Stepper and the Flock.** The same way: after every step, and after every frame, the cartridge's state and picture equal the model's (`tests/test_kmeans.py`, `tests/test_flock.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 tools/check_page.py` checks the browser player in headless Chrome.
@@ -47,7 +56,7 @@ python3 tools/run_lab.py 1500 fire@60 fire@120 fire@200   # frame by frame, with
 
 | Path | What |
 |---|---|
-| `src/main.asm` | The fixed 2K: the frame, the 96 by 80 picture, input, text, map squares, starting rooms |
+| `src/main.asm` | The fixed 2K: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, starting rooms |
 | `src/rooms/` | One file per room. Each room is its own program in its own slice |
 | `src/maths/` | The multiply and the network |
 | `sims/` | The Python models, the answer keys |

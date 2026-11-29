@@ -149,11 +149,22 @@ Mandelbrot gets its shortcuts as settings, with a count of the work saved. Decis
 
 Good or bad (sentiment), Real or fake (a classifier against the generator's titles), Tokens, and a Word map. A terminal over the PlusCart's WiFi as a separate small project, because there the console does none of the work.
 
+## 23. The site is at hands-on-ai.retroverse.studio
+
+**Status:** Accepted, 2026-11-29. Michael added the name; GitHub Pages serves the repository there.
+
+## 24. A box-art landing page, with the real screens straight under it
+
+**Status:** Proposed, 2026-11-29. Michael asked whether to go over the top, as Atari's advertising did, or keep the plain 8-bit page, and pointed at deep-six.retroverse.studio.
+
+Proposed: go over the top, in the Deep Six's style. A painted hero in the manner of a 1981 box, a large plain title, the rooms as cartridge-box cards. And keep the joke honest, as the boxes never did: the real screens directly under the painting, at their real size. The gap between the two is the point, and for a lab about AI it is a good one: the painting is what people imagine AI is, and the green dots are what it is made of.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.
 - A "wait, what?" moment for each room not taken from AI Toys.
 - Whether anything needs typing, and so a keyboard controller.
+- The landing page's painting: what is in it. Proposed: a 1981 airbrushed laboratory, a glowing lattice of spheres and lines over a wood-grain console, a flock of birds leaving it.
 - Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.
 - Whether the word rooms go on a second cartridge, Hands-on AI Lab: Words.
 - Whether the keyboard controller is worth supporting for ELIZA.

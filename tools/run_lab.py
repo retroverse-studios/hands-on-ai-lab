@@ -34,11 +34,13 @@ def main():
     # The profiler: the longest each routine took, from its first instruction
     # to its return (the stack pointer back above where it started).
     # Slices share addresses, so a routine below $F800 is known by its address and slice.
-    SLICE_OF = {"Menu": 0, "Iced": 2, "Net": 2, "Cell": 2, "Help": 2, "Chaos": 3, "Dot": 3, "ClearStep": 3}
+    SLICE_OF = {"Menu": 0, "Iced": 2, "Net": 2, "Cell": 2, "Help": 2, "Chaos": 3, "Dot": 3, "ClearStep": 3, "Km": 4, "F": 6}
     watch = {}
     for n in ("IcedUnit", "IcedText", "HelpLine", "MenuLine", "NetHid", "NetOut",
               "NetUpdHid", "NetUpdOut", "CellDone", "DrawStr", "DrawCell",
-              "ChaosText", "ChaosHelp", "ChaosFrame", "Dot", "ClearStep", "Plot", "ClearCol", "SetCursor"):
+              "ChaosText", "ChaosFrame", "Dot", "ClearStep", "Plot", "ClearCol", "SetCursor",
+              "HelpStep", "KmUnit", "KmText", "KmInput",
+              "FLook", "FSteer", "FCount", "FlockMake", "FlockText", "FlockFrame"):
         if n in sym:
             sl = None if sym[n] >= 0xF800 else next(v for k, v in SLICE_OF.items() if n.startswith(k))
             watch[(sym[n], sl)] = n
@@ -53,6 +55,8 @@ def main():
             name = watch[key]
             if name == "IcedUnit":                    # by the kind of unit it runs
                 name = f"IcedUnit kind {m.ram[sym['kk'] & 0x7F]}"
+            if name == "KmUnit":                      # by its job
+                name = f"KmUnit job {m.x}"
             open_.append((name, m.clk, m.sp))
         step()
         while open_ and m.sp > open_[-1][2]:

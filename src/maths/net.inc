@@ -6,7 +6,9 @@
 ; neuron j's NIN+1 weights at j*(NIN+1), then the output's at w2base.
 ; The bias is an input that is always 255: XB+NIN and HID+nh hold it.
 ;
-; Needs mul.inc (MulQS, MulSSigned), and the tables Sig and Der.
+; Needs mul.inc (MulQS, MulSSigned), and GetSig and GetDer: A = Sig[X], A = Der[X].
+; On the cartridge those two tables are in the data slice, so they are read
+; through the fixed slice.
 ; Zero page the includer must define:
 ; rngL rngH nh nshift w2base n2   WL WH (NMAXW each)  XB (NIN+1)  HID (5)
 ;   DHL DHH (4 each)  dol doh tt outp  acc0 acc1 acc2  wi ti cnt jj kk wb  inp (2)
@@ -136,12 +138,11 @@ Sum     stx wi
         lsr
         ora t0
         tax
-        lda Sig,x
-        rts
-.low    lda Sig
-        rts
-.high   lda Sig+255
-        rts
+        jmp GetSig
+.low    ldx #0
+        jmp GetSig
+.high   ldx #255
+        jmp GetSig
 
 ; ---------------------------------------------------------------- the units
 ; A training step and a forward pass are split into units, each well under
@@ -208,7 +209,7 @@ NetDeltaOut
         sbc #0
         sta mw+1
         ldx outp
-        lda Der,x
+        jsr GetDer
         sta mb
         jsr MulQS
         lda r1
@@ -238,8 +239,9 @@ NetDeltaHid
         lda r2
         sta mw+1
         ldx jj
-        ldy HID,x
-        lda Der,y
+        lda HID,x
+        tax
+        jsr GetDer
         sta mb
         jsr MulQS
         ldx jj

@@ -2,7 +2,6 @@
 ; docs/rooms/chaos-game.md is the specification; sims/chaos_model.py the
 ; model this must match dot for dot.
 
-CH_LINES        = 7             ; lines on the help page
 CH_CLEAR_TICKS  = 16            ; a step of clearing: 14 measured
 CH_DOT_TICKS    = 15            ; a dot: 13 measured, with the multiply
 CH_HOLD         = 20            ; frames a moved corner waits before the picture starts again
@@ -58,11 +57,14 @@ ChaosWork
         sta CRUN
         jmp ChaosRestart
 .help   lda CDIRTY
-        cmp #2*CH_LINES
+        cmp #14
         bcs .out
         TIME_LEFT TEXT_TICKS
         bcc .out
-        jsr ChaosHelp
+        lda CDIRTY
+        ldx #HELP_CHAOS
+        jsr HelpStep
+        inc CDIRTY
         jmp .help
 .room   cmp #0
         bne .sched
@@ -495,9 +497,6 @@ ChaosText
         sta tlen
         jmp DrawStr
 
-ChaosHelp
-        HELPSTEP CDIRTY, CHRow, CHLo, CHHi
-
 ; ---------------------------------------------------------------- tables
         include "chaos_tables.inc"
 
@@ -521,14 +520,3 @@ CSLeft  .byte "< "
 CSEnd   .byte " > FIRE "
 CSRun   .byte "STICK MOVES "
 CSRun2  .byte "A CORNER    "
-
-CHRow   .byte 0, 16, 24, 32, 48, 56, 72
-CHLo    .byte <CH0, <CH1, <CH2, <CH3, <CH4, <CH5, <CH6
-CHHi    .byte >CH0, >CH1, >CH2, >CH3, >CH4, >CH5, >CH6
-CH0     .byte "       CHAOS GAME       "
-CH1     .byte "A DOT JUMPS HALF WAY TO "
-CH2     .byte "A CORNER PICKED BY DICE "
-CH3     .byte "AGAIN AND AGAIN         "
-CH4     .byte "WHAT WILL RANDOM JUMPS  "
-CH5     .byte "DRAW?                   "
-CH6     .byte "FIRE TO START           "

@@ -49,11 +49,14 @@ IcedWork
         sta IST                 ; paused. The map and the two lines draw over the help.
         jmp Restart
 .help   lda IDIRTY
-        cmp #2*HELP_LINES
+        cmp #14
         bcs .out
         TIME_LEFT TEXT_TICKS
         bcc .out
-        jsr HelpLine
+        lda IDIRTY
+        ldx #HELP_ICED
+        jsr HelpStep
+        inc IDIRTY
         jmp .help
 .room   cmp #0
         bne .sched
@@ -580,24 +583,7 @@ Buf4    lda #NUMBUF
 
 Pow2    .byte 1, 2, 4, 8, 16
 
-; ---------------------------------------------------------------- the help page
-HELP_LINES = 7
-
-HelpLine
-        HELPSTEP IDIRTY, HRow, HLo, HHi
-
 HBits   .byte 1,2,4,8,16,32,64,128
-HRow    .byte 0, 16, 24, 32, 48, 56, 72
-HLo     .byte <H0, <H1, <H2, <H3, <H4, <H5, <H6
-HHi     .byte >H0, >H1, >H2, >H3, >H4, >H5, >H6
-H0      .byte "      ICED OR HOT       "
-H1      .byte "ACROSS: HOW HOT THE DAY "
-H2      .byte "UP: HOW HOT THE DRINK   "
-H3      .byte "LIT: YOU WILL ENJOY IT  "
-H4      .byte "CAN ONE NEURON LEARN    "
-H5      .byte "WHAT YOU ENJOY?         "
-H6      .byte "FIRE TO START           "
-
 ; ---------------------------------------------------------------- tables
 In0     .byte 0, 0, 255, 255    ; how hot the day is
 In1     .byte 0, 255, 0, 255    ; how hot the drink is

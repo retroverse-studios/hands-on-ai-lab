@@ -30,6 +30,9 @@ SL_MENU         = 0
 SL_SQUARES      = 1             ; MulQS's tables, all 2K of the slice
 SL_ICED         = 2             ; the network and the Iced or hot room
 SL_CHAOS        = 3             ; the Chaos game
+SL_KMEANS       = 4             ; the K-Means Stepper
+SL_DATA         = 5             ; shared data: the network's two tables, every room's help page
+SL_FLOCK        = 6             ; the Flock
 SQ_SLICE        = SL_SQUARES    ; tells mul.inc to switch the tables in
 RAM_PIC         = 0             ; the RAM bank that holds the picture
 
@@ -43,10 +46,16 @@ TEXT_TICKS      = 32            ; timer ticks a half line of text needs: 2,048 c
 ST_ROW          = 64            ; every room's status line
 KN_ROW          = 72            ; and its knob line
 
-NROOMS          = 3
+NROOMS          = 5
 ROOM_MENU       = 0
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
+ROOM_KMEANS     = 3
+ROOM_FLOCK      = 4
+HELP_ICED       = 0             ; the help pages, in rooms/help.inc
+HELP_CHAOS      = 1
+HELP_KMEANS     = 2
+HELP_FLOCK      = 3
 
 ; ---------------------------------------------------------------- zero page
         seg.u vars
@@ -98,8 +107,14 @@ ICEDZP_END
         org ROOMZP
         include "rooms/chaos_zp.inc"
 CHAOSZP_END
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4
+        org ROOMZP
+        include "rooms/kmeans_zp.inc"
+KMEANSZP_END
+        org ROOMZP
+        include "rooms/flock_zp.inc"
+FLOCKZP_END
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -132,10 +147,29 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         include "rooms/chaos.inc"
         ECHO "slice 3, Chaos game:", [$F800 - *]d, "bytes free"
 
-; Slices 4 to 62: empty, for the rooms to come.
-        org 4 * $800
+; Slice 4: the K-Means Stepper.
+        org SL_KMEANS * $800
         rorg $F000
-        ds (SLICES - 5) * $800, $FF
+        include "rooms/kmeans.inc"
+        ECHO "slice 4, K-Means Stepper:", [$F800 - *]d, "bytes free"
+
+; Slice 5: shared data, read through the fixed slice.
+        org SL_DATA * $800
+        rorg $F000
+        include "nn_tables.inc"
+        include "rooms/help.inc"
+        ECHO "slice 5, data:", [$F800 - *]d, "bytes free"
+
+; Slice 6: the Flock.
+        org SL_FLOCK * $800
+        rorg $F000
+        include "rooms/flock.inc"
+        ECHO "slice 6, Flock:", [$F800 - *]d, "bytes free"
+
+; Slices 7 to 62: empty, for the rooms to come.
+        org 7 * $800
+        rorg $F000
+        ds (SLICES - 8) * $800, $FF
 
 ; ---------------------------------------------------------------- the fixed slice
         org (SLICES - 1) * $800
@@ -414,6 +448,42 @@ Plot    txa
 
 BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
 
+; Unplot: put out the dot at column X (0-95), row Y (0-79).
+        SUBROUTINE
+Unplot  txa
+        and #7
+        sta g1
+        txa
+        lsr
+        lsr
+        lsr
+        tax
+        lda ColWLo,x
+        sta wp
+        lda ColWHi,x
+        and #$FB                ; the read port
+        sta wp+1
+        tya
+        eor #$FF
+        sec
+        adc #79
+        tay
+        lda #RAM_PIC
+        sta $3E
+        ldx g1
+        lda BitMask,x
+        eor #$FF
+        and (wp),y
+        tax
+        lda wp+1
+        ora #$04                ; the write port
+        sta wp+1
+        txa
+        sta (wp),y
+        lda curslice
+        sta $3F
+        rts
+
 ; ClearCol: clear picture rows 0-63 of column X (0-11), 8 dots wide.
 ; The two lines of text under them are left alone.
         SUBROUTINE
@@ -479,6 +549,61 @@ PosObject
         sta.wx HMP0,x
         sta RESP0,x
         rts
+
+; GetSig, GetDer: A = Sig[X], A = Der[X]: the network's two tables, in the
+; data slice.
+        SUBROUTINE
+GetSig  lda #SL_DATA
+        sta $3F
+        lda Sig,x
+        jmp .back
+GetDer  lda #SL_DATA
+        sta $3F
+        lda Der,x
+.back   pha
+        lda curslice
+        sta $3F
+        pla
+        rts
+
+; HelpStep: draw half line A (0-13) of help page X: line A / 2, its left
+; half first. A page is seven rows, then seven lines of 24 characters, in
+; the data slice. The room counts the half lines and stops at 14.
+        SUBROUTINE
+HelpStep
+        lsr                     ; the line. Carry: the right half
+        tay
+        lda curslice
+        pha
+        lda #SL_DATA            ; the text is read from the data slice, and PutPair
+        sta curslice            ; puts the slice back after each pair of characters
+        sta $3F
+        lda HelpLo,x
+        sta tptr
+        lda HelpHi,x
+        sta tptr+1
+        lda #0
+        bcc .l
+        lda #12
+.l      sta tcol
+        lda (tptr),y            ; the line's row
+        sta trow
+        lda tcol
+        clc
+        adc HelpOff,y           ; where the line's characters are in the page
+        adc tptr
+        sta tptr
+        bcc .n
+        inc tptr+1
+.n      lda #12
+        sta tlen
+        jsr DrawStr
+        pla
+        sta curslice
+        sta $3F
+        rts
+
+HelpOff .byte 7, 31, 55, 79, 103, 127, 151
 
 ; DrawStr: tlen characters (even) from tptr, at column tcol (even) and
 ; picture row trow. Each line of characters is 5 rows and a blank row under
@@ -567,18 +692,17 @@ DrawCell
         include "maths/mul.inc"
         include "font.inc"
         include "dither.inc"
-        include "nn_tables.inc"
 
 PlaceP0 .byte $40,$C0           ; the fine shift for each frame: even, odd
 PlaceP1 .byte $30,$B0
 
 ; The rooms. A room's work routine takes A = 0 or 1 (see RoomWork) and must
 ; not start anything it cannot finish before the timer runs out.
-RoomSlice  .byte SL_MENU, SL_ICED, SL_CHAOS
-RoomInitLo .byte <(MenuInit-1), <(IcedInit-1), <(ChaosInit-1)
-RoomInitHi .byte >(MenuInit-1), >(IcedInit-1), >(ChaosInit-1)
-RoomWorkLo .byte <(MenuWork-1), <(IcedWork-1), <(ChaosWork-1)
-RoomWorkHi .byte >(MenuWork-1), >(IcedWork-1), >(ChaosWork-1)
+RoomSlice  .byte SL_MENU, SL_ICED, SL_CHAOS, SL_KMEANS, SL_FLOCK
+RoomInitLo .byte <(MenuInit-1), <(IcedInit-1), <(ChaosInit-1), <(KmInit-1), <(FlockInit-1)
+RoomInitHi .byte >(MenuInit-1), >(IcedInit-1), >(ChaosInit-1), >(KmInit-1), >(FlockInit-1)
+RoomWorkLo .byte <(MenuWork-1), <(IcedWork-1), <(ChaosWork-1), <(KmWork-1), <(FlockWork-1)
+RoomWorkHi .byte >(MenuWork-1), >(IcedWork-1), >(ChaosWork-1), >(KmWork-1), >(FlockWork-1)
 
         ECHO "fixed slice:", [$FFFC - *]d, "bytes free"
         org (SLICES - 1) * $800 + $7FC

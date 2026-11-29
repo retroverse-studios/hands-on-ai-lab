@@ -64,6 +64,11 @@ Init    lda #>SqLo
         include "mul.inc"
         include "net.inc"
 
+GetSig  lda Sig,x               ; on the cartridge these switch to the data slice
+        rts
+GetDer  lda Der,x
+        rts
+
 Halt    jmp Halt                ; the test returns here
 
 Reset   sei

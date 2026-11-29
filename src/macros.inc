@@ -88,29 +88,3 @@
         lda #0
 .t      cmp #{1}
         ENDM
-
-; HELPSTEP var, rows, lo, hi: draw the next half line of a page of text and
-; step on. var counts half lines: line var/2, left half first. The page's
-; lines are 24 characters each; rows, lo and hi are tables of each line's
-; picture row and address. The caller stops when var reaches twice the lines.
-        MAC HELPSTEP
-        lda {1}
-        lsr
-        tax                     ; the line
-        lda #0
-        bcc .l
-        lda #12                 ; the right half
-.l      sta tcol
-        clc
-        adc {3},x
-        sta tptr
-        lda {4},x
-        adc #0
-        sta tptr+1
-        lda {2},x
-        sta trow
-        lda #12
-        sta tlen
-        inc {1}
-        jmp DrawStr
-        ENDM

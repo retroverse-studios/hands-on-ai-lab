@@ -96,6 +96,8 @@ section p + p{margin-top:.8rem}
       <a href="#play">Play</a>
       <a href="#moment">Iced or hot</a>
       <a href="#chaos">Chaos game</a>
+      <a href="#kmeans">K-means</a>
+      <a href="#flock">Flock</a>
       <a href="#rooms">The rooms</a>
       <a href="#how">How</a>
       <a href="https://github.com/retroverse-studios/hands-on-ai-lab">GitHub</a>
@@ -118,7 +120,7 @@ section p + p{margin-top:.8rem}
         <a class="btn btn-ghost" href="downloads/hands-on-ai-lab.bin" download>&#9660; Download the ROM</a>
       </div>
       <p class="facts">
-        <span>Early build: 2 rooms so far</span>
+        <span>Early build: 4 rooms so far</span>
         <span>128K 3E cartridge</span>
         <span>NTSC</span>
       </p>
@@ -137,7 +139,7 @@ section p + p{margin-top:.8rem}
     <p class="player-note">
       Press POWER ON. Up and down choose a room, Space enters it, and Space again starts it. Space runs and pauses.
       While a room is paused, left and right choose a knob and up and down change it. SELECT goes back to the menu.
-      In the Chaos game the arrow keys move a corner while it runs.
+      In the Chaos game the arrow keys move a corner while it runs; in the Flock they move the hawk. K-Means Stepper steps with Space.
       The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.
     </p>
   </div>
@@ -178,15 +180,48 @@ section p + p{margin-top:.8rem}
   </div>
 </section>
 
+<section id="kmeans">
+  <div class="container">
+    <h2>TWO CONFIDENT ANSWERS: K-MEANS STEPPER</h2>
+    <p>Sixty support tickets as dots, and a machine that sorts them into groups a step at a time. It uses the same sixty points as the <a href="https://aitoys.borck.education/k-means-stepper/">K-Means Stepper</a> web toy. Run it from start A, then from start B.</p>
+    <div class="pair">
+      <div>
+        <img src="assets/kmeans-assign.png" width="640" height="424" alt="Lines from sixty points to three centres, with MOVED 60 and DIST 20.44">
+        <p>The first step: every point throws a line to its nearest centre. Next the centres move to the middle of their points, and it goes round again.</p>
+      </div>
+      <div>
+        <img src="assets/kmeans-converged.png" width="640" height="424" alt="Three star-shaped groups and the word CONVERGED, DIST 6.15">
+        <p>Converged from start A: the middle clump joined the group on the left. From start B it joins the right, and ten of the sixty points change sides. Both times it says CONVERGED.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flock">
+  <div class="container">
+    <h2>NOBODY LEADS: THE FLOCK</h2>
+    <div class="pair">
+      <div>
+        <img src="assets/flock.png" width="640" height="424" alt="Twelve small marks close together, a white hawk in the corner, and IN STEP 10">
+        <p>Twelve birds, each with a tail showing where it is heading. Ten of the twelve are flying the same way. The white mark is the hawk: steer it into them.</p>
+      </div>
+      <div>
+        <p style="font-size:1.35rem;color:var(--body);margin-top:0">Each bird sees only its neighbours and follows three rules: keep apart, line up, stay together. The flock is not written anywhere in the program.</p>
+        <p style="font-size:1.35rem;color:var(--body)">Turn ALIGN to 0 and they mill about like midges. Turn SEPARATE to 0 and they pile into one dot. Every bird on the cartridge is checked against the same rules in Python, turn for turn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="rooms">
   <div class="container">
     <h2>THE ROOMS</h2>
-    <p>The plan is about 35 rooms behind one menu, each one idea you can play with in 90 seconds. Two are built. Several come from Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
+    <p>The plan is about 35 rooms behind one menu, each one idea you can play with in 90 seconds. Four are built. Several come from Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
     <div class="themes" style="margin-top:1.3rem">
       <div class="theme live"><h3>MACHINES THAT LEARN</h3><ul>
-        <li><b>Iced or hot: playable now</b></li><li>One neuron and Perceptron</li><li>The drink mixer</li><li>Matchboxes: hexapawn and MENACE</li><li>Mouse in a maze</li><li>Memory that repairs</li><li>K-means stepper</li><li>Decision tree</li><li>Ball on a slope</li><li>Squares (best fit)</li><li>Twenty questions</li></ul></div>
-      <div class="theme"><h3>SIMPLE RULES, LIFELIKE RESULTS</h3><ul>
-        <li>Life</li><li>Flock</li><li>Langton's ant</li><li>One-line worlds</li><li>Wires and brains</li><li>Breeding</li></ul></div>
+        <li><b>Iced or hot: playable now</b></li><li>One neuron and Perceptron</li><li>The drink mixer</li><li>Matchboxes: hexapawn and MENACE</li><li>Mouse in a maze</li><li>Memory that repairs</li><li><b>K-Means Stepper: playable now</b></li><li>Decision tree</li><li>Ball on a slope</li><li>Squares (best fit)</li><li>Twenty questions</li></ul></div>
+      <div class="theme live"><h3>SIMPLE RULES, LIFELIKE RESULTS</h3><ul>
+        <li><b>Flock: playable now</b></li><li>Life</li><li>Langton's ant</li><li>One-line worlds</li><li>Wires and brains</li><li>Breeding</li></ul></div>
       <div class="theme"><h3>DATA AND DOUBT</h3><ul>
         <li>Threshold dial</li><li>Datasaurus</li><li>Mean vs median</li><li>Rigged exam (overfit)</li></ul></div>
       <div class="theme"><h3>CHANCE AND BELIEF</h3><ul>

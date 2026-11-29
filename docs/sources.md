@@ -22,6 +22,8 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 
 | The Chaos game's picture equals its model's dot for dot at five settings; 600 dots in 600 frames at SLOW, about 650 a second at FAST; a dot takes at most 809 cycles | `tests/test_chaos.py` and `tools/run_lab.py`, run 2026-11-29 |
 
+| K-Means Stepper: from the toy's 60 points and starts, the cartridge converges to groups of 28, 20, 12 from start A and 18, 30, 12 from B, 10 points apart, with distances 6.15 and 6.27 (the toy: 6.18 and 6.26). Flock: bird for bird equal to the model through 2,300 turns; each bird moves 9 times a second | `tests/test_kmeans.py`, `tests/test_flock.py`, and the two models' own checks, run 2026-11-29 |
+
 ## 2. Read on the web
 
 | Claim | How it was read |
