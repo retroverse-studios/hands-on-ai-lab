@@ -155,7 +155,7 @@ Good or bad (sentiment), Real or fake (a classifier against the generator's titl
 
 ## 24. A box-art landing page, with the real screens straight under it
 
-**Status:** Proposed, 2026-11-29. Michael asked whether to go over the top, as Atari's advertising did, or keep the plain 8-bit page, and pointed at deep-six.retroverse.studio.
+**Status:** Accepted, 2026-11-29. Michael: "Let's use the alternative, it is much better. Go with version C, feels more active." On whether unrealistic art fits: "they'll already be puzzled by the AI concepts so I think this works." It is now `index.html`, with painting C. The plain page it replaced is in the repository's history. Michael asked whether to go over the top, as Atari's advertising did, or keep the plain 8-bit page, and pointed at deep-six.retroverse.studio.
 
 **Update, 2026-11-29:** built as `boxart.html`, beside the plain page and not in place of it, for Michael to compare. Three candidate paintings, switched by the A, B, C buttons on the page. `art/README.md` says how they were made.
 
@@ -166,7 +166,6 @@ Proposed: go over the top, in the Deep Six's style. A painted hero in the manner
 - Which rooms go in. `03-lab-plan.md` lists 33.
 - A "wait, what?" moment for each room not taken from AI Toys.
 - Whether anything needs typing, and so a keyboard controller.
-- The landing page's painting: what is in it. Proposed: a 1981 airbrushed laboratory, a glowing lattice of spheres and lines over a wood-grain console, a flock of birds leaving it.
 - Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.
 - Whether the word rooms go on a second cartridge, Hands-on AI Lab: Words.
 - Whether the keyboard controller is worth supporting for ELIZA.

@@ -1,12 +1,12 @@
 # Art: Hands-on AI Lab
 
-Paintings for the box-art version of the landing page (`boxart.html`), in the manner of a 1981 video game box. They are deliberately grander than anything on the cartridge: the page puts the real screens straight under them.
+Paintings for the landing page (`index.html`), in the manner of a 1981 video game box. The page uses `hero-c.jpg`; the other two were the candidates beside it. They are deliberately grander than anything on the cartridge: the page puts the real screens straight under them.
 
 | File | What |
 |---|---|
 | `assets/art/hero-a.jpg` | A glowing woven sphere full of green beads on a wooden table, white doves leaving it. Prompt 3, seed 333 |
 | `assets/art/hero-b.jpg` | A glowing orb in a green frame, a crowd of doves. Prompt 3, seed 81 |
-| `assets/art/hero-c.jpg` | An orange sun over a dark land, a beam of light, white birds crossing. Prompt 2, seed 47 |
+| `assets/art/hero-c.jpg` | **The one on the page.** An orange sun over a dark land, a beam of light, white birds crossing. Prompt 2, seed 47 |
 
 ## How they were made
 
