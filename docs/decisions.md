@@ -260,6 +260,16 @@ To make room for its help page, the network's two tables moved from the help-pag
 
 The fault had passed every check, because the cartridge matched the model and the model had the same shift. The model's own checks now ask where the flock spends its time.
 
+## 35. Mean vs median: two axes, and the stick is the owner's pay
+
+**Status:** Accepted, 2026-11-29. Built at Michael's word, "let's add the next room", after he had listed it with Mandelbrot and Nearly English as the three to come.
+
+- **Two axes, on fire.** The toy draws 0 to 2 million across a thousand pixels. Across 96 dots the staff are seven columns and the mean's whole journey is four. So the room opens on 0 to 200, where the mean's line visibly walks past the last of the staff, and fire gives the toy's view, where the staff are a heap and the owner sails off to the right. Each shows half the argument.
+- **How many are above the mean** has the room's second line, in place of the toy's two "moved" counters. "1 OF 21" says in four characters what the moment is.
+- **The stick is the pay.** Left and right move it, with no knob line, and it speeds up when held: 5, then 25, then 100 a step.
+
+`rooms/mean-vs-median.md` has the room.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

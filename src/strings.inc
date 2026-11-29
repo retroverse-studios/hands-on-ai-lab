@@ -6,6 +6,7 @@ ST_NEURON = 27
 ST_KM = 35
 ST_DS = 58
 ST_BF = 76
+ST_MM = 80
 
 StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsT9, <SsT10, <SsT11, <SsT12, <SsT13, <SsT14, <SsT15, <SsT16, <SsT17
@@ -17,6 +18,7 @@ StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsD0, <SsD1, <SsD2, <SsD3, <SsD4
         .byte <(SsDN+0), <(SsDN+10), <(SsDN+20), <(SsDN+30), <(SsDN+40), <(SsDN+50), <(SsDN+60), <(SsDN+70), <(SsDN+80), <(SsDN+90), <(SsDN+100), <(SsDN+110), <(SsDN+120)
         .byte <SsB0, <SsB1, <SsB2, <SsB3
+        .byte <SsM0, <SsM1, <SsM2, <SsM3, <SsM4, <SsM5
 StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsT9, >SsT10, >SsT11, >SsT12, >SsT13, >SsT14, >SsT15, >SsT16, >SsT17
         .byte >SsTV, >(SsTV+4), >(SsTV+8), >(SsTV+12), >(SsTV+16), >(SsTV+20), >(SsTV+24), >(SsTV+28), >(SsTV+32)
@@ -27,6 +29,7 @@ StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsD0, >SsD1, >SsD2, >SsD3, >SsD4
         .byte >(SsDN+0), >(SsDN+10), >(SsDN+20), >(SsDN+30), >(SsDN+40), >(SsDN+50), >(SsDN+60), >(SsDN+70), >(SsDN+80), >(SsDN+90), >(SsDN+100), >(SsDN+110), >(SsDN+120)
         .byte >SsB0, >SsB1, >SsB2, >SsB3
+        .byte >SsM0, >SsM1, >SsM2, >SsM3, >SsM4, >SsM5
 StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 10, 10, 10, 10, 10, 10, 10, 8, 12
         .byte 4, 4, 4, 4, 4, 4, 4, 4, 4
@@ -37,6 +40,7 @@ StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 6, 4, 6, 4, 6
         .byte 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
         .byte 6, 6, 10, 10
+        .byte 6, 6, 14, 6, 12, 4
 
 ; The Decision tree's. 0-3: what it is doing. 4-7: the score. 8-17: the knob
 ; line. 18-26: the knobs' values: DEPTH 1 to 5, STUCK, AUTO.
@@ -105,3 +109,11 @@ SsB0    .byte "YOURS "
 SsB1    .byte "BEST  "
 SsB2    .byte "LEFT      "
 SsB3    .byte "RIGHT     "
+
+; Mean vs median's six labels.
+SsM0    .byte "MEAN  "
+SsM1    .byte "MEDIAN"
+SsM2    .byte "ABOVE THE MEAN"
+SsM3    .byte " OF 21"
+SsM4    .byte "OWNER       "
+SsM5    .byte "AXIS"
