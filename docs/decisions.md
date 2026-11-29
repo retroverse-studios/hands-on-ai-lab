@@ -157,6 +157,8 @@ Good or bad (sentiment), Real or fake (a classifier against the generator's titl
 
 **Status:** Proposed, 2026-11-29. Michael asked whether to go over the top, as Atari's advertising did, or keep the plain 8-bit page, and pointed at deep-six.retroverse.studio.
 
+**Update, 2026-11-29:** built as `boxart.html`, beside the plain page and not in place of it, for Michael to compare. Three candidate paintings, switched by the A, B, C buttons on the page. `art/README.md` says how they were made.
+
 Proposed: go over the top, in the Deep Six's style. A painted hero in the manner of a 1981 box, a large plain title, the rooms as cartridge-box cards. And keep the joke honest, as the boxes never did: the real screens directly under the painting, at their real size. The gap between the two is the point, and for a lab about AI it is a good one: the painting is what people imagine AI is, and the green dots are what it is made of.
 
 ## Not yet decided
