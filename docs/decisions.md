@@ -131,11 +131,30 @@ Paddles are never required. They are offered for any knob that is a sliding quan
 
 At `retroverse-studios/hands-on-ai-lab`, laid out as B3/S23 is: the landing page at the root, the Stellerator player in `play/`, the ROM in `downloads/`, served by GitHub Pages. Early build 0.1 is the framework and Iced or hot.
 
+## 20. Three more rooms: Mandelbrot's shortcuts, a decision tree, a tiny language model
+
+**Status:** Proposed, 2026-11-29, from Michael's questions. `06-more-rooms.md`.
+
+Mandelbrot gets its shortcuts as settings, with a count of the work saved. Decision tree is a new room that steps through its own building. A tiny transformer, trained on a desktop and run on the console, becomes the last room of the Words theme, after a desktop experiment shows whether a model that small writes anything worth reading.
+
+## 21. The tiny language model writes Atari game titles, beside a Shannon table
+
+**Status:** Accepted, 2026-11-29. Michael: "for the LLM, let's do Atari game titles... Why not have a Shannon room to compare?"
+
+`notebooks/atari_titles_gpt.ipynb` trains it. Measured there: a GPT of 4,688 weights ties with a letter table that looks back two letters (3.52 against 3.51 bits per letter on unseen titles), and loses nothing at 8 bits a weight. So the room shows both, given the same start, and says which did better. `06-more-rooms.md` has the figures.
+
+## 22. More word rooms, and the Atari as a terminal
+
+**Status:** Proposed, 2026-11-29. `06-more-rooms.md`.
+
+Good or bad (sentiment), Real or fake (a classifier against the generator's titles), Tokens, and a Word map. A terminal over the PlusCart's WiFi as a separate small project, because there the console does none of the work.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.
 - A "wait, what?" moment for each room not taken from AI Toys.
 - Whether anything needs typing, and so a keyboard controller.
 - Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.
+- Whether the word rooms go on a second cartridge, Hands-on AI Lab: Words.
 - Whether the keyboard controller is worth supporting for ELIZA.
 - Whether to credit VectorFall as the inspiration in what is published, and how.

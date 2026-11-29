@@ -17,6 +17,9 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 | Iced or hot matches the model to the bit through 1,500 steps, and reaches SURE at 375 and 197 epochs at rates 8 and 16, in 50 and 26 seconds. Every frame 262 lines at every setting | `tests/test_lab.py` and `tools/run_lab.py`, run 2026-11-29. The checker's emulator (6502.ts) shows one 260-line frame, number 51 after power-on, whatever the program does; the cycle-exact model and Gopher2600 show 262 there. Treated as a quirk of 6502.ts |
 | The browser player runs the 128K 3E ROM when told the type | `tools/check_page.py` in headless Chrome, 2026-11-29 |
 
+| A GPT of 4,688 weights scores 3.52 bits per letter on 67 unseen Atari titles, a two-letter table 3.51, 8-bit weights 3.52, ternary after training 4.44; none of 300 samples from either copies a real title | `notebooks/atari_titles_gpt.ipynb`, run 2026-11-29, seed 2600. One split of the data, so differences under about 0.1 mean little |
+| 671 titles of 2600 games, 1977 to 1992 | `data/titles.txt`, made by `tools/make_titles.py` from the game database inside Stella 7.0c |
+
 ## 2. Read on the web
 
 | Claim | How it was read |
@@ -24,6 +27,8 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 | What VectorFall is, and the rooms it has: Life and simulations, fractals with a chaos game for text, Monte Carlo simulation, a particle lab, a planner for rosters and routes, a text engine that continues text from counts, a reservoir lab, a lineage hall that sets the card's speed against supercomputers since the Cray-1, sound and photo labs | `https://github.com/ahtx/vectorfall`: its README, its list of files, and the one-line descriptions of its models in `app/models/`, read through GitHub's API on 2026-11-29. None of its code was run or copied. Its licence is PolyForm Noncommercial 1.0.0, and its author is Amir Husain |
 
 | No neural network trained on a 2600 was found. XOR was trained on a BBC Micro in 16-bit fixed point, and on a Commodore 64 in about a minute | A web search on 2026-11-29. [James Randall, BBC Micro](https://www.jamesdrandall.com/posts/neural_network_bbc_micro/), [Gururise, C64](https://gururise.github.io/neural-network-on-a-c64). The search was quick |
+| microgpt is a GPT in 200 lines of dependency-free Python, trained on 32,000 names with 27 letter tokens. llama2.c64 runs a 260K-parameter story model on a Commodore 64 with a 2 MB REU, slowly. BitNet b1.58 uses weights of -1, 0 and 1 and needs almost no multiplying in its matrix sums | A web search on 2026-11-29: [Karpathy's microgpt gist](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95), [llama2.c64](https://github.com/ytmytm/llama2.c64), [the BitNet b1.58 paper](https://arxiv.org/abs/2402.17764). microgpt's parameter count, about 4,000, is from the AI model's memory and was not confirmed by the search |
+| PlusROM: `$1FF0` write to the send buffer, `$1FF1` send, `$1FF2` read the reply, `$1FF3` its size, on all the bank switching the PlusCart supports. Emulated by Gopher2600 and Javatari | A web search on 2026-11-29: [PlusROM functions for batari Basic, AtariAge](https://forums.atariage.com/topic/314343-plusrom-function-online-gaming-support-for-batari-basic) and [Gopher2600's plusrom package](https://pkg.go.dev/github.com/jetsetilly/gopher2600/hardware/memory/cartridge/plusrom). The official page, pluscart.firmaplus.de, was not read |
 | QuadTari is a four-joystick adaptor that games must support, takes no paddles, and is run by Stella | A web search on 2026-11-29: the [QuadTari thread on AtariAge](https://atariage.com/forums/topic/316858-quadtari/) and the [AtariAge store's QuadTari games](https://store.atariage.com/collections/quadtari-games). Forum reports |
 | 3E as implemented: `$3F` selects a 2K ROM slice for the bottom window, `$3E` a 1K RAM bank, read at `$1000` and written at `$1400`, 32 RAM banks, top 2K fixed to the last slice | The checker's emulator, `6502.ts`, file `Cartridge3E.js`, read 2026-11-29. One emulator's reading, not a specification |
 | UnoCart and PlusCart run 3E with 32K RAM and 3E+. The Harmony has had trouble with 3E over 32K ROM. E7 is the richest-RAM format all three run | AtariAge forum threads found by a web search on 2026-11-29, among them [which bankswitching should I use](https://forums.atariage.com/topic/353882-which-bankswitching-should-i-use/), [3E not working on Harmony Encore](https://forums.atariage.com/topic/294492-3e-bankswitching-is-not-working-on-harmony-encore/) and the [UnoCart-2600 README](https://github.com/robinhedwards/UnoCart-2600). Community reports, some years old |
@@ -45,12 +50,16 @@ Every one of these should be checked before it is published.
 - 3E+ is Thomas Jentzsch's, with four 1K windows each holding ROM or RAM.
 - Thinking Machines Lab is an AI company founded in 2025. Thinking Machines Corporation made the Connection Machine in the 1980s.
 - SaveKey keeps data in a memory chip plugged into a joystick port. AtariVox adds a speech chip. Reading paddles costs time on each line they are read.
+- The Mandelbrot shortcuts in `06-more-rooms.md`: the cardioid and period-2 bulb tests, symmetry, Mariani and Silver's box method, periodicity checking. That a decision tree's greedy first split gains nothing on XOR.
+- GameLine was a 1983 modem cartridge for the 2600, and its maker became America Online. Chase the Chuck Wagon was a real 2600 game (Tax Avoiders and Journey Escape are in `data/titles.txt`; it is not).
 - Dawkins' biomorphs are from *The Blind Watchmaker*, 1986. Michie's MENACE is from 1961 and needs about 300 matchboxes for noughts and crosses.
 - A Hopfield network holds about 0.14 patterns per neuron.
 - The Animal game is a 1970s program that learns a tree of yes or no questions.
 - The 6507 has no multiply instruction, and runs at 1.19 MHz in the console.
 
 ## 4. Guesses
+
+- Every time per letter in `06-more-rooms.md`, and that a transformer of about 4,000 weights writes passable game titles. That about a fifth of Mandelbrot's opening view is inside the set.
 
 - That the full lab needs 50 to 60K of ROM.
 - That a text screen of 13 lines of 24 characters can be drawn into the 96 by 80 picture and read comfortably with its 30 Hz flicker.

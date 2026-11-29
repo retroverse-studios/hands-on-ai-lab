@@ -37,9 +37,10 @@ python3 tools/run_lab.py 1500 fire@60 fire@120 fire@200   # frame by frame, with
 4. `docs/03-lab-plan.md`: the plan. Every idea on one cartridge, with a menu and knobs in each room.
 5. `docs/04-maths-spec.md`: the network's exact arithmetic, measured on the 6507.
 6. `docs/05-ai-toys.md`: which of Michael's [AI Toys](https://aitoys.borck.education/) become rooms, and the house rules taken from them.
-7. `docs/rooms/`: a specification for each room, with its "wait, what?" moment.
-8. `docs/decisions.md`: what is settled and what is open.
-9. `docs/sources.md`: where each claim came from, and which are measured.
+7. `docs/06-more-rooms.md`: Mandelbrot's shortcuts, a decision tree, a tiny language model, more word rooms, and the Atari as a terminal.
+8. `docs/rooms/`: a specification for each room, with its "wait, what?" moment.
+9. `docs/decisions.md`: what is settled and what is open.
+10. `docs/sources.md`: where each claim came from, and which are measured.
 
 ## Layout
 
@@ -49,6 +50,7 @@ python3 tools/run_lab.py 1500 fire@60 fire@120 fire@200   # frame by frame, with
 | `src/rooms/` | One file per room. Each room is its own program in its own slice |
 | `src/maths/` | The multiply and the network |
 | `sims/` | The Python models, the answer keys |
+| `notebooks/` | `atari_titles_gpt.ipynb` trains the tiny language model on `data/titles.txt` and compares it with Shannon's letter tables |
 | `tools/` | Table generators, the cycle-exact 6507 (`tools/vcs/`, from B3/S23, with 3E added), the runner and the page check |
 | `play/`, `index.html`, `assets/`, `downloads/` | The web page and the browser player |
 

@@ -7,3 +7,7 @@ build/
 *.lst
 *.sym
 __pycache__/
+
+# made by the notebook
+notebooks/*.npz
+.ipynb_checkpoints/

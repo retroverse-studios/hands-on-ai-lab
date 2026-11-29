@@ -50,6 +50,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Mouse in a maze** (Q-learning, new in this form) | A mouse learns a maze by trial and error, and arrows show its best move from each square | Exploration rate, learning rate, reward for cheese, penalty for traps | Draw the walls, place the cheese and traps, move the cheese and watch it relearn |
 | **Memory that repairs** (Hopfield network) | Teach it a few 8 by 8 pictures. Show it a damaged one and it settles to the nearest clean one | How many pictures it holds. Past about one per seven cells it breaks, and that is worth seeing | Draw the pictures, then draw the damage |
 | **K-means stepper** (from AI Toys) | 60 points, k centres, and spokes from each point to its centre. Step: assign, then move. Two starts both converge, and disagree on 10 of 60 points | k, which start (A, B, C) | Place your own points and centres |
+| **Decision tree** (new, `06-more-rooms.md`) | Two kinds of point, separated by yes or no questions, each a straight line across or down. It steps: a line sweeps, the best stays, each side repeats | Depth, fewest points in a region, which of four sets | Place your own points. Read the finished tree as its questions |
 | **Ball on a slope** (Gradient Descent, from AI Toys) | A ball steps downhill on an error curve. Dropped in one place it settles in a shallow valley, in another the deep one | Where to drop it, step size | Drop it anywhere |
 | **Squares** (Best Fit, from AI Toys) | Each point's error drawn as a literal square. Your line against the machine's | None | Your line's two handles, one paddle each |
 | **Twenty questions** (the Animal game, new) | It guesses an animal by yes or no questions. When wrong, it learns your animal and a question that tells it apart | None | You answer. New animals and questions are picked from lists in ROM, since there is no keyboard |
@@ -88,7 +89,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 
 | Room | What happens | Knobs | Hands on |
 |---|---|---|---|
-| **Mandelbrot and Julia** | The set drawn a point at a time | Most iterations per point | A box to zoom. In Julia mode the cursor chooses the Julia set's number and the picture redraws |
+| **Mandelbrot and Julia** | The set drawn a point at a time | Most iterations per point. Each shortcut on or off (`06-more-rooms.md`), with a count of multiplies done | A box to zoom. In Julia mode the cursor chooses the Julia set's number and the picture redraws |
 | **Chaos game** | Dots jump part way to random corners and a fractal appears out of noise | Number of corners, how far each jump goes, whether the same corner can be picked twice | Move the corners |
 | **Shortest route** (travelling salesman) | A route through towns untangles itself | Method: nearest town first, swap two towns, or cooling (simulated annealing) with its temperature | Place and move the towns |
 
@@ -99,6 +100,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Nearly English** (Shannon) | Letters chosen by which letter tends to follow which. The screen fills with almost-words | Look back one letter or two, which text it counted | Choose the first letter |
 | **Next word** (Next Token, from AI Toys) | Five prompts, each a bar chart of next words. Sample one: Canberra, then Sydney, which sat at 24% all along | Temperature | Sample with fire |
 | **ELIZA** | The 1966 therapist | None | Build a sentence from word lists with the joystick. Last to be built |
+| **Tiny transformer** (new, `06-more-rooms.md`) | A GPT of 4,688 weights, trained on a desktop and run on the console, inventing Atari game titles about a letter a second, beside a Shannon letter table given the same start | Temperature | Give both the first letters. Watch what the GPT attends to |
 
 ### The machine itself
 
@@ -107,7 +109,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Lineage** | The console times itself on a small sum and places itself beside the Cray-1 and what came after |
 | **About** | Credits and sources |
 
-That is 33 rooms, with the eight from AI Toys (`05-ai-toys.md`). Life is in, because it is artificial life and it is the reason this project exists. B3/S23's two-player Red v Blue is not.
+That is 35 rooms, with the eight from AI Toys (`05-ai-toys.md`) and two from `06-more-rooms.md`. Life is in, because it is artificial life and it is the reason this project exists. B3/S23's two-player Red v Blue is not.
 
 ## The cartridge
 
