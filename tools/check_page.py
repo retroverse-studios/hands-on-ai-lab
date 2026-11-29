@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does the browser player run the ROM? A check in headless Chrome.
 
-    python3 tools/check_page.py [--out build/page]
+    python3 tools/check_page.py [--out build/page] [--base URL]
 
 Adapted from B3/S23's shared/tools/check_page.py. It serves the repository
 on 127.0.0.1 only, for as long as the check takes, opens play/index.html in
@@ -29,10 +29,11 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 PORT = 8765
+BASE = ""                         # --base: check a published copy instead of this folder
 W, H = 1000, 800
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 OUTER = """<!DOCTYPE html><html><body style="margin:0;background:#000">
-<iframe src="/play/index.html?{query}" style="width:{w}px;height:{h}px;border:0;display:block"></iframe>
+<iframe src="{base}/play/index.html?{query}" style="width:{w}px;height:{h}px;border:0;display:block"></iframe>
 <img src="/__slow?{wait}" width="1" height="1"></body></html>"""
 
 
@@ -47,7 +48,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
         elif self.path.startswith("/__outer?"):
             wait, query = self.path.split("?", 1)[1].split("&", 1)
-            body = OUTER.format(query=query, wait=wait, w=W, h=H).encode()
+            body = OUTER.format(base=BASE, query=query, wait=wait, w=W, h=H).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
             self.send_header("Content-Length", str(len(body)))
@@ -100,7 +101,10 @@ def tall_lines(img):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=os.path.join(REPO, "build", "page"))
+    ap.add_argument("--base", default="", help="e.g. https://retroverse-studios.github.io/hands-on-ai-lab")
     args = ap.parse_args()
+    global BASE
+    BASE = args.base.rstrip("/")
     if not os.path.exists(CHROME):
         sys.exit(f"Chrome not found at {CHROME}. Set $CHROME.")
     os.makedirs(args.out, exist_ok=True)
