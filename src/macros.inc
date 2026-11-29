@@ -1,7 +1,8 @@
 ; Macros for the fixed slice's kernel and drawing routines.
 
 ; HLINE: one line of the 96 by 80 picture. From B3/S23
-; (games/04-b3s23-hires/src/main.asm), less the cursor. {1}-{6}: the six
+; (games/04-b3s23-hires/src/main.asm), with its cursor: the ball, switched
+; on for the row whose index is in cur. {1}-{6}: the six
 ; column arrays, left to right. {7}: 0 on even frames, 1 on odd, when the
 ; sprites sit 8 dots further right and the last four writes land 3 cycles later.
         MAC HLINE
@@ -10,11 +11,9 @@
         lda {2},y               ; 11
         sta GRP1                ; 14
         ldx {5},y               ; 18
-        nop
-        nop
-        nop
-        nop
-        nop                     ; 28
+        cpy cur                 ; 21: is this the cursor's row?
+        php                     ; 24: the stack pointer is on ENABL, and Z lands on its enable bit
+        pla                     ; 28: and back
         IF {7}
         nop
         nop
@@ -88,4 +87,30 @@
         bpl .t
         lda #0
 .t      cmp #{1}
+        ENDM
+
+; HELPSTEP var, rows, lo, hi: draw the next half line of a page of text and
+; step on. var counts half lines: line var/2, left half first. The page's
+; lines are 24 characters each; rows, lo and hi are tables of each line's
+; picture row and address. The caller stops when var reaches twice the lines.
+        MAC HELPSTEP
+        lda {1}
+        lsr
+        tax                     ; the line
+        lda #0
+        bcc .l
+        lda #12                 ; the right half
+.l      sta tcol
+        clc
+        adc {3},x
+        sta tptr
+        lda {4},x
+        adc #0
+        sta tptr+1
+        lda {2},x
+        sta trow
+        lda #12
+        sta tlen
+        inc {1}
+        jmp DrawStr
         ENDM

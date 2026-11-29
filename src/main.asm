@@ -29,6 +29,7 @@ SLICES          = 64            ; 128K
 SL_MENU         = 0
 SL_SQUARES      = 1             ; MulQS's tables, all 2K of the slice
 SL_ICED         = 2             ; the network and the Iced or hot room
+SL_CHAOS        = 3             ; the Chaos game
 SQ_SLICE        = SL_SQUARES    ; tells mul.inc to switch the tables in
 RAM_PIC         = 0             ; the RAM bank that holds the picture
 
@@ -36,10 +37,16 @@ VB_TIM          = 62            ; picture off from line 3 to line 55
 OS_TIM          = 52            ; and from line 217 to line 261
 CLEAR_UNITS     = 8             ; clearing the picture: 8 units of 128 bytes
 CELL_COL        = $CA           ; the picture's colour, B3/S23's green
+CURSOR_COL      = $0E           ; the cursor's: white
+X0              = 32            ; the picture's left edge on the screen, in colour clocks
+TEXT_TICKS      = 32            ; timer ticks a half line of text needs: 2,048 cycles
+ST_ROW          = 64            ; every room's status line
+KN_ROW          = 72            ; and its knob line
 
-NROOMS          = 2
+NROOMS          = 3
 ROOM_MENU       = 0
 ROOM_ICED       = 1
+ROOM_CHAOS      = 2
 
 ; ---------------------------------------------------------------- zero page
         seg.u vars
@@ -58,6 +65,7 @@ tcol    ds 1                    ; text: column 0-23, even
 trow    ds 1                    ; text: picture row 0-74 of the characters' top
 tptr    ds 2                    ; text: the characters
 tlen    ds 1                    ; text: how many, even
+cur     ds 1                    ; the cursor's row, as the kernel counts: 79 - row. $FF: none
 ; the multiply (src/maths/mul.inc)
 mw      ds 2
 mb      ds 1
@@ -87,12 +95,15 @@ MENUZP_END
         org ROOMZP
         include "rooms/iced_zp.inc"
 ICEDZP_END
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4
+        org ROOMZP
+        include "rooms/chaos_zp.inc"
+CHAOSZP_END
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
-ZPEND   = ICEDZP_END            ; the deepest, for tests/test_lab.py
+ZPEND   = ICEDZP_END            ; the deepest, for the tests
 
 ; ---------------------------------------------------------------- the slices
         seg code
@@ -115,10 +126,16 @@ ZPEND   = ICEDZP_END            ; the deepest, for tests/test_lab.py
         include "rooms/iced.inc"
         ECHO "slice 2, Iced or hot:", [$F800 - *]d, "bytes free"
 
-; Slices 3 to 62: empty, for the rooms to come.
-        org 3 * $800
+; Slice 3: the Chaos game.
+        org SL_CHAOS * $800
         rorg $F000
-        ds (SLICES - 4) * $800, $FF
+        include "rooms/chaos.inc"
+        ECHO "slice 3, Chaos game:", [$F800 - *]d, "bytes free"
+
+; Slices 4 to 62: empty, for the rooms to come.
+        org 4 * $800
+        rorg $F000
+        ds (SLICES - 5) * $800, $FF
 
 ; ---------------------------------------------------------------- the fixed slice
         org (SLICES - 1) * $800
@@ -146,6 +163,10 @@ Reset   sei
         lda #CELL_COL
         sta COLUP0
         sta COLUP1
+        lda #CURSOR_COL         ; the cursor is the ball, 2 colour clocks wide
+        sta COLUPF
+        lda #$10
+        sta CTRLPF
         lda #ROOM_MENU          ; start in the menu
         sta nextroom
         lda #SL_MENU
@@ -205,7 +226,12 @@ Frame   lda #2
 .on     sta VBLANK
 
 ; The kernel: B3/S23's 96 by 80 grid (games/04-b3s23-hires/src/main.asm,
-; HLINE and FarGrid), less the cursor and walls, reading 3E's read port.
+; HLINE and FarGrid), less the walls, reading 3E's read port. Through it
+; the stack pointer sits on ENABL, so each line's php writes "is this the
+; cursor's row?" into the ball's enable bit. Nothing is called from here,
+; and the stack is empty at this point of the frame, so $FF puts it back.
+        ldx #ENABL
+        txs
         ldy #79
         lda frame
         lsr
@@ -228,6 +254,9 @@ HiEnd   sta WSYNC
         lda #0
         sta GRP0
         sta GRP1
+        sta ENABL
+        ldx #$FF
+        txs
 Overscan
         lda #2
         sta VBLANK
@@ -266,7 +295,9 @@ Work    ldx clearing
         lda curslice
         sta $3F
         rts
-.init   ldx room                ; the room's start routine
+.init   lda #$FF                ; no cursor until the room asks for one
+        sta cur
+        ldx room                ; the room's start routine
         lda RoomSlice,x
         sta curslice
         sta $3F
@@ -345,6 +376,109 @@ ColWLo  .byte <(COL0+WOFF),<(COL1+WOFF),<(COL2+WOFF),<(COL3+WOFF),<(COL4+WOFF),<
         .byte <(COL6+WOFF),<(COL7+WOFF),<(COL8+WOFF),<(COL9+WOFF),<(COL10+WOFF),<(COL11+WOFF)
 ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>(COL5+WOFF)
         .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
+
+; Plot: light the dot at column X (0-95), row Y (0-79).
+        SUBROUTINE
+Plot    txa
+        and #7
+        sta g1                  ; the bit, 0 leftmost
+        txa
+        lsr
+        lsr
+        lsr
+        tax
+        lda ColWLo,x
+        sta wp
+        lda ColWHi,x
+        and #$FB                ; the read port: $F0-$F3
+        sta wp+1
+        tya
+        eor #$FF
+        sec
+        adc #79                 ; 79 - row
+        tay
+        lda #RAM_PIC
+        sta $3E
+        ldx g1
+        lda (wp),y
+        ora BitMask,x
+        tax
+        lda wp+1
+        ora #$04                ; the write port: $F4-$F7
+        sta wp+1
+        txa
+        sta (wp),y
+        lda curslice
+        sta $3F
+        rts
+
+BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
+
+; ClearCol: clear picture rows 0-63 of column X (0-11), 8 dots wide.
+; The two lines of text under them are left alone.
+        SUBROUTINE
+ClearCol
+        lda ColWLo,x
+        sta wp
+        lda ColWHi,x
+        sta wp+1
+        lda #RAM_PIC
+        sta $3E
+        lda #0
+        ldy #79
+.c      sta (wp),y
+        dey
+        cpy #15
+        bne .c
+        lda curslice
+        sta $3F
+        rts
+
+; SetCursor: the cursor to column A (0-94), row Y (0-79). Takes three
+; scanlines, and must be called with the picture off: any room's work is.
+; To hide it, or blink it, a room stores $FF in cur, or 79 - row to show it.
+        SUBROUTINE
+SetCursor
+        pha
+        tya
+        eor #$FF
+        sec
+        adc #79
+        sta cur
+        pla
+        clc
+        adc #X0+1               ; the ball is drawn a clock left of where a player would be
+        ldx #4
+        jsr PosObject
+        sta WSYNC
+        sta HMOVE
+        jsr Return              ; the HM registers are left alone for 24 cycles
+        jsr Return
+        sta HMCLR
+        rts
+
+; PosObject: A = x, 0 to 159. X = object: 4 is the ball. From B3/S23's
+; shared/pos.inc. One scanline; the caller strobes HMOVE after the next WSYNC.
+; The loop takes 5 cycles a turn, the time the beam takes over 15 clocks,
+; so it must not cross a page.
+        SUBROUTINE
+PosObject
+        sec
+        sta WSYNC
+.div    sbc #15
+        bcs .div
+        IF ((.div) / 256) != ((.div+4) / 256)
+            ECHO "PosObject's loop crosses a page"
+            ERR
+        ENDIF
+        eor #7
+        asl
+        asl
+        asl
+        asl
+        sta.wx HMP0,x
+        sta RESP0,x
+        rts
 
 ; DrawStr: tlen characters (even) from tptr, at column tcol (even) and
 ; picture row trow. Each line of characters is 5 rows and a blank row under
@@ -440,11 +574,11 @@ PlaceP1 .byte $30,$B0
 
 ; The rooms. A room's work routine takes A = 0 or 1 (see RoomWork) and must
 ; not start anything it cannot finish before the timer runs out.
-RoomSlice  .byte SL_MENU, SL_ICED
-RoomInitLo .byte <(MenuInit-1), <(IcedInit-1)
-RoomInitHi .byte >(MenuInit-1), >(IcedInit-1)
-RoomWorkLo .byte <(MenuWork-1), <(IcedWork-1)
-RoomWorkHi .byte >(MenuWork-1), >(IcedWork-1)
+RoomSlice  .byte SL_MENU, SL_ICED, SL_CHAOS
+RoomInitLo .byte <(MenuInit-1), <(IcedInit-1), <(ChaosInit-1)
+RoomInitHi .byte >(MenuInit-1), >(IcedInit-1), >(ChaosInit-1)
+RoomWorkLo .byte <(MenuWork-1), <(IcedWork-1), <(ChaosWork-1)
+RoomWorkHi .byte >(MenuWork-1), >(IcedWork-1), >(ChaosWork-1)
 
         ECHO "fixed slice:", [$FFFC - *]d, "bytes free"
         org (SLICES - 1) * $800 + $7FC

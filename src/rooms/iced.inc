@@ -14,18 +14,14 @@ ICELL   = rs+9                  ; the next map square: row in the high nybble, c
 ILEFT   = rs+10                 ; squares to draw before the next training step
 IRIGHT  = rs+11                 ; this epoch's drinks on the right side of 128
 ISURE   = rs+12                 ; and within 64 of the target
-IDIRTY  = rs+13                 ; help: bit n is line n. Room: bits 0, 1 the status line's halves, 2, 3 the knob line's
+IDIRTY  = rs+13                 ; help: half lines drawn so far. Room: bits 0, 1 the status line's halves, 2, 3 the knob line's
 ILAST   = rs+14                 ; IRIGHT of the last whole epoch
-IHALF   = rs+15                 ; the help page: which half of the line is next
 ; IcedNext's answer, kept only until IcedUnit reads it, so it borrows two of
 ; the network's scratch bytes, which no unit uses before reading them.
 IKIND   = kk                    ; the kind of the next unit
 IARG    = wb                    ; and its neuron or weight
 
-TEXT_TICKS      = 32            ; 2,048: room for half a line of text
 CELLS_PER_EPOCH = 4             ; map squares redrawn after each epoch: all 96 every 24 epochs
-ST_ROW          = 64            ; the status line
-KN_ROW          = 72            ; the knob line
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE
@@ -35,11 +31,9 @@ IcedInit
         sta IKNOB
         sta ISTART
         sta nh                  ; HIDDEN 0: one neuron
-        sta IHALF
+        sta IDIRTY              ; no half line of the help drawn yet
         lda #4
         sta nshift              ; RATE 16
-        lda #HELP_ALL
-        sta IDIRTY
         rts
 
 ; ---------------------------------------------------------------- each frame
@@ -55,7 +49,8 @@ IcedWork
         sta IST                 ; paused. The map and the two lines draw over the help.
         jmp Restart
 .help   lda IDIRTY
-        beq .out
+        cmp #2*HELP_LINES
+        bcs .out
         TIME_LEFT TEXT_TICKS
         bcc .out
         jsr HelpLine
@@ -586,41 +581,10 @@ Buf4    lda #NUMBUF
 Pow2    .byte 1, 2, 4, 8, 16
 
 ; ---------------------------------------------------------------- the help page
-HELP_ALL = %01111111
+HELP_LINES = 7
 
-        SUBROUTINE
 HelpLine
-        ldx #0
-        lda IDIRTY
-.f      lsr
-        bcs .got
-        inx
-        bne .f
-.got    lda HRow,x
-        sta trow
-        ldy IHALF
-        lda IHalfCol,y
-        sta tcol
-        clc
-        adc HLo,x
-        sta tptr
-        lda HHi,x
-        adc #0
-        sta tptr+1
-        lda #12
-        sta tlen
-        stx t0                  ; DrawStr uses X
-        jsr DrawStr
-        lda IHALF
-        eor #1
-        sta IHALF
-        bne .x                  ; the right half next time
-        ldx t0
-        lda HBits,x
-        eor #$FF
-        and IDIRTY
-        sta IDIRTY
-.x      rts
+        HELPSTEP IDIRTY, HRow, HLo, HHi
 
 HBits   .byte 1,2,4,8,16,32,64,128
 HRow    .byte 0, 16, 24, 32, 48, 56, 72

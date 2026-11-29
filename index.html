@@ -94,7 +94,8 @@ section p + p{margin-top:.8rem}
     <a class="wordmark" href="#top">HANDS-ON AI LAB</a>
     <div class="nav-links">
       <a href="#play">Play</a>
-      <a href="#moment">The moment</a>
+      <a href="#moment">Iced or hot</a>
+      <a href="#chaos">Chaos game</a>
       <a href="#rooms">The rooms</a>
       <a href="#how">How</a>
       <a href="https://github.com/retroverse-studios/hands-on-ai-lab">GitHub</a>
@@ -117,7 +118,7 @@ section p + p{margin-top:.8rem}
         <a class="btn btn-ghost" href="downloads/hands-on-ai-lab.bin" download>&#9660; Download the ROM</a>
       </div>
       <p class="facts">
-        <span>Early build: 1 room so far</span>
+        <span>Early build: 2 rooms so far</span>
         <span>128K 3E cartridge</span>
         <span>NTSC</span>
       </p>
@@ -134,8 +135,9 @@ section p + p{margin-top:.8rem}
     <h2>PLAY IT HERE</h2>
     <iframe class="player" src="play/" title="Hands-on AI Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
     <p class="player-note">
-      Press POWER ON, then Space to enter Iced or hot, and Space again to start. Space runs and pauses the training.
-      While it is paused, left and right choose a knob and up and down change it. RESET tries another random start; SELECT goes back to the menu.
+      Press POWER ON. Up and down choose a room, Space enters it, and Space again starts it. Space runs and pauses.
+      While a room is paused, left and right choose a knob and up and down change it. SELECT goes back to the menu.
+      In the Chaos game the arrow keys move a corner while it runs.
       The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.
     </p>
   </div>
@@ -159,21 +161,38 @@ section p + p{margin-top:.8rem}
   </div>
 </section>
 
+<section id="chaos">
+  <div class="container">
+    <h2>ORDER FROM DICE: THE CHAOS GAME</h2>
+    <p>A dot jumps half way to a corner picked by dice, again and again. Nothing in that rule mentions a shape. Watch what the dice draw, then move a corner with the stick, or change the rule.</p>
+    <div class="pair">
+      <div>
+        <img src="assets/chaos.png" width="640" height="424" alt="A triangle made of smaller triangles, drawn in dots, with DOTS 1364 under it">
+        <p>Three corners, 1,364 random jumps. No dot ever lands in the middle triangle. With four corners the same rule fills the square with fog, until the dice are forbidden the same corner twice.</p>
+      </div>
+      <div>
+        <img src="assets/chaos-five.png" width="640" height="424" alt="A pentagon made of five smaller pentagons, each made of five more">
+        <p>Five corners, each jump .62 of the way: a pentagon of pentagons. The cartridge's picture is checked dot for dot against the same rule in Python.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="rooms">
   <div class="container">
     <h2>THE ROOMS</h2>
-    <p>The plan is about 33 rooms behind one menu, each one idea you can play with in 90 seconds. One is built. Several come from Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
+    <p>The plan is about 35 rooms behind one menu, each one idea you can play with in 90 seconds. Two are built. Several come from Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
     <div class="themes" style="margin-top:1.3rem">
       <div class="theme live"><h3>MACHINES THAT LEARN</h3><ul>
-        <li><b>Iced or hot: playable now</b></li><li>One neuron and Perceptron</li><li>The drink mixer</li><li>Matchboxes: hexapawn and MENACE</li><li>Mouse in a maze</li><li>Memory that repairs</li><li>K-means stepper</li><li>Ball on a slope</li><li>Squares (best fit)</li><li>Twenty questions</li></ul></div>
+        <li><b>Iced or hot: playable now</b></li><li>One neuron and Perceptron</li><li>The drink mixer</li><li>Matchboxes: hexapawn and MENACE</li><li>Mouse in a maze</li><li>Memory that repairs</li><li>K-means stepper</li><li>Decision tree</li><li>Ball on a slope</li><li>Squares (best fit)</li><li>Twenty questions</li></ul></div>
       <div class="theme"><h3>SIMPLE RULES, LIFELIKE RESULTS</h3><ul>
         <li>Life</li><li>Flock</li><li>Langton's ant</li><li>One-line worlds</li><li>Wires and brains</li><li>Breeding</li></ul></div>
       <div class="theme"><h3>DATA AND DOUBT</h3><ul>
         <li>Threshold dial</li><li>Datasaurus</li><li>Mean vs median</li><li>Rigged exam (overfit)</li></ul></div>
       <div class="theme"><h3>CHANCE AND BELIEF</h3><ul>
         <li>Darts for pi</li><li>Peg board</li><li>Random walkers</li><li>Biased coin</li><li>Twelve steps</li></ul></div>
-      <div class="theme"><h3>SEARCH, SHAPE AND WORDS</h3><ul>
-        <li>Mandelbrot and Julia</li><li>Chaos game</li><li>Shortest route</li><li>Nearly English</li><li>Next word</li><li>ELIZA</li></ul></div>
+      <div class="theme live"><h3>SEARCH, SHAPE AND WORDS</h3><ul>
+        <li><b>Chaos game: playable now</b></li><li>Mandelbrot and Julia</li><li>Shortest route</li><li>Nearly English</li><li>Next word</li><li>ELIZA</li><li>Tiny transformer</li></ul></div>
     </div>
   </div>
 </section>

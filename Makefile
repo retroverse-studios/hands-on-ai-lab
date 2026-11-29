@@ -6,14 +6,14 @@ GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
 SRC      := $(wildcard src/*.asm src/*.inc src/maths/*.inc src/rooms/*.inc)
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/starts.inc $(GEN)/squares.inc $(GEN)/nn_tables.inc
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc $(GEN)/squares.inc $(GEN)/nn_tables.inc
 
 all: $(ROM)
 
 $(GEN)/font.inc: tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/make_font.py $@
-$(GEN)/dither.inc $(GEN)/starts.inc: tools/make_tables.py sims/nn_model.py
+$(GEN)/dither.inc $(GEN)/starts.inc $(GEN)/chaos_tables.inc: tools/make_tables.py sims/nn_model.py sims/chaos_model.py
 	@mkdir -p $(GEN)
 	$(PY) tools/make_tables.py $(GEN)
 $(GEN)/squares.inc: src/maths/squares.py
@@ -32,6 +32,7 @@ test: $(ROM)
 	$(PY) tests/maths/test_mul.py
 	$(PY) tests/maths/test_net.py
 	$(PY) tests/test_lab.py
+	$(PY) tests/test_chaos.py
 	sh tests/3e/run.sh
 
 release: $(ROM)

@@ -26,5 +26,5 @@ jj      ds 1
 kk      ds 1
 wb      ds 1
 inp     ds 2
-rs      ds 16                   ; the room's state: see iced.inc
+rs      ds 15                   ; the room's state: see iced.inc
 NUMBUF  = DHL                   ; 8 bytes for numbers turned into text, between jobs

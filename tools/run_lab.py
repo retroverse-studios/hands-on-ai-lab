@@ -34,10 +34,11 @@ def main():
     # The profiler: the longest each routine took, from its first instruction
     # to its return (the stack pointer back above where it started).
     # Slices share addresses, so a routine below $F800 is known by its address and slice.
-    SLICE_OF = {"Menu": 0, "Iced": 2, "Net": 2, "Cell": 2, "Help": 2}
+    SLICE_OF = {"Menu": 0, "Iced": 2, "Net": 2, "Cell": 2, "Help": 2, "Chaos": 3, "Dot": 3, "ClearStep": 3}
     watch = {}
-    for n in ("IcedUnit", "IcedText", "HelpLine", "MenuLine", "ClearPic", "NetHid", "NetOut",
-              "NetDeltas", "NetUpdHid", "NetUpdOut", "CellDone", "DrawStr", "DrawCell"):
+    for n in ("IcedUnit", "IcedText", "HelpLine", "MenuLine", "NetHid", "NetOut",
+              "NetUpdHid", "NetUpdOut", "CellDone", "DrawStr", "DrawCell",
+              "ChaosText", "ChaosHelp", "ChaosFrame", "Dot", "ClearStep", "Plot", "ClearCol", "SetCursor"):
         if n in sym:
             sl = None if sym[n] >= 0xF800 else next(v for k, v in SLICE_OF.items() if n.startswith(k))
             watch[(sym[n], sl)] = n
@@ -88,8 +89,8 @@ def main():
     print("longest, in cycles (a timer tick is 64):")
     for name, c in sorted(longest.items(), key=lambda x: -x[1]):
         print(f"  {name:<10} {c:>6}  {c / 64:5.1f} ticks")
-    rs = sym["rs"] & 0x7F
-    print("room state:", " ".join(f"{m.ram[rs + i]:02X}" for i in range(16)), " sp:", hex(m.sp_low))
+    z = sym["ROOMZP"] & 0x7F
+    print("the room's variables:", " ".join(f"{b:02X}" for b in m.ram[z:z + 48]), " lowest sp:", hex(m.sp_low))
 
 
 if __name__ == "__main__":

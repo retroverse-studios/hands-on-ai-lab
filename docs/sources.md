@@ -20,6 +20,8 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 | A GPT of 4,688 weights scores 3.52 bits per letter on 67 unseen Atari titles, a two-letter table 3.51, 8-bit weights 3.52, ternary after training 4.44; none of 300 samples from either copies a real title | `notebooks/atari_titles_gpt.ipynb`, run 2026-11-29, seed 2600. One split of the data, so differences under about 0.1 mean little |
 | 671 titles of 2600 games, 1977 to 1992 | `data/titles.txt`, made by `tools/make_titles.py` from the game database inside Stella 7.0c |
 
+| The Chaos game's picture equals its model's dot for dot at five settings; 600 dots in 600 frames at SLOW, about 650 a second at FAST; a dot takes at most 809 cycles | `tests/test_chaos.py` and `tools/run_lab.py`, run 2026-11-29 |
+
 ## 2. Read on the web
 
 | Claim | How it was read |
