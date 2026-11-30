@@ -4,7 +4,7 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.5.** The framework and twelve rooms, each checked against a Python model of itself:
+**Status, 2026-11-29: early build 0.5.** The framework and thirteen rooms, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -18,8 +18,9 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 - **Mean vs median.** Twenty wages and the owner's. Raise the owner's pay and the mean walks past every wage in the building while the median stays put. From the [AI Toys](https://aitoys.borck.education/) toy, with its wages.
 - **Nearly English.** Shannon's experiment of 1948 on 671 Atari game titles: dice write new ones from counts of which letter follows which, looking back up to three letters. ELEVATORM. COSMIC SWAR WORLD.
 - **Mandelbrot.** The set in 16-bit whole numbers, with a count of multiplies. Two shortcuts draw the same picture, dot for dot, for a third of the work.
+- **Tiny GPT.** A transformer of 4,688 weights, the same design as the big chat models, trained on the same 671 titles and run here a letter at a time. It shows its odds for each letter, and bars for where it looked. At this size it is no better than Nearly English's counting.
 
-About 23 more rooms are planned (`docs/03-lab-plan.md`).
+About 22 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -29,6 +30,7 @@ About 23 more rooms are planned (`docs/03-lab-plan.md`).
 ![Best fit: the level line](assets/bestfit-flat.png) ![Best fit: matched](assets/bestfit-matched.png)
 ![Mean vs median](assets/meanmedian-top.png) ![Nearly English](assets/nearly-3.png)
 ![Mandelbrot](assets/mandel-fine.png) ![Mandelbrot, in bands](assets/mandel-bands.png)
+![Tiny GPT](assets/gpt-start.png) ![Tiny GPT, two minutes in](assets/gpt-room.png)
 
 ## What is checked
 
@@ -46,6 +48,7 @@ About 23 more rooms are planned (`docs/03-lab-plan.md`).
 - **Mean vs median.** For every pay set by joystick, the sum, the mean, the median, the count above the mean, the text and the picture equal `sims/meanmedian_model.py`'s (`tests/test_meanmedian.py`).
 - **Nearly English.** Through a thousand letters at every setting, the page on the cartridge is the one `sims/nearly_model.py` writes from the same dice (`tests/test_nearly.py`).
 - **Mandelbrot.** On every frame the picture so far, and between dots the count of multiplies, equal `sims/mandel_model.py`'s; with both shortcuts the finished picture is the plain one's (`tests/test_mandel.py`).
+- **Tiny GPT.** After every letter, the dice, the title, the finished titles, the odds and the attention bars equal `sims/gpt_model.py`'s, which scores 3.51 bits a letter in whole numbers against the notebook's 3.52 (`tests/test_gpt.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.

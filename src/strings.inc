@@ -9,6 +9,7 @@ ST_BF = 76
 ST_MM = 80
 ST_NE = 86
 ST_MB = 91
+ST_GP = 127
 
 StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsT9, <SsT10, <SsT11, <SsT12, <SsT13, <SsT14, <SsT15, <SsT16, <SsT17
@@ -26,6 +27,7 @@ StrLo   .byte <SsT0, <SsT1, <SsT2, <SsT3, <SsT4, <SsT5, <SsT6, <SsT7, <SsT8
         .byte <SsMb9, <SsMb10, <SsMb11, <SsMb12, <SsMb13, <SsMb14, <SsMb15, <SsMb16, <SsMb17
         .byte <SsMb18, <SsMb19, <SsMb20, <SsMb21, <SsMb22, <SsMb23, <SsMb24, <SsMb25, <SsMb26
         .byte <SsMb27, <SsMb28, <SsMb29, <SsMb30, <SsMb31, <SsMb32, <SsMb33, <SsMb34, <SsMb35
+        .byte <SsGp0, <SsGp1, <SsGp2, <SsGp3, <SsGp4, <SsGp5, <SsGp6, <SsGp7, <SsGp8, <SsGp9, <SsGp10, <SsGp11, <SsGp12, <SsGp13, <SsGp14, <SsGp15, <SsGp16, <SsGp17, <SsGp18, <SsGp19, <SsGp20, <SsGp21
 StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsT9, >SsT10, >SsT11, >SsT12, >SsT13, >SsT14, >SsT15, >SsT16, >SsT17
         .byte >SsTV, >(SsTV+4), >(SsTV+8), >(SsTV+12), >(SsTV+16), >(SsTV+20), >(SsTV+24), >(SsTV+28), >(SsTV+32)
@@ -42,6 +44,7 @@ StrHi   .byte >SsT0, >SsT1, >SsT2, >SsT3, >SsT4, >SsT5, >SsT6, >SsT7, >SsT8
         .byte >SsMb9, >SsMb10, >SsMb11, >SsMb12, >SsMb13, >SsMb14, >SsMb15, >SsMb16, >SsMb17
         .byte >SsMb18, >SsMb19, >SsMb20, >SsMb21, >SsMb22, >SsMb23, >SsMb24, >SsMb25, >SsMb26
         .byte >SsMb27, >SsMb28, >SsMb29, >SsMb30, >SsMb31, >SsMb32, >SsMb33, >SsMb34, >SsMb35
+        .byte >SsGp0, >SsGp1, >SsGp2, >SsGp3, >SsGp4, >SsGp5, >SsGp6, >SsGp7, >SsGp8, >SsGp9, >SsGp10, >SsGp11, >SsGp12, >SsGp13, >SsGp14, >SsGp15, >SsGp16, >SsGp17, >SsGp18, >SsGp19, >SsGp20, >SsGp21
 StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 10, 10, 10, 10, 10, 10, 10, 8, 12
         .byte 4, 4, 4, 4, 4, 4, 4, 4, 4
@@ -56,6 +59,7 @@ StrLen  .byte 6, 12, 12, 12, 6, 6, 4, 12, 2
         .byte 6, 6, 10, 10, 10
         .byte 6, 6, 10, 10, 10, 10, 4, 4, 4, 4, 10, 10, 10, 10, 10, 4, 4, 4
         .byte 4, 4, 4, 4, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
+        .byte 10, 10, 10, 4, 4, 4, 4, 4, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
 
 ; The Decision tree's. 0-3: what it is doing. 4-7: the score. 8-17: the knob
 ; line. 18-26: the knobs' values: DEPTH 1 to 5, STUCK, AUTO.
@@ -178,3 +182,27 @@ SsMb32  .byte "THE SAME FOR"
 SsMb33  .byte " LESS WORK  "
 SsMb34  .byte "FIRE TO STAR"
 SsMb35  .byte "T           "
+
+; Tiny GPT's. 0-2: the knobs' names. 3-6: TEMP's values. 7: FIRST's, at nought. 8-21: the help page.
+SsGp0   .byte "TEMP      "
+SsGp1   .byte "FIRST     "
+SsGp2   .byte "HEAD      "
+SsGp3   .byte " 0.5"
+SsGp4   .byte " 0.7"
+SsGp5   .byte " 1.0"
+SsGp6   .byte " 1.5"
+SsGp7   .byte " ANY"
+SsGp8   .byte "        TINY"
+SsGp9   .byte " GPT        "
+SsGp10  .byte "BUILT LIKE T"
+SsGp11  .byte "HE BIG CHAT "
+SsGp12  .byte "MODELS, WITH"
+SsGp13  .byte " 4688       "
+SsGp14  .byte "WEIGHTS. IT "
+SsGp15  .byte "READ TITLES."
+SsGp16  .byte "IT GIVES EAC"
+SsGp17  .byte "H NEXT      "
+SsGp18  .byte "LETTER ODDS."
+SsGp19  .byte " DICE PICK. "
+SsGp20  .byte "FIRE TO STAR"
+SsGp21  .byte "T           "

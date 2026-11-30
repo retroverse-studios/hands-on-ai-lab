@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-ai.retroverse.studio/assets/art/hero-c.jpg">
 <meta property="og:url" content="https://hands-on-ai.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Machines that learn, on an Atari 2600. Twelve rooms so far, each one idea about AI you can play with. The console does every sum.">
+<meta name="description" content="Machines that learn, on an Atari 2600. Thirteen rooms so far, each one idea about AI you can play with. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a040'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, in the manner of The Deep Six
@@ -150,7 +150,7 @@ footer p { max-width: 48rem; }
   <p>Hands-on AI Lab is a set of rooms for the Atari 2600. Each room is one idea about artificial intelligence, cut down until a console with 128 bytes of memory can run it, and given knobs so you can change it and see what happens. A neural network trains while you watch. A flock forms with nobody in charge. A sorting machine gives two confident answers to one question. A tree of questions gives up, until it is told to ask anyway.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>12 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>13 rooms so far</small></a>
     <a class="btn" href="downloads/hands-on-ai-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
@@ -164,7 +164,7 @@ footer p { max-width: 48rem; }
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Twelve are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Thirteen are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -274,13 +274,14 @@ footer p { max-width: 48rem; }
       <div class="where">Search and shape</div>
       <p><b>The Mandelbrot set, in whole numbers, on a 6507.</b> Plain, it takes 31,634 multiplies and a minute. Turn on two shortcuts and it draws the same picture, dot for dot, with 9,712 in 18 seconds. The console did not get any faster.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab</span><span class="b-no">13</span>
-        <span class="b-title">Tiny GPT</span><span class="b-rules"></span><span class="b-window">Coming soon</span></span>
-      <div class="no">Later</div>
-      <h3>Tiny transformer</h3>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 13</span><span class="b-no">13</span>
+        <span class="b-title">Tiny GPT</span><span class="b-tag">The odds, then the dice</span><span class="b-rules"></span>
+        <img src="assets/gpt-room.png" alt="Invented Atari titles, one being typed, with bars under it and the odds of the next letter"></span>
+      <div class="no">13 &middot; Playable</div>
+      <h3>Tiny GPT</h3>
       <div class="where">Words</div>
-      <p>A language model of 4,688 weights that invents Atari game titles, a letter a second, beside the 1948 method it fails to beat. <a href="https://github.com/retroverse-studios/hands-on-ai-lab/blob/main/notebooks/atari_titles_gpt.ipynb">The notebook that trains it.</a></p>
+      <p><b>The design of the big chat models, at 4,688 weights.</b> It reads the title so far, gives every next letter odds, and the dice choose: CHURL KAD, TOME ONTHE MELES. Bars show where it looked. At this size it does no better than counting letters, which is the point. <a href="https://github.com/retroverse-studios/hands-on-ai-lab/blob/main/notebooks/atari_titles_gpt.ipynb">The notebook that trains it.</a></p>
     </li>
   </ul>
 

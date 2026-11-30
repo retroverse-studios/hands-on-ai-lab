@@ -2,9 +2,9 @@
 ; four to a page. A name is 22 characters. NITEMS, in main.asm, says how many.
 
 MenuTitle .byte "    HANDS-ON AI LAB     "
-ItemLo  .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11
-ItemHi  .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11
-MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK, ROOM_TREE, ROOM_NEURON, ROOM_LIFE, ROOM_DSAUR, ROOM_BFIT, ROOM_MM, ROOM_NE, ROOM_MB
+ItemLo  .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12
+ItemHi  .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12
+MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK, ROOM_TREE, ROOM_NEURON, ROOM_LIFE, ROOM_DSAUR, ROOM_BFIT, ROOM_MM, ROOM_NE, ROOM_MB, ROOM_GPT
 I0      .byte "ICED OR HOT           "
 I1      .byte "CHAOS GAME            "
 I2      .byte "K-MEANS STEPPER       "
@@ -17,3 +17,4 @@ I8      .byte "BEST FIT              "
 I9      .byte "MEAN VS MEDIAN        "
 I10     .byte "NEARLY ENGLISH        "
 I11     .byte "MANDELBROT            "
+I12     .byte "TINY GPT              "

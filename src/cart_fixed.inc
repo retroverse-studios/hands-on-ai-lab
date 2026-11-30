@@ -149,6 +149,17 @@ FarRd   stx $3F
         stx $3F
         rts
 
+; GpFar: call Tiny GPT's slice A at GP_GO, and come back to its room's
+; slice. The carry comes back as that slice left it.
+        SUBROUTINE
+GpFar   sta curslice
+        sta $3F
+        jsr GP_GO
+        lda #SL_GPT
+        sta curslice
+        sta $3F
+        rts
+
 ; KmFar: call entry X of the K-Means Stepper's second slice, and come back
 ; to its first. curslice follows, so that the kit's routines return to
 ; whichever slice called them.

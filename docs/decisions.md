@@ -294,6 +294,20 @@ The help-page slice has 101 bytes left and a page is 175, so the next room needs
 
 `rooms/mandelbrot.md` has the room.
 
+## 38. Tiny GPT: bytes in, bytes out, and seven slices
+
+**Status:** Accepted, 2026-11-29. Michael: "this could be fun", and "it needs to be a tiny tiny tiny GPT".
+
+- **The notebook's model, unchanged.** Half its width trains to 3.65 bits a letter, worse than Nearly English's table. The room's point is that the two tie, so the model stayed at 4,688 weights.
+- **Every multiply is a byte by a byte.** Cutting each layer's inputs to signed bytes in 16ths costs nothing (3.51 bits against 3.50 with 16-bit inputs) and lets each slice multiply from 512 bytes of squares of its own, two and a half times quicker than the kit's 16-by-8 multiply.
+- **Held to ±127, not ±128,** so that two sizes add up to 254 at most and fit one table.
+- **Seven slices,** each with the weights it multiplies by and the code that does it. Code and data cannot share the window with the cartridge RAM, so attention reads its keys through the fixed slice's RamRd, a byte at a time.
+- **The dice are Nearly English's**, two bytes a letter, so that the two rooms could be set side by side.
+- **HEAD starts at 3.** Head 1 mostly looks at one place; head 3 spreads its looking, which is what the bars are for.
+- **The kit's multiply pointers.** The first version borrowed their high bytes as scratch and broke the multiply for every room after it. The room now borrows only their low bytes, which MulQS sets afresh each call. Worth a line in the kit's contract.
+
+`rooms/tiny-gpt.md` has the room.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

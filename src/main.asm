@@ -22,6 +22,13 @@ SL_BFIT         = 19            ; Best fit
 SL_MM           = 20            ; Mean vs median
 SL_NE           = 21            ; Nearly English
 SL_MB           = 36            ; Mandelbrot
+SL_GPT          = 37            ; Tiny GPT: the room,
+SL_GQP          = 38            ; qkv and proj,
+SL_GATT         = 39            ; attention,
+SL_GF0          = 40            ; fc and out for j = 0 to 31,
+SL_GF1          = 41            ; and 32 to 63,
+SL_GH           = 42            ; head,
+SL_GEMB         = 43            ; and the embeddings, read through FarRd
 SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
@@ -32,8 +39,8 @@ SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr 
 
         include "kit_defs.inc"
 
-NROOMS          = 13
-NITEMS          = 12             ; rooms on the menu, four to a page
+NROOMS          = 14
+NITEMS          = 13             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -46,6 +53,7 @@ ROOM_BFIT       = 9
 ROOM_MM         = 10
 ROOM_NE         = 11
 ROOM_MB         = 12
+ROOM_GPT        = 13
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -98,9 +106,12 @@ NEZP_END
         org ROOMZP
         include "rooms/mandel_zp.inc"
 MBZP_END
+        org ROOMZP
+        include "rooms/gpt_zp.inc"
+GPTZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -279,9 +290,80 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         include "rooms/mandel.inc"
         ECHO "slice 36, Mandelbrot:", [$F800 - *]d, "bytes free"
 
-; Slices 37 to 62: empty, for the rooms to come.
-        org 37 * $800
+; Slices 37 to 43: Tiny GPT. The room; then four slices of weights and one
+; of attention, each starting with the same squares so that it can multiply
+; by itself; then the embeddings.
+        include "rooms/gpt_mac.inc"
+        org SL_GPT * $800
         rorg $F000
-        ds (SLICES - 38) * $800, $FF
+        include "rooms/gpt.inc"
+        ECHO "slice 37, Tiny GPT:", [$F800 - *]d, "bytes free"
+
+        org SL_GQP * $800
+        rorg $F000
+        include "gpt_sq.inc"
+        include "rooms/gpt_qp.inc"
+        ECHO "slice 38, Tiny GPT's qkv:", [GW_QKV - *]d, "bytes free"
+        IF * > GW_QKV || GqGo != GP_GO
+            ERR
+        ENDIF
+        org SL_GQP * $800 + GW_QKV - $F000
+        rorg GW_QKV
+        include "gpt_wqp.inc"
+
+        org SL_GATT * $800
+        rorg $F000
+        include "gpt_sq.inc"
+        include "rooms/gpt_att.inc"
+        ECHO "slice 39, Tiny GPT's attention:", [$F800 - *]d, "bytes free"
+        IF GaGo != GP_GO
+            ERR
+        ENDIF
+
+        org SL_GF0 * $800
+        rorg $F000
+        include "gpt_sq.inc"
+GF_HALF SET 0
+        include "rooms/gpt_ff.inc"
+        ECHO "slice 40, Tiny GPT's fc and out, first half:", [GW_FF - *]d, "bytes free"
+        IF * > GW_FF
+            ERR
+        ENDIF
+        org SL_GF0 * $800 + GW_FF - $F000
+        rorg GW_FF
+        include "gpt_wff0.inc"
+
+        org SL_GF1 * $800
+        rorg $F000
+        include "gpt_sq.inc"
+GF_HALF SET 32
+        include "rooms/gpt_ff.inc"
+        IF * > GW_FF
+            ERR
+        ENDIF
+        org SL_GF1 * $800 + GW_FF - $F000
+        rorg GW_FF
+        include "gpt_wff1.inc"
+
+        org SL_GH * $800
+        rorg $F000
+        include "gpt_sq.inc"
+        include "rooms/gpt_head.inc"
+        ECHO "slice 42, Tiny GPT's proj and head:", [GW_PROJ - *]d, "bytes free"
+        IF * > GW_PROJ || GhGo != GP_GO
+            ERR
+        ENDIF
+        org SL_GH * $800 + GW_PROJ - $F000
+        rorg GW_PROJ
+        include "gpt_whead.inc"
+
+        org SL_GEMB * $800
+        rorg $F000
+        include "gpt_wemb.inc"
+
+; Slices 44 to 62: empty, for the rooms to come.
+        org 44 * $800
+        rorg $F000
+        ds (SLICES - 45) * $800, $FF
 
         include "kit_fixed.inc"

@@ -60,6 +60,8 @@ As the toy does: fire alternates **assign** (each point joins its nearest centre
 
 ## A tiny language model
 
+**Built, as Tiny GPT.** `rooms/tiny-gpt.md` is what was built. Steps 2 and 3 below are done; it runs at about 2.1 seconds a letter, not 1.
+
 Michael asked whether a small language model is pushing the 6507 too far. It is not, if the model is small and the console only runs it.
 
 **What exists.** Andrej Karpathy's microgpt is a complete GPT in 200 lines of Python, trained on 32,000 names, letter by letter, with 27 tokens. It invents plausible names. A 260,000-parameter story model has been run on a Commodore 64 with a 2 MB memory expansion (llama2.c64, Maciej Witkowiak, 2025), very slowly. Microsoft's BitNet b1.58 uses weights of only −1, 0 and +1, so its matrix sums need almost no multiplying, only adding and subtracting. That last one matters here: the 6507 cannot multiply.

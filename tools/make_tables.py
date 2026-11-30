@@ -11,6 +11,7 @@ tree_tables.inc  the Decision tree's four sets of points, from sims/tree_model.p
 datasaurus_*.inc  Datasaurus's thirteen sets, three a slice, their addresses and their names.
 bestfit_tables.inc  Best fit's eighteen points.
 nearly_*.inc  Nearly English's letter tables, over fourteen slices, and where each order's start.
+gpt_*.inc     Tiny GPT's weights, in sign-and-size bytes, laid out for its slices; its squares and e^-x.
 life_tables.inc  Life's seeds and their names, from sims/life_model.py.
 neuron_tables.inc  the same four sets for Dividing line, and TILT's 32 directions.
 starts.inc  StartLo, StartHi: the 16 starts' seeds, the same as
@@ -28,6 +29,7 @@ import life_model  # noqa: E402
 import datasaurus_model  # noqa: E402
 import bestfit_model  # noqa: E402
 import nearly_model  # noqa: E402
+import gpt_model     # noqa: E402
 
 
 def main(out):
@@ -149,11 +151,48 @@ def main(out):
             f.write("; made by tools/make_tables.py from sims/nearly_model.py and data/titles.txt. Do not edit.\n")
             for j in range(0, len(part), 24):
                 f.write("        .byte " + ",".join(str(b) for b in part[j:j + 24]) + "\n")
+    gpt(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
         f.write("StartLo .byte " + ",".join(f"${s & 0xFF:02X}" for s in seeds) + "\n")
         f.write("StartHi .byte " + ",".join(f"${s >> 8:02X}" for s in seeds) + "\n")
+
+
+def gpt(out):
+    """Tiny GPT. A weight for a multiply is a byte: bit 7 its sign, the rest
+    its size. The embeddings are added, not multiplied: plain signed bytes."""
+    g = gpt_model
+    W = g.W
+
+    def sm(v):
+        assert -127 <= v <= 127
+        return (0x80 | -v) if v < 0 else v
+
+    def put(name, data, what, signed=False):
+        with open(os.path.join(out, name), "w") as f:
+            f.write(f"; made by tools/make_tables.py from sims/gpt_model.py and the notebook's weights. Do not edit.\n; {what}\n")
+            for j in range(0, len(data), 16):
+                f.write("        .byte " + ",".join(str(b & 255 if signed else b) for b in data[j:j + 16]) + "\n")
+        return len(data)
+
+    rows = lambda name: [sm(w) for row in W[name][0] for w in row]
+    sq = [n * n // 4 for n in range(255)] + [0]
+    put("gpt_sq.inc", [v & 255 for v in sq] + [v >> 8 for v in sq],
+        "Squares over four, n = 0 to 254: the low bytes, then a page on, the high. a*b = f(a+b) - f(|a-b|).")
+    put("gpt_exp.inc", g.EXP, "e^-x for x = 0 to 255 sixteenths, as 0 to 127.")
+    assert put("gpt_wqp.inc", rows("qkv"), "qkv's 48 rows: sixteen weights a row.") == 768
+    fc, outw = W["fc"][0], W["out"][0]
+    for half in (0, 1):
+        data = []
+        for j in range(32 * half, 32 * half + 32):
+            data += [sm(w) for w in fc[j]] + [sm(outw[o][j]) for o in range(g.EMBED)]
+        assert put(f"gpt_wff{half}.inc", data,
+                   f"For j = {32 * half} to {32 * half + 31}: fc's row j, then out's column j.") == 1024
+    assert put("gpt_whead.inc", rows("proj") + rows("head"),
+               "proj's 16 rows, then head's 38: a score for each token.") == 864
+    put("gpt_wemb.inc", [w for row in W["tok"][0] for w in row] + [w for row in W["pos"][0][:g.BLOCK] for w in row],
+        f"tok's 38 rows, then pos's first {g.BLOCK}: signed bytes in 64ths.", signed=True)
 
 
 if __name__ == "__main__":
