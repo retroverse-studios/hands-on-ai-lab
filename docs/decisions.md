@@ -366,6 +366,10 @@ Its name: planned and first built as Shortest route, renamed Every town on 2026-
 
 `rooms/memory-that-repairs.md`.
 
+## 44. The folder is hands-on-ai-lab, like its repository
+
+**Status:** Accepted, 2026-11-30. Michael: "Can we change the repo to hands-on-ai-lab and change the local folder as well". The GitHub repository was already `retroverse-studios/hands-on-ai-lab`; the folder, `ai-on-the-2600` until now, takes the same name, so the series reads alike: Hands-on AI Lab, Hands-on Security Lab and Hands-on Algorithms Lab, in `hands-on-ai-lab`, `hands-on-security-lab` and `hands-on-algorithms-lab`, with web addresses `hands-on-ai`, `hands-on-security` and so on at retroverse.studio. Older entries here that name `ai-on-the-2600` are left as they were written.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.
