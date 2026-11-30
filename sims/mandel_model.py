@@ -28,6 +28,27 @@ VIEWS = (
 )
 
 
+def zoom(place, col, row):
+    """The view twice as close, centred on the dot at column col, row row of
+    the picture (worked out as at high detail). The new step across is half
+    the old; the step down is 37/32 of it, rounded, so a dot keeps the usual
+    shape. At a step of 1, the smallest a 4096th allows, it gets no closer and
+    only moves to the dot. -> the new (x0, y0, step across, step down)."""
+    x0, y0, sx, sy = place
+    if sx > 1:
+        sx2 = sx >> 1
+        sy2 = (sx2 * 37 + 16) >> 5
+    else:
+        sx2, sy2 = sx, sy
+    cx, cy = x0 + col * sx, y0 + row * sy
+    return (cx - 48 * sx2, cy - 32 * sy2, sx2, sy2)
+
+
+def depth(place):
+    """How many times WHOLE's step across has been halved: 0 to 7."""
+    return {128: 0, 64: 1, 32: 2, 16: 3, 8: 4, 4: 5, 2: 6, 1: 7}.get(place[2], 0)
+
+
 def mul(a, b):
     """a times b, both in 4096ths and under 4 in size: the sizes multiplied,
     the low 12 bits dropped, and the sign put back. As the 6507 does it."""
@@ -75,8 +96,9 @@ def tries(cx, cy, limit, count):
 
 
 class Mandel:
-    def __init__(self, view=0, limit=1, use_known=False, mirror=False, bands=False, fine=False):
+    def __init__(self, view=0, limit=1, use_known=False, mirror=False, bands=False, fine=False, place=None):
         self.view, self.limit, self.use_known, self.mirror, self.bands = view, limit, use_known, mirror, bands
+        self.place = place or VIEWS[view][1:]     # (x0, y0, step across, step down): a view, or a zoom
         self.fine = fine                # False: ROUGH, a block of four dots at a time
         self.count = Count()
         self.lit = set()
@@ -86,7 +108,7 @@ class Mandel:
     @property
     def mirrored(self):
         """MIRROR is used only where the view's top and bottom halves are the same."""
-        _, _, y0, _, sy = VIEWS[self.view]
+        _, y0, _, sy = self.place
         return self.mirror and 2 * y0 == -63 * sy
 
     def dot(self):
@@ -94,7 +116,7 @@ class Mandel:
         -> False when the picture is done. A block is worked out at its middle."""
         if self.done:
             return False
-        _, x0, y0, sx, sy = VIEWS[self.view]
+        x0, y0, sx, sy = self.place
         size = 1 if self.fine else 2
         cx, cy = x0 + self.col * sx, y0 + self.row * sy
         if not self.fine:
@@ -128,6 +150,11 @@ class Mandel:
         return "\n".join("".join("#" if (x, y) in self.lit else "." for x in range(W)) for y in range(H))
 
 
+# Where the model's checks and the room's test zoom: into the seahorse valley,
+# each time at the dot nearest -0.7436 - 0.1318i, so the set's edge stays in view.
+ZOOMS = ((48, 28), (48, 32), (49, 31), (48, 33), (47, 32), (48, 31), (49, 32), (48, 33))
+
+
 def checks():
     out = []
     for fine in (False, True):
@@ -140,6 +167,21 @@ def checks():
     same = all(Mandel(v, l, use_known=True, fine=f).run().lit == Mandel(v, l, fine=f).run().lit
                for v in range(len(VIEWS)) for l in range(len(LIMITS)) for f in (False, True))
     out.append((same, f"KNOWN changes no dot in any of the {len(VIEWS)} views, at any LIMIT, ROUGH or FINE"))
+    # Zooms: seven times into WHOLE at one place, and the numbers stay in range.
+    place, places = VIEWS[0][1:], []
+    for col, row in ZOOMS:
+        place = zoom(place, col, row)
+        places.append(place)
+    out.append(([p[2] for p in places] == [64, 32, 16, 8, 4, 2, 1, 1] and [p[3] for p in places] == [74, 37, 19, 9, 5, 2, 1, 1],
+                f"eight zooms: steps across {[p[2] for p in places]}, down {[p[3] for p in places]}; the eighth only moves"))
+    out.append((all(-32768 <= v < 32768 for p in places for v in (p[0], p[1], p[0] + 95 * p[2], p[1] + 63 * p[3])),
+                "every zoomed view's corners fit in 16 bits"))
+    same = all(Mandel(0, 1, use_known=True, mirror=True, fine=f, place=p).run().lit == Mandel(0, 1, fine=f, place=p).run().lit
+               for p in places[:3] for f in (False, True))
+    out.append((same, "zoomed, KNOWN and MIRROR change no dot"))
+    for i in (0, 2, 6):
+        m = Mandel(0, 1, place=places[i]).run()
+        out.append((True, f"zoom {i + 1}, ROUGH, LIMIT 16: {m.count.mults:,} multiplies, {len(m.lit)} dots lit"))
     for v, (name, *_) in enumerate(VIEWS):
         m = Mandel(v, 1).run()
         out.append((True, f"{name}, ROUGH, LIMIT 16: {m.count.mults:,} multiplies plain"))

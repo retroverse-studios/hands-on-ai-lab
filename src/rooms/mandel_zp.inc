@@ -35,3 +35,12 @@ MBJOB   ds 1                    ; 1: clearing the picture, MBK columns to go
 MBK     ds 1                    ; a counter
 MBMIRON ds 1                    ; 1: this picture is being mirrored
 MBNUM   ds 6                    ; a number as characters
+; The view being drawn: a fixed view, or a zoom. Places in 4096ths.
+MBVX0   ds 2                    ; the first column's dot, across
+MBVY0   ds 2                    ; the first row's, up
+MBVSX   ds 1                    ; the step a dot across,
+MBVSY   ds 1                    ; and a row down
+MBZ     ds 1                    ; times zoomed in: 0 a fixed view
+MBCC    ds 1                    ; the cursor dot: column 0-95,
+MBCR    ds 1                    ; row 0-63
+MBHOLD  ds 1                    ; fire: 0 up, 1-39 frames down, $FF down and already used

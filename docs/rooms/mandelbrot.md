@@ -1,6 +1,6 @@
 # Mandelbrot: room specification
 
-**Status, 2026-11-29:** built, after early build 0.5, with two of the six shortcuts planned in `06-more-rooms.md`. The model is `sims/mandel_model.py`.
+**Status, 2026-11-29:** built, after early build 0.5, with two of the six shortcuts planned in `06-more-rooms.md`. The model is `sims/mandel_model.py`. **2026-11-30:** zooming added, as Michael asked: "For the manadlebrot room, can we zoom in on section?", then "Fir cleare the screen and draw abot, no box".
 
 ## The one thing it teaches
 
@@ -10,7 +10,9 @@ It is also the plainest answer to "can a 6507 do that?": yes, with whole numbers
 
 ## The "wait, what?" moment
 
-> The room starts drawing the whole set, a block at a time from the top. A minute later it is done: MULTS 31634, SECS 59. Now set KNOWN to YES and MIRROR to YES and watch it draw again. The same picture, the same dots. MULTS 9712, SECS 18. Nothing about the console changed between the two.
+> The room starts drawing the whole set, a block at a time from the top. A minute later it is done: MULTS 31634, SECS 59. Now hold fire to pause, set KNOWN to YES and MIRROR to YES, and tap fire to watch it draw again. The same picture, the same dots. MULTS 9712, SECS 18. Nothing about the console changed between the two.
+
+Then move the dot to the edge of the set and tap fire. The screen clears and the set is drawn again, twice as close, around the dot. Seven taps go 128 times closer, where a dot is one 4096th from the next: the smallest step the console's numbers have, and as far as it can go. On the way in the picture fills up with lit dots. They are not in the set: near its edge a dot takes more tries to get away than LIMIT allows, so the deeper you go, the higher LIMIT must be.
 
 Then set DETAIL to HIGH for the picture with four times the dots, which the shortcuts bring in at 72 seconds where plain would take four minutes. And SHADE to BAND, for the stripes outside the set.
 
@@ -18,26 +20,30 @@ Then set DETAIL to HIGH for the picture with four times the dots, which the shor
 
 ![Rough, plain, a minute's work](../../assets/mandel-rough.png) ![High detail, with both shortcuts](../../assets/mandel-fine.png)
 ![Bands](../../assets/mandel-bands.png)
+![The whole set with the dot on its neck, and one tap of fire later](../../assets/mandel-zoom.png)
 
 - **The picture**, rows 0 to 63, drawn from the top as it is worked out.
-- **The status line:** `MULTS  31634  SECS 59`: multiplies done so far, and seconds on the clock. Both stop when the picture is finished.
+- **The dot**, the kit's cursor: where the next zoom is centred.
+- **The status line:** `MULTS  31634 SECS  59`: multiplies done so far, and seconds on the clock. Both stop when the picture is finished.
 - **The knob line:** `< KNOWN       YES > FIRE`.
 
 ## Controls
 
-| Control | What it does |
-|---|---|
-| Fire | Pause, or go on. When the picture is finished, draw it again |
-| Left, right | Choose a knob |
-| Up, down | Change it. The picture starts again |
-| Reset | Start the picture again |
-| Select | Back to the menu |
+| | Drawing, or finished | Paused |
+|---|---|---|
+| Fire, a tap | Zoom: the screen clears and the picture is drawn twice as close, centred on the dot, which goes back to the middle | Go on |
+| Fire, held two thirds of a second | Pause | |
+| Stick | Move the dot, a dot a frame | Left, right: choose a knob. Up, down: change it. The picture starts again, still paused |
+| Reset | Back to the view VIEW has, not zoomed | The same |
+| Select | Back to the menu | Back to the menu |
+
+Tap to act on the dot, hold to pause: the same as Life, where a tap acts on the cell under the cursor and holding fire runs.
 
 Knobs:
 
 | Knob | Values | Starts at |
 |---|---|---|
-| VIEW | WHOLE, SEAHORSE, ELEPHANT, MINI | WHOLE |
+| VIEW | WHOLE, SEAHORSE, ELEPHANT, MINI. Zoomed, it shows ZOOM and how many times; up or down goes back out to the view, and the next press changes it | WHOLE |
 | DETAIL | LOW: blocks of four dots, 48 by 32 of them. HIGH: every dot, 96 by 64 | LOW |
 | LIMIT | 8, 16 or 32: the most times a dot is tried before it is taken to be in the set | 16 |
 | KNOWN | NO or YES | NO |
@@ -54,6 +60,18 @@ No floating point. A number is 16 bits, signed, in 4096ths: 12 bits after the po
 - 2xy is not got from (x + y)², the usual saving, because that rounds differently above the middle line and below it, and MIRROR would show the difference.
 - A number of 4 or more is never squared: it would not fit. A dot that reaches one has got away.
 - **LOW detail** works a block out at its middle, so that the top half of the picture mirrors the bottom exactly.
+
+## Zooming
+
+A view is four numbers: the first dot's place across and up, and the step from a dot to the next across and down. The four fixed views are four such. A zoom, on the dot at column c and row r:
+
+- the dot's place is x0 + c × step across, and y0 + r × step down (the dot itself, as at high detail, even at low);
+- the step across halves, and the step down becomes 37/32 of it, rounded, so a dot keeps its shape. From WHOLE that is 128, 64, 32, 16, 8, 4, 2, 1 across and 148, 74, 37, 19, 9, 5, 2, 1 down;
+- the new first dot is 48 steps left of the dot and 32 up, so the dot is in the middle.
+
+At a step of 1 it can get no closer, and a tap only moves the view to the dot. Seven zooms from WHOLE, three from SEAHORSE or ELEPHANT, two from MINI. Every view's corners fit in 16 bits. MIRROR is used where the view is the same above and below the middle line, which is where 2 × y0 = −63 × the step down; after a zoom it almost never is.
+
+Zoomed views are slow, and KNOWN does little for them: from WHOLE at low detail and LIMIT 16, the model's eight zooms into the seahorse valley take 57,635 multiplies at the first and 73,728 at the seventh, two minutes or more each.
 
 ## The two shortcuts
 
@@ -77,8 +95,8 @@ A multiply is a unit of work: 535 to 653 cycles, with its bookkeeping. The conso
 
 ## How it fits
 
-- **Memory:** 55 of the 86 bytes a room has.
-- **The room's slice** has about 500 bytes left.
+- **Memory:** 65 of the 86 bytes a room has: 10 more for the view, the zoom, the dot and fire's hold.
+- **The room's slice** has 131 bytes left, after zooming took about 370.
 - **Its help page** is drawn by the room itself from the shared strings slice. The slice the kit reads help pages from is full.
 
 ## Must reproduce
@@ -87,7 +105,9 @@ A multiply is a unit of work: 535 to 653 cycles, with its bookkeeping. The conso
 
 - the whole set, plain, for ten seconds: 5,331 multiplies;
 - with KNOWN and MIRROR to the end: 9,712 multiplies, 18 seconds, and the finished picture is the plain model's dot for dot;
-- bands; SEAHORSE at high detail and LIMIT 8; pause; RESET; the text;
+- fire held pauses without zooming, knobs turned while paused leave it paused, and a tap goes on without zooming;
+- eight taps on the model's path into the seahorse valley: each view is the model's, the cursor goes back to the middle, the eighth only moves; ten seconds of the seventh zoom's picture; the knob line `< VIEW ZOOM    7 > FIRE`; up on VIEW back to the whole set;
+- bands; SEAHORSE at high detail and LIMIT 8, then zoomed once; RESET back to SEAHORSE, not zoomed; the text;
 - every frame 262 lines, no read or write out of bounds.
 
 ## Not yet
@@ -101,6 +121,7 @@ The other four shortcuts in the plan:
 
 And:
 
-- **A box to zoom with**, in place of four fixed views. The zoomed views are slow: SEAHORSE at LOW and LIMIT 16 is 69,944 multiplies, over two minutes.
+- **Zooming out** a step at a time. RESET goes all the way out.
+- **LIMIT that follows the zoom.** LIMIT goes to 32; deep zooms want more. Stuck in a loop would make a higher LIMIT affordable.
 - **Julia sets.**
 - Sound.

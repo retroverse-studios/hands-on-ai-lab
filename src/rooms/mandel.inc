@@ -41,37 +41,46 @@ MbInit  lda #0
         sta MBBAND
         sta MBJOB
         sta MBRUN
+        sta MBHOLD
         lda #1
         sta MBLIMK
         lda #$FF
         sta cur
         rts
 
-; MbStart: the picture from nothing, with the knobs as they are.
+; MbView: the view VIEW has, not zoomed, with the cursor in the middle.
         SUBROUTINE
-MbStart lda MBVIEW              ; the view: seven bytes
+MbView  lda MBVIEW              ; six bytes a view
         asl
+        adc MBVIEW
         asl
-        asl
-        sec
-        sbc MBVIEW
         tax
-        ldy #1                  ; a dot at a time, or a block of two by two
-        lda MBFINE
-        bne .size
+        ldy #0
+.c      lda MbViews,x
+        sta MBVX0,y
+        inx
         iny
-.size   sty MBK
-        lda MbViews,x           ; the first column's place
+        cpy #6
+        bne .c
+        lda #0
+        sta MBZ
+MbMiddle
+        lda #48
+        sta MBCC
+        lda #32
+        sta MBCR
+; MbStart: the picture from nothing, with the view and the knobs as they are.
+MbStart lda MBVX0               ; the first column's place, the first row's, the steps
         sta MBX0
-        lda MbViews+1,x
+        lda MBVX0+1
         sta MBX0+1
-        lda MbViews+2,x         ; the first row's
+        lda MBVY0
         sta MBCY
-        lda MbViews+3,x
+        lda MBVY0+1
         sta MBCY+1
-        lda MbViews+4,x         ; the steps
+        lda MBVSX
         sta MBDX
-        lda MbViews+5,x
+        lda MBVSY
         sta MBDY
         lda #0
         sta MBDX+1
@@ -96,9 +105,39 @@ MbStart lda MBVIEW              ; the view: seven bytes
         rol MBDX+1
         asl MBDY
         rol MBDY+1
-.fine   lda MbViews+6,x         ; mirrored only if the view is the same above and below
-        and MBMIRR
-        sta MBMIRON
+.fine   lda MBVSY               ; mirrored only if the view is the same above and below:
+        sta MBT                 ; 2 y0 + 63 step down = 0
+        lda #0
+        sta MBT+1
+        ldx #6
+.s64    asl MBT
+        rol MBT+1
+        dex
+        bne .s64
+        sec
+        lda MBT
+        sbc MBVSY
+        sta MBT
+        bcs .s63
+        dec MBT+1
+.s63    lda MBVY0
+        asl
+        tax
+        lda MBVY0+1
+        rol
+        tay
+        clc
+        txa
+        adc MBT
+        sta MBT
+        tya
+        adc MBT+1
+        ora MBT
+        beq .sym
+        lda #0
+        beq .mir
+.sym    lda MBMIRR
+.mir    sta MBMIRON
         lda #64
         ldy MBMIRON
         beq .end
@@ -118,22 +157,103 @@ MbStart lda MBVIEW              ; the view: seven bytes
         sta MBFR
         sta MBSEC
         sta MBSEC+1
-        lda #1
-        sta MBRUN
+        lda #1                  ; (drawing, or paused, as it was)
         sta MBJOB
         lda #12
         sta MBK
         lda MBDIRTY
-        ora #$03
+        ora #$1B
         sta MBDIRTY
-        rts
+MbCursor
+        lda MBCC
+        ldy MBCR
+        jmp SetCursor
 
 ; The views: the first column's and the first row's place, the step across
-; and down, and 1 if the top half mirrors the bottom.
-MbViews .byte <(-9216), >(-9216), <(-4662), >(-4662), 128, 148, 1      ; WHOLE
-        .byte <(-3712), >(-3712), <(-1218), >(-1218), 12, 14, 0        ; SEAHORSE
-        .byte <928, >928, <(-448), >(-448), 8, 10, 0                   ; ELEPHANT
-        .byte <(-7456), >(-7456), <(-315), >(-315), 6, 10, 1           ; MINI
+; and down.
+MbViews .byte <(-9216), >(-9216), <(-4662), >(-4662), 128, 148     ; WHOLE
+        .byte <(-3712), >(-3712), <(-1218), >(-1218), 12, 14       ; SEAHORSE
+        .byte <928, >928, <(-448), >(-448), 8, 10                  ; ELEPHANT
+        .byte <(-7456), >(-7456), <(-315), >(-315), 6, 10          ; MINI
+
+; MbZoom: twice as close, centred on the cursor's dot. The step across
+; halves and the step down is 37/32 of it, rounded. At a step of 1 it gets
+; no closer, and only moves to the dot. sims/mandel_model.py, zoom().
+        SUBROUTINE
+MbZoom  lda MBVSX               ; the cursor's dot: x0 + column * step
+        sta mw
+        lda #0
+        sta mw+1
+        lda MBCC
+        sta mb
+        jsr MulQS
+        clc
+        lda MBVX0
+        adc r0
+        sta MBVX0
+        lda MBVX0+1
+        adc r1
+        sta MBVX0+1
+        lda MBVSY               ; and y0 + row * step
+        sta mw
+        lda MBCR
+        sta mb
+        jsr MulQS
+        clc
+        lda MBVY0
+        adc r0
+        sta MBVY0
+        lda MBVY0+1
+        adc r1
+        sta MBVY0+1
+        lda MBVSX               ; the new steps
+        cmp #2
+        bcc .same
+        lsr
+        sta MBVSX
+        inc MBZ
+        sta mw
+        lda #37
+        sta mb
+        jsr MulQS
+        clc
+        lda r0
+        adc #16
+        sta r0
+        lda r1
+        adc #0
+        ldx #5
+.s      lsr
+        ror r0
+        dex
+        bne .s
+        lda r0
+        sta MBVSY
+.same   lda MBVSX               ; the dot to the middle: x0 = it - 48 steps,
+        sta mw
+        lda #48
+        sta mb
+        jsr MulQS
+        sec
+        lda MBVX0
+        sbc r0
+        sta MBVX0
+        lda MBVX0+1
+        sbc r1
+        sta MBVX0+1
+        lda MBVSY               ; y0 = it - 32 steps
+        sta mw
+        lda #32
+        sta mb
+        jsr MulQS
+        sec
+        lda MBVY0
+        sbc r0
+        sta MBVY0
+        lda MBVY0+1
+        sbc r1
+        sta MBVY0+1
+        jmp MbMiddle
 
 ; ---------------------------------------------------------------- each frame
         SUBROUTINE
@@ -145,9 +265,10 @@ MbWork  ldx MBROOM
         bpl .help
         lda #1
         sta MBROOM
+        sta MBRUN
         lda #$1C
         sta MBDIRTY
-        jmp MbStart
+        jmp MbView
 .help   lda MBDIRTY
         cmp #14
         bcs .hx
@@ -213,8 +334,11 @@ MbWork  ldx MBROOM
 MbHRow  .byte 0, 16, 24, 32, 48, 56, 72
 
 ; ---------------------------------------------------------------- the controls
-; Fire: pause, or go on; when the picture is done, draw it again. Left,
-; right: choose a knob. Up, down: change it, and the picture starts again.
+; Drawing: the stick moves the cursor; a tap of fire zooms in on it; fire
+; held two thirds of a second pauses. Paused: left, right choose a knob; up,
+; down change it, and the picture starts again; fire goes on. RESET: the
+; view VIEW has, not zoomed.
+MB_HOLD = 40
         SUBROUTINE
 MbInput lda MBRUN               ; the clock, while it is drawing
         beq .ctl
@@ -241,16 +365,70 @@ MbInput lda MBRUN               ; the clock, while it is drawing
         sta MBDIRTY
 .ctl    lda btnNew
         lsr
-        bcs .again
-        lda btnNew
-        bpl .nf
-        lda MBST
-        cmp #MS_DONE
-        beq .again
+        bcc .nr
+        jmp MbView
+.nr     lda btnNew              ; fire
+        bpl .held
+        ldx #1
         lda MBRUN
-        eor #1
+        bne .down
+        stx MBRUN               ; paused: go on
+        ldx #$FF
+.down   stx MBHOLD
+        jmp .stick
+.held   lda btn
+        bpl .up
+        lda MBHOLD              ; down: long enough, and it pauses
+        beq .stick
+        cmp #$FF
+        beq .stick
+        inc MBHOLD
+        cmp #MB_HOLD-1
+        bcc .stick
+        lda #0
         sta MBRUN
-.nf     lda joyNew
+        lda #$FF
+        sta MBHOLD
+        bne .stick
+.up     lda MBHOLD              ; let go: a tap zooms
+        ldx #0
+        stx MBHOLD
+        tax
+        beq .stick
+        inx
+        beq .stick
+        jmp MbZoom
+.stick  lda MBRUN
+        beq .knobs
+        lda joy                 ; drawing: the stick moves the cursor, a dot a frame
+        and #$F0
+        bne .move
+        rts
+.move   bpl .nright
+        ldx MBCC
+        cpx #95
+        bcs .nright
+        inc MBCC
+.nright bit joy
+        bvc .nleft
+        ldx MBCC
+        beq .nleft
+        dec MBCC
+.nleft  lda joy
+        and #$20
+        beq .ndown
+        ldx MBCR
+        cpx #63
+        bcs .ndown
+        inc MBCR
+.ndown  lda joy
+        and #$10
+        beq .nup
+        ldx MBCR
+        beq .nup
+        dec MBCR
+.nup    jmp MbCursor
+.knobs  lda joyNew
         and #$C0
         beq .nk
         ldx MBKNOB
@@ -272,20 +450,24 @@ MbInput lda MBRUN               ; the clock, while it is drawing
         and #$30
         beq .x
         ldx MBKNOB
-        and #$10
-        bne .up
+        bne .ud
+        ldy MBZ                 ; VIEW, zoomed: first out to the view
+        beq .ud
+        jmp MbView
+.ud     and #$10
+        bne .upk
         lda MBKV,x
         beq .x
         dec MBKV,x
         jmp .changed
-.up     lda MBKV,x
+.upk    lda MBKV,x
         cmp MbMax,x
         beq .x
         inc MBKV,x
 .changed
-        lda MBDIRTY
-        ora #$18
-        sta MBDIRTY
+        lda MBKNOB              ; the picture starts again, still paused
+        bne .again
+        jmp MbView
 .again  jmp MbStart
 .x      rts
 
@@ -688,7 +870,7 @@ MbPlot  ldx MBLIMK
 .rx     rts
 
 ; ---------------------------------------------------------------- the text
-;   MULTS  31664  SECS  35
+;   MULTS  31664 SECS  35
 ;   < DETAIL      LOW > FIRE
 ; MbText: draw piece X. 0: the multiplies. 1: the seconds. 2: the two
 ; labels. 3, 4: the knob line.
@@ -805,7 +987,11 @@ MbText  lda MbBit,x
         jsr DataStr
         ldx MBKNOB
         bne .name
-        lda MBVIEW
+        lda MBZ
+        beq .vname
+        ldx #ST_MB+36           ; "VIEW ZOOM "
+        jmp DataStr
+.vname  lda MBVIEW
         clc
         adc #ST_MB+2
         tax
@@ -818,7 +1004,25 @@ MbText  lda MbBit,x
 .n3     lda #12                 ; its value, and " > FIRE"
         sta tcol
         ldx MBKNOB
-        lda MBKV,x
+        bne .val
+        lda MBZ                 ; VIEW, zoomed: how many times
+        beq .val
+        ora #"0"
+        sta MBNUM+3
+        lda #" "
+        sta MBNUM
+        sta MBNUM+1
+        sta MBNUM+2
+        lda #4
+        sta tlen
+        lda #MBNUM
+        sta tptr
+        lda #0
+        sta tptr+1
+        jsr DrawStr
+        ldx #ST_TREE+16
+        jmp DataStr
+.val    lda MBKV,x
         clc
         adc MbValBase,x
         tax

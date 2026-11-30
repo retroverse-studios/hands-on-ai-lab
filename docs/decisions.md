@@ -308,6 +308,12 @@ The help-page slice has 101 bytes left and a page is 175, so the next room needs
 
 `rooms/tiny-gpt.md` has the room.
 
+## 39. Mandelbrot zooms on a dot: tap fire to zoom, hold it to pause
+
+**Status:** Accepted in its shape, 2026-11-30; the controls are proposed. Michael: "For the manadlebrot room, can we zoom in on section?", then "Fir cleare the screen and draw abot, no box".
+
+So: a dot on the stick, the kit's cursor, and fire clears the screen and draws twice as close, centred on it. No box. Fire was the room's pause, as in every room, so a tap now zooms and fire held two thirds of a second pauses, as Life uses a tap and a hold. Seven zooms from WHOLE, to a step of one 4096th, the smallest the room's numbers have. RESET goes back out; so does up or down on VIEW. Other knobs redraw the zoomed view. `rooms/mandelbrot.md`, "Zooming".
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.
