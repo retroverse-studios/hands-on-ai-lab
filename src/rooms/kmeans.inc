@@ -5,7 +5,7 @@
 ; the model this must match.
 ;
 ; The room is two slices. This one steps and draws. kmeans2.inc has the text
-; and the placing, called through KmFar in the fixed slice.
+; and the placing, called through Far in the fixed slice.
 
 NPOINTS         = 60
 K_HIST          = 16            ; places a centre's track holds
@@ -197,7 +197,8 @@ KmWork  ldx KST
         TIME_LEFT KM_TEXT_TICKS
         bcc .out
         ldx #0
-        jsr KmFar
+        lda #SL_KM2
+        jsr Far
         jmp .sched
 .job    ldx KJOB
         bne .unit
@@ -287,7 +288,8 @@ KmInput lda KMODE
         beq .cen
         jmp KmFresh
 .cen    ldx #3
-.far    jsr KmFar               ; the placing is in the room's second slice,
+.far    lda #SL_KM2
+        jsr Far               ; the placing is in the room's second slice,
         lda KREQ                ; which may ask for a fresh start
         beq .done
         lda #0

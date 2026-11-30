@@ -1,5 +1,5 @@
 ; The K-Means Stepper's second slice: its text, and the controls while the
-; player places centres or points. kmeans.inc calls in through KmFar, in the
+; player places centres or points. kmeans.inc calls in through Far, in the
 ; fixed slice, with X the entry. Nothing here can call back: it sets KREQ to
 ; ask for a fresh start when it returns.
 

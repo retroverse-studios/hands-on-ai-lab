@@ -343,6 +343,18 @@ Its name: planned and first built as Shortest route, renamed Every town on 2026-
 
 `rooms/matchboxes.md`.
 
+## 42. Mouse in a maze: a glow for what it has learned, RATE 1, a cost for each step
+
+**Status:** Proposed, 2026-11-30, built at Michael's "commit and push, then continue". The choices made in building it:
+
+- Each square shaded by the best of its four numbers, so the learning is seen spreading back from the cheese; the mouse is the kit's white cursor.
+- A tap moves the cheese to the next of three places, to show it relearning; drawing walls and traps are left for later.
+- RATE starts at 1, and every step costs 4: both chosen on the model's numbers, which `rooms/mouse-in-a-maze.md` gives. Without the cost, after the cheese moved the mouse could circle the old place for 20,000 steps.
+- Ties between moves broken by the dice, so a mouse that knows nothing wanders.
+- The kit's fixed slice is nearly full: each room's row in the room table costs 7 bytes. K-means' caller there was folded into the shared `Far` to make room; 23 bytes are left, about three rooms' worth. More rooms will need a kit change, or more of the fixed slice moved out.
+
+`rooms/mouse-in-a-maze.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

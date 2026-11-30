@@ -32,6 +32,7 @@ import nearly_model  # noqa: E402
 import gpt_model     # noqa: E402
 import route_model   # noqa: E402
 import hexapawn_model  # noqa: E402
+import maze_model    # noqa: E402
 
 
 def main(out):
@@ -171,6 +172,25 @@ def main(out):
         for name, k in (("HxWKey0", 0), ("HxWKey1", 1), ("HxWKey2", 2)):
             f.write(f"{name} .byte " + ",".join(f"${hx.key(b)[k]:02X}" for b in hx.WHITES) + "\n")
         f.write("HxGood  .byte " + ",".join(str(hx.GOOD[b]) for b in hx.WHITES) + "\n")
+    mz = maze_model
+    with open(os.path.join(out, "maze_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/maze_model.py. Do not edit.\n")
+        f.write("; The walls: a bit for each square, square c in byte c / 8, bit c % 8; 12 bytes a maze.\nMzWalls\n")
+        sx, sy, px, py = [], [], [], []
+        for k, (rows, spots) in enumerate(mz.MAZES):
+            bits = [0] * 12
+            for y, r in enumerate(rows):
+                for x, ch in enumerate(r):
+                    if ch == "#":
+                        c = 12 * y + x
+                        bits[c >> 3] |= 1 << (c & 7)
+            f.write("        .byte " + ",".join(f"${b:02X}" for b in bits) + f"   ; maze {k + 1}\n")
+            _, (x0, y0), _ = mz.parse(k)
+            sx.append(x0); sy.append(y0)
+            px += [p[0] for p in spots]; py += [p[1] for p in spots]
+        f.write("; The start, a maze at a time; and the cheese's three places, three a maze.\n")
+        f.write("MzStX   .byte " + ",".join(map(str, sx)) + "\nMzStY   .byte " + ",".join(map(str, sy)) + "\n")
+        f.write("MzSpX   .byte " + ",".join(map(str, px)) + "\nMzSpY   .byte " + ",".join(map(str, py)) + "\n")
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
