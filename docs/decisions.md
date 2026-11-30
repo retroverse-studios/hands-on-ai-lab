@@ -314,6 +314,35 @@ The help-page slice has 101 bytes left and a page is 175, so the next room needs
 
 So: a dot on the stick, the kit's cursor, and fire clears the screen and draws twice as close, centred on it. No box. Fire was the room's pause, as in every room, so a tap now zooms and fire held two thirds of a second pauses, as Life uses a tap and a hold. Seven zooms from WHOLE, to a step of one 4096th, the smallest the room's numbers have. RESET goes back out; so does up or down on VIEW. Other knobs redraw the zoomed view. `rooms/mandelbrot.md`, "Zooming".
 
+## 40. Every town: 2-opt, untangling or cooling, in two slices
+
+**Status:** Proposed, 2026-11-30. Michael asked for the travelling salesman on 2026-11-29 ("were we going to add traveling salesmans or something"), and on 2026-11-30 to "start work on the reaming AI rooms". The choices made in building it, for him to say yes or no to:
+
+- The change is 2-opt: two roads out, two back the other way round. One kind of change, and it is exactly "uncross two roads".
+- Two methods, UNTANGLE and COOLING. Nearest town first, in the plan, is not built.
+- The moment is the count of routes against the tries: 20 million and 203. Cooling is the second lesson, and an honest one: it wins more often than it loses, by about 2%, and the test's own towns are one where it loses.
+- Towns are moved, not placed, by the same tap-and-hold as the Mandelbrot room.
+- Mending the picture only where an undrawn road's box reaches, which keeps it exact and makes cooling three times quicker.
+- Two slices, as Tiny GPT has seven: the room's code and its tables did not fit in one.
+
+Its name: planned and first built as Shortest route, renamed Every town on 2026-11-30, accepted. Michael, asked which lab has the shortest path: "Perhaps Every town is more approachable". The algorithms cartridge plans a Shortest way home, Dijkstra's shortest path between two places, which is a different problem.
+
+`rooms/every-town.md`.
+
+## 41. Matchboxes: Gardner's hexapawn machine, beads as lines, a wall of boxes
+
+**Status:** Proposed, 2026-11-30, built at Michael's "lets continue with the other planned rooms". The choices made in building it:
+
+- Hexapawn first, of the plan's two games; noughts and crosses (MENACE) later, perhaps.
+- Gardner's rule only: the bead that lost is thrown away, and an empty box resigns. No rewards for winning.
+- A position and its mirror image share a box, as Gardner's did: 19 boxes, 47 beads.
+- The beads in the box shown as lines across the board's gaps when it is the console's move; the 19 boxes as a wall on the right, beads as holes when thrown away.
+- WHITE can be you, the console at random, or the console at its best; SPEED FAST plays a game a frame or two, so the learning can be watched in a minute.
+- RESET forgets what it learned and keeps the knobs.
+- `Far` in the fixed slice, shared with Every town in place of its own caller, returns by the kit's table of rooms and so keeps the stack inside 12 bytes.
+
+`rooms/matchboxes.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

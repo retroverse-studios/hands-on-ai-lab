@@ -160,6 +160,21 @@ GpFar   sta curslice
         sta $3F
         rts
 
+; Far: call slice A at its start (FAR_GO) with X as it is, and come back
+; to the slice of the room that is running. The carry comes back as the
+; slice left it; A and X do not. Every town's search and Matchboxes' rules
+; are called this way. It keeps nothing on the stack but its own return,
+; so the stack stays inside its 12 bytes.
+        SUBROUTINE
+Far     sta curslice
+        sta $3F
+        jsr FAR_GO
+        ldx room
+        lda RoomSlice,x
+        sta curslice
+        sta $3F
+        rts
+
 ; KmFar: call entry X of the K-Means Stepper's second slice, and come back
 ; to its first. curslice follows, so that the kit's routines return to
 ; whichever slice called them.

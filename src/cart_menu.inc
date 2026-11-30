@@ -2,9 +2,9 @@
 ; four to a page. A name is 22 characters. NITEMS, in main.asm, says how many.
 
 MenuTitle .byte "    HANDS-ON AI LAB     "
-ItemLo  .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12
-ItemHi  .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12
-MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK, ROOM_TREE, ROOM_NEURON, ROOM_LIFE, ROOM_DSAUR, ROOM_BFIT, ROOM_MM, ROOM_NE, ROOM_MB, ROOM_GPT
+ItemLo  .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12, <I13, <I14
+ItemHi  .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12, >I13, >I14
+MenuRoom .byte ROOM_ICED, ROOM_CHAOS, ROOM_KMEANS, ROOM_FLOCK, ROOM_TREE, ROOM_NEURON, ROOM_LIFE, ROOM_DSAUR, ROOM_BFIT, ROOM_MM, ROOM_NE, ROOM_MB, ROOM_GPT, ROOM_ROUTE, ROOM_HEX
 I0      .byte "ICED OR HOT           "
 I1      .byte "CHAOS GAME            "
 I2      .byte "K-MEANS STEPPER       "
@@ -18,3 +18,5 @@ I9      .byte "MEAN VS MEDIAN        "
 I10     .byte "NEARLY ENGLISH        "
 I11     .byte "MANDELBROT            "
 I12     .byte "TINY GPT              "
+I13     .byte "EVERY TOWN            "
+I14     .byte "MATCHBOXES            "

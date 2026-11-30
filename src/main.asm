@@ -29,6 +29,11 @@ SL_GF0          = 40            ; fc and out for j = 0 to 31,
 SL_GF1          = 41            ; and 32 to 63,
 SL_GH           = 42            ; head,
 SL_GEMB         = 43            ; and the embeddings, read through FarRd
+SL_ROUTE        = 44            ; Every town: the room,
+SL_RSRCH        = 45            ; and its search
+FAR_GO          = $F000         ; where Far calls a slice: Every town's search, Matchboxes' rules
+SL_HEX          = 46            ; Matchboxes: the room,
+SL_HXR          = 47            ; and its rules
 SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
@@ -39,8 +44,8 @@ SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr 
 
         include "kit_defs.inc"
 
-NROOMS          = 14
-NITEMS          = 13             ; rooms on the menu, four to a page
+NROOMS          = 16
+NITEMS          = 15             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -54,6 +59,8 @@ ROOM_MM         = 10
 ROOM_NE         = 11
 ROOM_MB         = 12
 ROOM_GPT        = 13
+ROOM_ROUTE      = 14
+ROOM_HEX        = 15
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -109,9 +116,15 @@ MBZP_END
         org ROOMZP
         include "rooms/gpt_zp.inc"
 GPTZP_END
+        org ROOMZP
+        include "rooms/route_zp.inc"
+ROUTEZP_END
+        org ROOMZP
+        include "rooms/hexapawn_zp.inc"
+HEXZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -361,9 +374,39 @@ GF_HALF SET 32
         rorg $F000
         include "gpt_wemb.inc"
 
-; Slices 44 to 62: empty, for the rooms to come.
-        org 44 * $800
+; Slice 44: Every town.
+        org SL_ROUTE * $800
         rorg $F000
-        ds (SLICES - 45) * $800, $FF
+        include "rooms/route.inc"
+        ECHO "slice 44, Every town:", [$F800 - *]d, "bytes free"
+
+; Slice 45: its search.
+        org SL_RSRCH * $800
+        rorg $F000
+        include "rooms/route_search.inc"
+        ECHO "slice 45, Every town's search:", [$F800 - *]d, "bytes free"
+        IF RsGo != FAR_GO
+            ERR
+        ENDIF
+
+; Slice 46: Matchboxes.
+        org SL_HEX * $800
+        rorg $F000
+        include "rooms/hexapawn.inc"
+        ECHO "slice 46, Matchboxes:", [$F800 - *]d, "bytes free"
+
+; Slice 47: its rules.
+        org SL_HXR * $800
+        rorg $F000
+        include "rooms/hexapawn_rules.inc"
+        ECHO "slice 47, Matchboxes' rules:", [$F800 - *]d, "bytes free"
+        IF HrGo != FAR_GO
+            ERR
+        ENDIF
+
+; Slices 48 to 62: empty, for the rooms to come.
+        org 48 * $800
+        rorg $F000
+        ds (SLICES - 49) * $800, $FF
 
         include "kit_fixed.inc"

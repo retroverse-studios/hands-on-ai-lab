@@ -30,6 +30,8 @@ import datasaurus_model  # noqa: E402
 import bestfit_model  # noqa: E402
 import nearly_model  # noqa: E402
 import gpt_model     # noqa: E402
+import route_model   # noqa: E402
+import hexapawn_model  # noqa: E402
 
 
 def main(out):
@@ -152,6 +154,23 @@ def main(out):
             for j in range(0, len(part), 24):
                 f.write("        .byte " + ",".join(str(b) for b in part[j:j + 24]) + "\n")
     gpt(out)
+    with open(os.path.join(out, "route_exp.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/route_model.py. Do not edit.\n; e^-(i/16) out of 256, held to 255, i = 0 to 255.\n")
+        for j in range(0, 256, 16):
+            f.write("        .byte " + ",".join(str(b) for b in route_model.EXP[j:j + 16]) + "\n")
+    hx = hexapawn_model
+    with open(os.path.join(out, "hexapawn_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/hexapawn_model.py. Do not edit.\n")
+        f.write(f"HX_BOXES = {len(hx.BOXES)}\nHX_WHITES = {len(hx.WHITES)}\n")
+        f.write("; The matchboxes: each position the console can face, a position and its mirror image as one,\n; in three bytes, two bits a square from square 0: 0 empty, 1 white, 2 black.\n")
+        for name, k in (("HxKey0", 0), ("HxKey1", 1), ("HxKey2", 2)):
+            f.write(f"{name}  .byte " + ",".join(f"${hx.key(b)[k]:02X}" for b in hx.BOXES) + "\n")
+        f.write("; A box full: a bead for each move the console can make there.\n")
+        f.write("HxFull  .byte " + ",".join(str((1 << len(hx.moves(b, hx.BLACK))) - 1) for b in hx.BOXES) + "\n")
+        f.write("; Each position white can face, and a bit for each of its best moves: for WHITE at BEST.\n")
+        for name, k in (("HxWKey0", 0), ("HxWKey1", 1), ("HxWKey2", 2)):
+            f.write(f"{name} .byte " + ",".join(f"${hx.key(b)[k]:02X}" for b in hx.WHITES) + "\n")
+        f.write("HxGood  .byte " + ",".join(str(hx.GOOD[b]) for b in hx.WHITES) + "\n")
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")

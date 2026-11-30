@@ -46,7 +46,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Dividing line** (planned as One neuron; a perceptron; built, `rooms/dividing-line.md`, without the second mode) | Two kinds of dot and a line that moves to split them. A second mode from AI Toys' Perceptron: three inputs, three weights, a threshold, and APPROVED or REJECTED | Learning rate. Its two weights and bias, by hand | Place your own dots of either kind, including a set it cannot split |
 | **Iced or hot** (XOR network) | `02-neural-net-plan.md`. The map of answers lights up two corners as it learns | Hidden neurons 0 to 3, learning rate, the puzzle (AND, OR, iced or hot). All 9 weights by hand: can you solve XOR yourself? | Probe any mix on the map and read its answer |
 | **The drink mixer** | It offers drinks, you rate them, it learns your taste and starts guessing | Learning rate, hidden neurons, how many past ratings it remembers | Your thumbs up and down are the training data |
-| **Matchboxes** (hexapawn, noughts and crosses) | You play it. It starts out playing at random and strikes out the moves that lose. Gardner's hexapawn machine, Michie's MENACE | Reward and punishment sizes, which game. Let it play itself N games | You are its opponent. View and edit its bead counts |
+| **Matchboxes** (hexapawn, noughts and crosses; hexapawn built, `rooms/matchboxes.md`) | You play it. It starts out playing at random and strikes out the moves that lose. Gardner's hexapawn machine, Michie's MENACE | Reward and punishment sizes, which game. Let it play itself N games | You are its opponent. View and edit its bead counts |
 | **Mouse in a maze** (Q-learning, new in this form) | A mouse learns a maze by trial and error, and arrows show its best move from each square | Exploration rate, learning rate, reward for cheese, penalty for traps | Draw the walls, place the cheese and traps, move the cheese and watch it relearn |
 | **Memory that repairs** (Hopfield network) | Teach it a few 8 by 8 pictures. Show it a damaged one and it settles to the nearest clean one | How many pictures it holds. Past about one per seven cells it breaks, and that is worth seeing | Draw the pictures, then draw the damage |
 | **K-means stepper** (from AI Toys; built, and rebuilt with five sets and placing, `rooms/k-means-stepper.md`) | 60 points, k centres, and a mark for each point's group. Step: assign, then move. Two starts both converge, and disagree on 10 of 60 points | k, which start (A, B, C) | Place your own points and centres |
@@ -89,9 +89,9 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 
 | Room | What happens | Knobs | Hands on |
 |---|---|---|---|
-| **Mandelbrot and Julia** (Mandelbrot built, with two shortcuts, `rooms/mandelbrot.md`) | The set drawn a point at a time | Most iterations per point. Each shortcut on or off (`06-more-rooms.md`), with a count of multiplies done | A box to zoom. In Julia mode the cursor chooses the Julia set's number and the picture redraws |
+| **Mandelbrot and Julia** (Mandelbrot built, with two shortcuts and zooming on a dot, `rooms/mandelbrot.md`) | The set drawn a point at a time | Most iterations per point. Each shortcut on or off (`06-more-rooms.md`), with a count of multiplies done | Zoom on a dot. In Julia mode the cursor chooses the Julia set's number and the picture redraws |
 | **Chaos game** | Dots jump part way to random corners and a fractal appears out of noise | Number of corners, how far each jump goes, whether the same corner can be picked twice | Move the corners |
-| **Shortest route** (travelling salesman) | A route through towns untangles itself | Method: nearest town first, swap two towns, or cooling (simulated annealing) with its temperature | Place and move the towns |
+| **Every town** (travelling salesman; planned as Shortest route; built, `rooms/every-town.md`, without nearest town first) | A route through towns untangles itself | Method: nearest town first, swap two towns, or cooling (simulated annealing) with its temperature | Place and move the towns |
 
 ### Words
 
