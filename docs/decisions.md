@@ -355,6 +355,17 @@ Its name: planned and first built as Shortest route, renamed Every town on 2026-
 
 `rooms/mouse-in-a-maze.md`.
 
+## 43. Memory that repairs: 16 pictures drawn in, overlaps in place of weights
+
+**Status:** Proposed, 2026-11-30, built at Michael's "Please comnit, push and continue". The choices made in building it:
+
+- 16 pictures drawn in, STORED choosing how many are taught: enough to pass the network's limit of about nine. Drawing your own, as the plan has, is left for later.
+- The weights are never stored: the overlaps are, 16 bytes, which turns 64 multiplies a cell into one add a picture.
+- A tap turns a cell over and the network mends it while you watch; RESET shows the next picture damaged.
+- Its text in a slice of its own, called through `Far`, as Matchboxes' rules are.
+
+`rooms/memory-that-repairs.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

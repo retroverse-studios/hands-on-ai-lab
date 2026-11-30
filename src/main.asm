@@ -35,6 +35,8 @@ FAR_GO          = $F000         ; where Far calls a slice: Every town's search, 
 SL_HEX          = 46            ; Matchboxes: the room,
 SL_HXR          = 47            ; and its rules
 SL_MAZE         = 48            ; Mouse in a maze
+SL_HOP          = 49            ; Memory that repairs: the room,
+SL_HOPT         = 50            ; and its text
 SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
@@ -45,8 +47,8 @@ SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr 
 
         include "kit_defs.inc"
 
-NROOMS          = 17
-NITEMS          = 16             ; rooms on the menu, four to a page
+NROOMS          = 18
+NITEMS          = 17             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -63,6 +65,7 @@ ROOM_GPT        = 13
 ROOM_ROUTE      = 14
 ROOM_HEX        = 15
 ROOM_MAZE       = 16
+ROOM_HOP        = 17
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -127,9 +130,12 @@ HEXZP_END
         org ROOMZP
         include "rooms/maze_zp.inc"
 MAZEZP_END
+        org ROOMZP
+        include "rooms/hopfield_zp.inc"
+HOPZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -415,9 +421,24 @@ GF_HALF SET 32
         include "rooms/maze.inc"
         ECHO "slice 48, Mouse in a maze:", [$F800 - *]d, "bytes free"
 
-; Slices 49 to 62: empty, for the rooms to come.
-        org 49 * $800
+; Slice 49: Memory that repairs.
+        org SL_HOP * $800
         rorg $F000
-        ds (SLICES - 50) * $800, $FF
+        include "rooms/hopfield.inc"
+        ECHO "slice 49, Memory that repairs:", [$F800 - *]d, "bytes free"
+
+; Slice 50: its text.
+        org SL_HOPT * $800
+        rorg $F000
+        include "rooms/hopfield_text.inc"
+        ECHO "slice 50, Memory that repairs' text:", [$F800 - *]d, "bytes free"
+        IF HtGo != FAR_GO
+            ERR
+        ENDIF
+
+; Slices 51 to 62: empty, for the rooms to come.
+        org 51 * $800
+        rorg $F000
+        ds (SLICES - 52) * $800, $FF
 
         include "kit_fixed.inc"

@@ -4,7 +4,7 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.5.** The framework and sixteen rooms, each checked against a Python model of itself:
+**Status, 2026-11-29: early build 0.5.** The framework and seventeen rooms, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -22,8 +22,9 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 - **Every town.** The travelling salesman. Twelve towns have 20 million routes; the console untangles one, two roads at a time, in about 200 tries. Or it cools: makes the route worse now and then on purpose, which helps, usually. Move a town and it untangles again.
 - **Matchboxes.** Hexapawn against Martin Gardner's matchbox machine of 1962: a box for each position, a bead for each move, and a bead thrown away when it loses. Against the best player there is it loses 12 games, then never again. Nobody tells it how to play.
 - **Mouse in a maze.** Q-learning. The mouse knows nothing and wanders 620 steps to the cheese; each square glows by how good it has learned its moves are, the glow spreads back from the cheese, and by the fortieth run it goes straight there. Move the cheese and watch it relearn.
+- **Memory that repairs.** A Hopfield network of 64 cells, taught some pictures. Show it a damaged one and the cells turn back one at a time until it is mended. Teach it more than about nine and pictures it was taught turn into blends.
 
-About 19 more rooms are planned (`docs/03-lab-plan.md`).
+About 18 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -37,6 +38,7 @@ About 19 more rooms are planned (`docs/03-lab-plan.md`).
 ![Every town: the towns as dealt](assets/route-tangle.png) ![Every town: untangled](assets/route-done.png)
 ![Matchboxes: its move, the beads as lines](assets/hexapawn-think.png) ![Matchboxes: after 201 games](assets/hexapawn-trained.png)
 ![Mouse in a maze: after the first run](assets/maze-early.png) ![Mouse in a maze: forty runs on](assets/maze-learned.png)
+![Memory that repairs: damaged](assets/hopfield-damaged.png) ![Memory that repairs: mended](assets/hopfield-mended.png)
 
 ## What is checked
 
@@ -58,6 +60,7 @@ About 19 more rooms are planned (`docs/03-lab-plan.md`).
 - **Every town.** On every frame the route, its length and the tries equal `sims/route_model.py`'s with the same dice, untangling and cooling, after a town is moved and after RESET; whenever the drawing has caught up the picture is the model's roads and towns dot for dot (`tests/test_route.py`).
 - **Matchboxes.** At every turn the board, the beads in all 19 boxes and the counts equal `sims/hexapawn_model.py`'s with the same dice, played by joystick and against white at random and at its best, and so does the picture; against the best it loses its last game and wins every one after (`tests/test_hexapawn.py`).
 - **Mouse in a maze.** On every frame the mouse, all 384 of its numbers, the runs and the dice equal `sims/maze_model.py`'s, and the picture dot for dot, through 30 runs, the cheese moved, SLOW, RESET and the second maze (`tests/test_maze.py`).
+- **Memory that repairs.** On every frame every cell and overlap equal `sims/hopfield_model.py`'s with the same dice, and the picture dot for dot when settled: damaged pictures mended, cells harmed by the cursor mended, and with 16 taught, stuck (`tests/test_hopfield.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.

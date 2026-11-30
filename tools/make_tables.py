@@ -33,6 +33,7 @@ import gpt_model     # noqa: E402
 import route_model   # noqa: E402
 import hexapawn_model  # noqa: E402
 import maze_model    # noqa: E402
+import hopfield_model  # noqa: E402
 
 
 def main(out):
@@ -191,6 +192,11 @@ def main(out):
         f.write("; The start, a maze at a time; and the cheese's three places, three a maze.\n")
         f.write("MzStX   .byte " + ",".join(map(str, sx)) + "\nMzStY   .byte " + ",".join(map(str, sy)) + "\n")
         f.write("MzSpX   .byte " + ",".join(map(str, px)) + "\nMzSpY   .byte " + ",".join(map(str, py)) + "\n")
+    with open(os.path.join(out, "hopfield_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/hopfield_model.py. Do not edit.\n")
+        f.write("; The pictures it can be taught, eight bytes each, a row a byte, the left cell its top bit.\nHfPics\n")
+        for pic in hopfield_model.PICTURES:
+            f.write("        .byte " + ",".join(f"${int(row.replace('#', '1').replace('.', '0'), 2):02X}" for row in pic) + "\n")
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
