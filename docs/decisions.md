@@ -370,6 +370,32 @@ Its name: planned and first built as Shortest route, renamed Every town on 2026-
 
 **Status:** Accepted, 2026-11-30. Michael: "Can we change the repo to hands-on-ai-lab and change the local folder as well". The GitHub repository was already `retroverse-studios/hands-on-ai-lab`; the folder, `ai-on-the-2600` until now, takes the same name, so the series reads alike: Hands-on AI Lab, Hands-on Security Lab and Hands-on Algorithms Lab, in `hands-on-ai-lab`, `hands-on-security-lab` and `hands-on-algorithms-lab`, with web addresses `hands-on-ai`, `hands-on-security` and so on at retroverse.studio. Older entries here that name `ai-on-the-2600` are left as they were written.
 
+## 45. The table of rooms leaves the fixed slice, so every planned room fits
+
+**Status:** Accepted, 2026-11-30. Michael, asked whether to change the shared kit to make room for more rooms: "Yes and keep adding rooms". And on how many: "I like to have as many rooms as possible, themes or otherwise".
+
+The kit (37875e4) lets a cartridge keep its table of rooms in a slice of its own choosing; this one keeps it in the menu's slice, and a room now costs nothing in the fixed slice. The kit is tested both ways and a cartridge that does not opt in is unchanged. `Far` reads the room's slice from the table with the menu's slice in the window. Next limit: the 128K of ROM, 11 slices left; at 256K the second emulator's check is lost and the flash cartridges are untried, so a test build goes to Michael first.
+
+## 46. Langton's ant: two colours, the picture as its grid
+
+**Status:** Proposed, 2026-11-30. Built in the "as many rooms as possible" run. One rule, RL, since the picture has one colour; up to four ants; a tap turns a dot over. `rooms/langtons-ant.md`.
+
+## 47. One-line worlds: the rule drawn as its eight patterns
+
+**Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. The rule drawn at the top as eight little patterns, flipped with the cursor, as the plan has; eight presets on the RULE knob; the world going on from the top when full rather than scrolling. `rooms/one-line-worlds.md`.
+
+## 48. Threshold dial: the toy's data, the console's counts
+
+**Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. The toy's data, its good units from its own dice and its frozen faults, kept as tables; the console counts every threshold and finds the presets itself. No cost knobs yet. `rooms/threshold-dial.md`.
+
+## 49. Twelve steps: the toy's runs, the console's reviews
+
+**Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. Drift Compounds is named for what the player sees, twelve steps. The toy's runs kept as a table, 12 bits a run; the console walks each run and applies the reviews itself, with the toy's rule that a review sees its step and the two before. Called reviews on screen, where the toy says checkpoints, with its cost of 100 each. Four at most, as in the toy. `rooms/twelve-steps.md`.
+
+## 50. Next word: the toy's tables and dice, HEAT in four steps
+
+**Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. Next Token's five prompts, tables and seeded dice, so Canberra then Sydney comes up as in the toy. Temperature called HEAT, in four steps the console can work out exactly (0, 0.5, 1, 2) where the toy has a slider. The chart shows three words and the rest together, to leave four lines for the sentence. Chart labels are cut from the words' texts, so FIGURES. stands for the toy's "according to preliminary figures." `rooms/next-word.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

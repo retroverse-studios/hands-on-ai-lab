@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-ai.retroverse.studio/assets/art/hero-c.jpg">
 <meta property="og:url" content="https://hands-on-ai.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Machines that learn, on an Atari 2600. Seventeen rooms so far, each one idea about AI you can play with. The console does every sum.">
+<meta name="description" content="Machines that learn, on an Atari 2600. Twenty-two rooms so far, each one idea about AI you can play with. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a040'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, in the manner of The Deep Six
@@ -150,7 +150,7 @@ footer p { max-width: 48rem; }
   <p>Hands-on AI Lab is a set of rooms for the Atari 2600. Each room is one idea about artificial intelligence, cut down until a console with 128 bytes of memory can run it, and given knobs so you can change it and see what happens. A neural network trains while you watch. A flock forms with nobody in charge. A sorting machine gives two confident answers to one question. A tree of questions gives up, until it is told to ask anyway.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>17 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>20 rooms so far</small></a>
     <a class="btn" href="downloads/hands-on-ai-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
@@ -164,7 +164,7 @@ footer p { max-width: 48rem; }
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Seventeen are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Twenty-two are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -319,16 +319,61 @@ footer p { max-width: 48rem; }
       <div class="where">Machines that learn</div>
       <p><b>A Hopfield network of 64 cells.</b> Teach it some pictures, show it one damaged, and the wrong cells turn back one at a time until it is whole. Harm it yourself and it mends again. Teach it more than about nine and pictures it was taught turn into blends of others.</p>
     </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 18</span><span class="b-no">18</span>
+        <span class="b-title">Langton's ant</span><span class="b-tag">Ten thousand steps of mess</span><span class="b-rules"></span>
+        <img src="assets/ant-highway.png" alt="A ragged blob of dots with a diagonal striped highway running out of it"></span>
+      <div class="no">18 &middot; Playable</div>
+      <h3>Langton's ant</h3>
+      <div class="where">Simple rules, lifelike results</div>
+      <p><b>One rule: right on an empty dot, left on a lit one, flip it, step.</b> For ten thousand steps the ant scribbles a mess. Then it starts building a highway and never stops. Flip a dot under it and see what changes.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 19</span><span class="b-no">19</span>
+        <span class="b-title">One-line worlds</span><span class="b-tag">Eight bits of rule</span><span class="b-rules"></span>
+        <img src="assets/oneline-90.png" alt="Rows of dots forming Sierpinski triangles under a strip of eight small rule patterns"></span>
+      <div class="no">19 &middot; Playable</div>
+      <h3>One-line worlds</h3>
+      <div class="where">Simple rules, lifelike results</div>
+      <p><b>Each row made from the one above, by a rule of eight bits.</b> The rule is drawn at the top; flip any of its patterns. Rule 30 makes chaos from one cell, rule 90 Sierpinski's triangle, and rule 110, no bigger, can compute anything.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 20</span><span class="b-no">20</span>
+        <span class="b-title">Threshold dial</span><span class="b-tag">96.5% and useless</span><span class="b-rules"></span>
+        <img src="assets/threshold-64.png" alt="A histogram of scores with a dotted threshold line and pins for faulty units"></span>
+      <div class="no">20 &middot; Playable</div>
+      <h3>Threshold dial</h3>
+      <div class="where">Data and doubt</div>
+      <p><b>From AI Toys, with its data.</b> A fault detector at its best headline, 96.5% right, ships 29 of the 50 faults, and one that flags nothing scores 95.0%. Turn the dial; the console counts every threshold and finds the cheapest itself.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 21</span><span class="b-no">21</span>
+        <span class="b-title">Twelve steps</span><span class="b-tag">95% is not enough</span><span class="b-rules"></span>
+        <img src="assets/steps-four.png" alt="Twelve boxes in a row with four flags and brackets above a square of a hundred solid beads"></span>
+      <div class="no">21 &middot; Playable</div>
+      <h3>Twelve steps</h3>
+      <div class="where">Chance and belief</div>
+      <p><b>From AI Toys' Drift Compounds, with its runs.</b> A job of twelve steps, each right 95% of the time: of 100 runs, 54 come out right and 46 come out wrong, finished and tidy. One review at the end catches 10 more. Four spread through the job catch every one.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 22</span><span class="b-no">22</span>
+        <span class="b-title">Next word</span><span class="b-tag">It weighs, it does not know</span><span class="b-rules"></span>
+        <img src="assets/nextword-sydney.png" alt="The sentence THE CAPITAL OF AUSTRALIA IS SYDNEY over a bar chart of next words, Canberra 62%, Sydney 24%"></span>
+      <div class="no">22 &middot; Playable</div>
+      <h3>Next word</h3>
+      <div class="where">Words</div>
+      <p><b>From AI Toys' Next Token, with its tables and dice.</b> A language model gives odds for the next word and rolls. The capital of Australia is Canberra; ask again and it is Sydney, which sat at 24% all along. Turn up the heat and the bars flatten. The console works out every share and every roll.</p>
+    </li>
   </ul>
 
   <h2>And the rest of the plan</h2>
   <div class="themes">
     <div><b>Machines that learn</b>Perceptron: approved or rejected &middot; the drink mixer &middot; Matchboxes: MENACE, for noughts and crosses &middot; Ball on a slope &middot; Twenty questions</div>
-    <div><b>Simple rules, lifelike results</b>Langton's ant &middot; One-line worlds &middot; Wires and brains &middot; Breeding</div>
-    <div><b>Data and doubt</b>Threshold dial &middot; Rigged exam</div>
-    <div><b>Chance and belief</b>Darts for pi &middot; Peg board &middot; Random walkers &middot; Biased coin &middot; Twelve steps</div>
+    <div><b>Simple rules, lifelike results</b>Wires and brains &middot; Breeding</div>
+    <div><b>Data and doubt</b>Rigged exam</div>
+    <div><b>Chance and belief</b>Darts for pi &middot; Peg board &middot; Random walkers &middot; Biased coin</div>
     <div><b>Search and shape</b>Julia sets</div>
-    <div><b>Words</b>Next word &middot; Good or bad &middot; Real or fake &middot; Tokens &middot; ELIZA</div>
+    <div><b>Words</b>Good or bad &middot; Real or fake &middot; Tokens &middot; ELIZA</div>
   </div>
   <p>Several rooms are the 2600 versions of Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
 </section>

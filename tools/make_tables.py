@@ -34,6 +34,9 @@ import route_model   # noqa: E402
 import hexapawn_model  # noqa: E402
 import maze_model    # noqa: E402
 import hopfield_model  # noqa: E402
+import threshold_model  # noqa: E402
+import drift_model   # noqa: E402
+import nextword_model  # noqa: E402
 
 
 def main(out):
@@ -197,11 +200,107 @@ def main(out):
         f.write("; The pictures it can be taught, eight bytes each, a row a byte, the left cell its top bit.\nHfPics\n")
         for pic in hopfield_model.PICTURES:
             f.write("        .byte " + ",".join(f"${int(row.replace('#', '1').replace('.', '0'), 2):02X}" for row in pic) + "\n")
+    tb = threshold_model.tables()
+    with open(os.path.join(out, "threshold_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/threshold_model.py, with AI Toys' Threshold Dial's data. Do not edit.\n")
+        f.write("; The picture's, in the room's slice.\n")
+        for name, key, what in (("TdGood", "good", "good units at each score 0-100: the toy's mulberry32, seed 41"),
+                                ("TdFA", "fa", "line A's faults at each score"), ("TdFB", "fb", "line B's"),
+                                ("TdRowK", "row_k", "a picture row: at least this many lit, 0 empty"), ("TdRowT", "row_t", "and which table: 0 good, 1 A, 2 B")):
+            v = tb[key]
+            f.write(f"; {what}\n{name}\n")
+            for j in range(0, len(v), 16):
+                f.write("        .byte " + ",".join(map(str, v[j:j + 16])) + "\n")
+    with open(os.path.join(out, "threshold_xtables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/threshold_model.py. Do not edit. The counts' and the text's, in their slice.\n")
+        for name, key, what in (("TxGood", "good", "good units at each score 0-100"), ("TxFault", "fault", "faulty units at each score"),
+                                ("TxFA", "fa", "line A's"), ("TdPctA", "pct_a", "line A's faults caught as a percent of 30, rounded")):
+            v = tb[key]
+            f.write(f"; {what}\n{name}\n")
+            for j in range(0, len(v), 16):
+                f.write("        .byte " + ",".join(map(str, v[j:j + 16])) + "\n")
+    with open(os.path.join(out, "steps_data.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/drift_model.py, with AI Toys' Drift Compounds' dice. Do not edit.\n")
+        f.write("; For each reliability, 80% to 99.9%, the 100 runs: two bytes each, bit s - 1 set if step s went wrong.\nWsRuns\n")
+        for traj in drift_model.TRAJ:
+            v = []
+            for fails in traj:
+                b = drift_model.bits(fails)
+                v += [b & 255, b >> 8]
+            for j in range(0, 200, 20):
+                f.write("        .byte " + ",".join(map(str, v[j:j + 20])) + "\n")
+    nextword(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
         f.write("StartLo .byte " + ",".join(f"${s & 0xFF:02X}" for s in seeds) + "\n")
         f.write("StartHi .byte " + ",".join(f"${s >> 8:02X}" for s in seeds) + "\n")
+
+
+def nextword(out):
+    """Next word: the toy's tables. In the room's slice, for each word g of
+    all seven tables in turn, its weight, the table after it and where its
+    text is; in the data slice, the labels (10 characters each), the texts
+    (with the space before them, if one goes there) and the prompts."""
+    m = nextword_model
+    tables = [t for p in m.PROMPTS for t in p[2]]
+    ptab, first = [], []
+    for p in m.PROMPTS:
+        ptab.append(sum(len(q[2]) for q in m.PROMPTS[:m.PROMPTS.index(p)]))
+    g = 0
+    for t in tables:
+        first.append(g)
+        g += len(t)
+    words, nxt = [], []
+    for pi, p in enumerate(m.PROMPTS):
+        for t in p[2]:
+            for r in t:
+                words.append(r)
+                nxt.append(255 if r[3] is None else ptab[pi] + r[3])
+    texts = [r[1] if r[1][0] in ",.;:!?%" else " " + r[1] for r in words]
+
+    def bytes_(name, v):
+        return f"{name} .byte " + ",".join(map(str, v)) + "\n"
+    offs = [sum(map(len, texts[:i])) for i in range(len(texts))]
+    loff = []
+    for i, r in enumerate(words):
+        k = texts[i].find(r[0].rstrip())
+        assert k >= 0 and len(r[0]) <= 10, r
+        loff.append(offs[i] + k)
+    head = "; made by tools/make_tables.py from sims/nextword_model.py, with AI Toys' Next Token's {}. Do not edit.\n"
+    with open(os.path.join(out, "nextword_tables.inc"), "w") as f:
+        f.write(head.format("tables"))
+        f.write("; Each table's first word and how many.\n")
+        f.write(bytes_("NxTFirst", first) + bytes_("NxTN", [len(t) for t in tables]))
+        f.write("; Each word's weight in thousandths, and the table after it, 255 none.\n")
+        f.write(bytes_("NxWLo", [r[2] & 255 for r in words]) + bytes_("NxWHi", [r[2] >> 8 for r in words]))
+        f.write(bytes_("NxNext", nxt))
+        f.write("; Each word's text: where, and how long.\n")
+        f.write("NxTOLo .byte " + ",".join(f"<(NxText+{o})" for o in offs) + "\n")
+        f.write("NxTOHi .byte " + ",".join(f">(NxText+{o})" for o in offs) + "\n")
+        f.write(bytes_("NxTLen", [len(t) for t in texts]))
+        f.write(f"NX_WORDS = {len(words)}\n")
+    with open(os.path.join(out, "nextword_data.inc"), "w") as f:
+        f.write(head.format("words"))
+        f.write("; Each word's text, as it joins the sentence, space and all.\nNxText\n")
+        for t in texts:
+            f.write(f'        .byte "{t}"\n')
+    prs = [p[0] for p in m.PROMPTS]
+    with open(os.path.join(out, "nextword_room.inc"), "w") as f:
+        f.write(head.format("prompts"))
+        f.write("; Each prompt's first table, where it is and how long; its dice's first state.\n")
+        f.write(bytes_("NxPTab", ptab))
+        f.write("NxPOLo .byte " + ",".join(f"<(NxPrompt+{sum(map(len, prs[:i]))})" for i in range(len(prs))) + "\n")
+        f.write("NxPOHi .byte " + ",".join(f">(NxPrompt+{sum(map(len, prs[:i]))})" for i in range(len(prs))) + "\n")
+        f.write(bytes_("NxPLen", [len(q) for q in prs]))
+        f.write(bytes_("NxSeed", [p[1] for p in m.PROMPTS]))
+        f.write("; Each word's label on the chart: part of its text, in slice SL_NXD.\n")
+        f.write("NxLLo .byte " + ",".join(f"<(NxText+{o})" for o in loff) + "\n")
+        f.write("NxLHi .byte " + ",".join(f">(NxText+{o})" for o in loff) + "\n")
+        f.write(bytes_("NxLLen", [len(r[0].rstrip()) for r in words]))
+        f.write("NxPrompt\n")
+        for q in prs:
+            f.write(f'        .byte "{q}"\n')
 
 
 def gpt(out):

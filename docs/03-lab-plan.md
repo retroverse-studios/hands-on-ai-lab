@@ -61,8 +61,8 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 |---|---|---|---|
 | **Life** (Conway, from B3/S23; built at 96 by 64 with seven seeds and drawing, `rooms/life.md`) | Conway's Game of Life, at 96 by 80 dots or at 40 by 38 blocks, B3/S23's two engines | Speed. Edges that wrap or walls. A library of patterns. The rule's 18 bits (which counts of neighbours give birth, which let a cell survive): B3/S23 is Conway's, B36/S23 is HighLife, B2/S0 is Seeds. To check: B3/S23's engines are built for the one rule, so the rule knob needs a second, slower engine that takes any rule | Seed it: draw your own cells with the cursor, in both sizes, as B3/S23 already lets you |
 | **Flock** (Reynolds' birds) | Sixteen or so birds that keep apart, line up and stay together | The strength of each of the three rules, how far a bird sees, top speed, flock size | You are a hawk and they scatter from you |
-| **Langton's ant** | An ant that turns by the colour it stands on, and after a long mess builds a road | The rule as a string of L and R (LLRR, RLR...), number of ants | Place ants, paint cells |
-| **One-line worlds** (rule 30, rule 110) | A row of cells scrolls down the screen, each row made from the one above | The rule's 8 bits, each shown as a little picture of three cells and the cell they make. Flip any one. These are the rule's weights in all but name | Set the first row by hand |
+| **Langton's ant** (built, `rooms/langtons-ant.md`, two colours only) | An ant that turns by the colour it stands on, and after a long mess builds a road | The rule as a string of L and R (LLRR, RLR...), number of ants | Place ants, paint cells |
+| **One-line worlds** (rule 30, rule 110; built, `rooms/one-line-worlds.md`) | A row of cells scrolls down the screen, each row made from the one above | The rule's 8 bits, each shown as a little picture of three cells and the cell they make. Flip any one. These are the rule's weights in all but name | Set the first row by hand |
 | **Wires and brains** (Wireworld, Brian's Brain) | Electrons flowing through drawn circuits, or Brian's Brain's restless patterns | Which rule, speed | Draw wires, diodes and gates |
 | **Breeding** (Dawkins' biomorphs, new) | Nine little creatures on screen. Pick the one you like. It has eight children, each a little different. Repeat | Mutation size | You are the selection. This is the most hands-on room of all |
 
@@ -73,14 +73,14 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Darts for pi** | Darts land in a square with a circle in it, and the estimate of pi settles | Darts per frame | Bet a number before it settles |
 | **Peg board** (Galton) | Balls fall through pegs and build a bell curve | Rows of pegs, the chance of bouncing left, so you can lean the curve | None |
 | **Random walkers** | Walkers leave the middle and spread | Number, lean in each direction | None |
-| **Twelve steps** (Drift Compounds, from AI Toys) | A hundred beads down a 12-step track. At 95% a step, 54 arrive right and 46 silently wrong | Reliability per step, checkpoints | Place the checkpoints |
+| **Twelve steps** (built, `rooms/twelve-steps.md`, Drift Compounds from AI Toys, with its runs) | A hundred beads down a 12-step track. At 95% a step, 54 arrive right and 46 silently wrong | Reliability per step, reviews | Place the reviews |
 | **Biased coin** (Bayes) | A coin of hidden bias is tossed, and a curve of belief about its bias narrows | How sure you are before the first toss, and what you believe | Toss it with fire. In two-player mode one player sets the hidden bias |
 
 ### Data and doubt (from AI Toys)
 
 | Room | What happens | Knobs | Hands on |
 |---|---|---|---|
-| **Threshold dial** | Two histograms, good units and faulty ones, and a threshold. The best headline accuracy ships 29 of 50 faults, and flagging nothing scores 95% | The threshold | None |
+| **Threshold dial** (built, `rooms/threshold-dial.md`, with the toy's data) | Two histograms, good units and faulty ones, and a threshold. The best headline accuracy ships 29 of 50 faults, and flagging nothing scores 95% | The threshold | None |
 | **Datasaurus** (built, `rooms/datasaurus.md`) | Thirteen shapes with the same means, spreads and correlation | Which shape | None |
 | **Mean vs median** (built, `rooms/mean-vs-median.md`) | Twenty-one salaries. Raise the owner's: the mean runs off, the median stays | The owner's pay | None |
 | **Rigged exam** (Overfit) | Nearest neighbours. At k = 1, 100% on the training data, islands round every noisy point, and the test score falls | k, show the test data | None |
@@ -98,7 +98,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | Room | What happens | Knobs | Hands on |
 |---|---|---|---|
 | **Nearly English** (Shannon; built, `rooms/nearly-english.md`) | Letters chosen by which letter tends to follow which. The screen fills with almost-words | Look back one letter or two, which text it counted | Choose the first letter |
-| **Next word** (Next Token, from AI Toys) | Five prompts, each a bar chart of next words. Sample one: Canberra, then Sydney, which sat at 24% all along | Temperature | Sample with fire |
+| **Next word** (built, `rooms/next-word.md`, Next Token from AI Toys, with its tables and dice) | Five prompts, each a bar chart of next words. Sample one: Canberra, then Sydney, which sat at 24% all along | Temperature | Sample with fire |
 | **ELIZA** | The 1966 therapist | None | Build a sentence from word lists with the joystick. Last to be built |
 | **Tiny transformer** (new, `06-more-rooms.md`; built as Tiny GPT, `rooms/tiny-gpt.md`) | A GPT of 4,688 weights, trained on a desktop and run on the console, inventing Atari game titles about a letter a second, beside a Shannon letter table given the same start | Temperature | Give both the first letters. Watch what the GPT attends to |
 

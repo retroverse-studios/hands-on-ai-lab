@@ -78,6 +78,9 @@ Frame   lda #2
         sta nextroom
         lda #CLEAR_UNITS+1
         sta clearing
+        lda #0                  ; and quiet: a room's last note must not hang on
+        sta AUDV0
+        sta AUDV1
 .work   lda #0                  ; the room's work, picture-off part 1
         jsr Work
         lda #RAM_PIC            ; the picture's RAM in the window for the kernel
@@ -96,6 +99,10 @@ Frame   lda #2
         lda clearing
         bne .hires              ; not while the room is still starting
         ldx room
+    IFCONST ROOMTAB_SLICE
+        lda #ROOMTAB_SLICE      ; the table of rooms in the window (HiGo puts the picture's RAM back)
+        sta $3F
+    ENDIF
         lda RoomKernHi,x
         beq .hires
         pha
@@ -182,27 +189,35 @@ Work    ldx clearing
 .init   lda #$FF                ; no cursor until the room asks for one
         sta cur
         ldx room                ; the room's start routine
-        lda RoomSlice,x
-        sta curslice
+    IFCONST ROOMTAB_SLICE
+        lda #ROOMTAB_SLICE
         sta $3F
+    ENDIF
         lda RoomInitHi,x
         pha
         lda RoomInitLo,x
         pha
+        lda RoomSlice,x
+        sta curslice
+        sta $3F
         rts
 
         SUBROUTINE
 ; RoomWork: A = 0 for the first picture-off part (input is new), 1 for the second.
 RoomWork
         ldx room
-        ldy RoomSlice,x
-        sty curslice
-        sty $3F
         tay
+    IFCONST ROOMTAB_SLICE
+        lda #ROOMTAB_SLICE
+        sta $3F
+    ENDIF
         lda RoomWorkHi,x
         pha
         lda RoomWorkLo,x
         pha
+        lda RoomSlice,x
+        sta curslice
+        sta $3F
         tya
         rts                     ; to the room's work routine, which returns to our caller
 
@@ -533,8 +548,11 @@ DrawCell
 PlaceP0 .byte $40,$C0           ; the fine shift for each frame: even, odd
 PlaceP1 .byte $30,$B0
 
-; The cartridge's table of rooms: RoomSlice, RoomInitLo/Hi, RoomWorkLo/Hi.
+; The cartridge's table of rooms: RoomSlice, RoomInitLo/Hi, RoomWorkLo/Hi,
+; RoomKernLo/Hi. Here, unless the cartridge keeps it in slice ROOMTAB_SLICE.
+    IFNCONST ROOMTAB_SLICE
         include "cart_rooms.inc"
+    ENDIF
 
         ECHO "fixed slice:", [$FFFC - *]d, "bytes free"
         org (SLICES - 1) * $800 + $7FC

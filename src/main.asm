@@ -37,6 +37,14 @@ SL_HXR          = 47            ; and its rules
 SL_MAZE         = 48            ; Mouse in a maze
 SL_HOP          = 49            ; Memory that repairs: the room,
 SL_HOPT         = 50            ; and its text
+SL_ANT          = 51            ; Langton's ant
+SL_OL           = 52            ; One-line worlds
+SL_TD           = 53            ; Threshold dial: the room,
+SL_TDX          = 54            ; and its counts and text
+SL_WS           = 55            ; Twelve steps: the room,
+SL_WSD          = 56            ; and the toy's runs, read through FarRd
+SL_NX           = 57            ; Next word: the room,
+SL_NXD          = 58            ; and its words, read through FarRd
 SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
@@ -45,10 +53,11 @@ SL_KDATA        = 11            ; the K-Means Stepper's sets of points and its s
 SL_NN           = SL_KDATA      ; and the network's two tables, read through GetSig and GetDer
 SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr in the fixed slice
 
+ROOMTAB_SLICE   = SL_MENU       ; the table of rooms is in the menu's slice, not the fixed slice: KIT.md, "Room for more rooms"
         include "kit_defs.inc"
 
-NROOMS          = 18
-NITEMS          = 17             ; rooms on the menu, four to a page
+NROOMS          = 23
+NITEMS          = 22             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -66,6 +75,11 @@ ROOM_ROUTE      = 14
 ROOM_HEX        = 15
 ROOM_MAZE       = 16
 ROOM_HOP        = 17
+ROOM_ANT        = 18
+ROOM_OL         = 19
+ROOM_TD         = 20
+ROOM_WS         = 21
+ROOM_NX         = 22
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -133,9 +147,24 @@ MAZEZP_END
         org ROOMZP
         include "rooms/hopfield_zp.inc"
 HOPZP_END
+        org ROOMZP
+        include "rooms/ant_zp.inc"
+ANTZP_END
+        org ROOMZP
+        include "rooms/oneline_zp.inc"
+OLZP_END
+        org ROOMZP
+        include "rooms/threshold_zp.inc"
+TDZP_END
+        org ROOMZP
+        include "rooms/steps_zp.inc"
+WSZP_END
+        org ROOMZP
+        include "rooms/nextword_zp.inc"
+NXZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1, "- Langton's ant to", ANTZP_END-1, "- One-line worlds to", OLZP_END-1, "- Threshold dial to", TDZP_END-1, "- Twelve steps to", WSZP_END-1, "- Next word to", NXZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4 || ANTZP_END > $F4 || OLZP_END > $F4 || TDZP_END > $F4 || WSZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -148,6 +177,7 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
         org SL_MENU * $800
         rorg $F000
         include "kit_menu.inc"
+        include "cart_rooms.inc"
         ECHO "slice 0, menu:", [$F800 - *]d, "bytes free"
 
 ; Slice 1: the quarter-square tables, page-aligned, 2K exactly.
@@ -436,9 +466,59 @@ GF_HALF SET 32
             ERR
         ENDIF
 
-; Slices 51 to 62: empty, for the rooms to come.
-        org 51 * $800
+; Slice 51: Langton's ant.
+        org SL_ANT * $800
         rorg $F000
-        ds (SLICES - 52) * $800, $FF
+        include "rooms/ant.inc"
+        ECHO "slice 51, Langton's ant:", [$F800 - *]d, "bytes free"
+
+; Slice 52: One-line worlds.
+        org SL_OL * $800
+        rorg $F000
+        include "rooms/oneline.inc"
+        ECHO "slice 52, One-line worlds:", [$F800 - *]d, "bytes free"
+
+; Slice 53: Threshold dial.
+        org SL_TD * $800
+        rorg $F000
+        include "rooms/threshold.inc"
+        ECHO "slice 53, Threshold dial:", [$F800 - *]d, "bytes free"
+
+; Slice 54: its counts and text.
+        org SL_TDX * $800
+        rorg $F000
+        include "rooms/threshold_x.inc"
+        ECHO "slice 54, Threshold dial's counts and text:", [$F800 - *]d, "bytes free"
+        IF TxGo != FAR_GO
+            ERR
+        ENDIF
+
+; Slices 55 and 56: Twelve steps, and the toy's runs.
+        org SL_WS * $800
+        rorg $F000
+        include "rooms/steps.inc"
+        ECHO "slice 55, Twelve steps:", [$F800 - *]d, "bytes free"
+        org SL_WSD * $800
+        rorg $F000
+        include "steps_data.inc"
+        ECHO "slice 56, Twelve steps' runs:", [$F800 - *]d, "bytes free"
+
+; Slices 57 and 58: Next word, and its words.
+        org SL_NX * $800
+        rorg $F000
+        include "rooms/nextword.inc"
+        ECHO "slice 57, Next word:", [$F800 - *]d, "bytes free"
+        org SL_NXD * $800
+        rorg $F000
+        include "rooms/nextword_x.inc"
+        ECHO "slice 58, Next word's words and sums:", [$F800 - *]d, "bytes free"
+        IF NxGo != FAR_GO
+            ERR
+        ENDIF
+
+; Slices 59 to 62: empty, for the rooms to come.
+        org 59 * $800
+        rorg $F000
+        ds (SLICES - 60) * $800, $FF
 
         include "kit_fixed.inc"

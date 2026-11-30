@@ -169,8 +169,50 @@ GpFar   sta curslice
 Far     sta curslice
         sta $3F
         jsr FAR_GO
+        lda #ROOMTAB_SLICE      ; the room's slice, from the table of rooms
+        sta $3F
         ldx room
         lda RoomSlice,x
         sta curslice
         sta $3F
+        rts
+
+; FlipDot: the dot at column X, row Y of the picture turned over. A = what
+; it was: 0 off, not 0 on. Uses g1 and wp, as Plot does. Langton's ant.
+        SUBROUTINE
+FlipDot txa
+        and #7
+        sta g1
+        txa
+        lsr
+        lsr
+        lsr
+        tax
+        lda ColWLo,x
+        sta wp
+        lda ColWHi,x
+        and #$FB                ; the read port
+        sta wp+1
+        tya
+        eor #$FF
+        sec
+        adc #79                 ; 79 - row
+        tay
+        lda #RAM_PIC
+        sta $3E
+        ldx g1
+        lda (wp),y
+        pha
+        eor BitMask,x
+        tax
+        lda wp+1
+        ora #$04                ; the write port
+        sta wp+1
+        txa
+        sta (wp),y
+        lda curslice
+        sta $3F
+        ldx g1
+        pla
+        and BitMask,x
         rts

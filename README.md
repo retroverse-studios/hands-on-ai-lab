@@ -4,7 +4,7 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.5.** The framework and seventeen rooms, each checked against a Python model of itself:
+**Status, 2026-11-29: early build 0.5.** The framework and twenty-two rooms, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -23,8 +23,13 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 - **Matchboxes.** Hexapawn against Martin Gardner's matchbox machine of 1962: a box for each position, a bead for each move, and a bead thrown away when it loses. Against the best player there is it loses 12 games, then never again. Nobody tells it how to play.
 - **Mouse in a maze.** Q-learning. The mouse knows nothing and wanders 620 steps to the cheese; each square glows by how good it has learned its moves are, the glow spreads back from the cheese, and by the fortieth run it goes straight there. Move the cheese and watch it relearn.
 - **Memory that repairs.** A Hopfield network of 64 cells, taught some pictures. Show it a damaged one and the cells turn back one at a time until it is mended. Teach it more than about nine and pictures it was taught turn into blends.
+- **Langton's ant.** Turn right on an empty dot, left on a lit one, flip it, step. Ten thousand steps of mess, then a highway, for ever.
+- **One-line worlds.** Each row made from the one above by a rule of eight bits, drawn at the top so you can flip any of them. Rule 30 makes chaos, rule 90 Sierpinski's triangle, rule 110 a computer.
+- **Threshold dial.** From the AI Toys toy, with its data: the threshold with the best headline, 96.5% right, ships 29 of 50 faults, and flagging nothing scores 95.0%. The console counts every threshold itself.
+- **Twelve steps.** From the AI Toys toy Drift Compounds, with its runs: a job of twelve steps, each right 95% of the time, comes out right only 54 times in 100, and the 46 wrong ones finish as tidily as the rest. A review at the end catches 10 more; four spread through the job catch them all.
+- **Next word.** From the AI Toys toy Next Token, with its tables and dice: a language model's odds for the next word, and a roll. The capital of Australia is Canberra; the same prompt again, Sydney, which sat at 24% all along. HEAT flattens or sharpens the odds, and the console works out every share and every roll itself.
 
-About 18 more rooms are planned (`docs/03-lab-plan.md`).
+About 13 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -39,6 +44,11 @@ About 18 more rooms are planned (`docs/03-lab-plan.md`).
 ![Matchboxes: its move, the beads as lines](assets/hexapawn-think.png) ![Matchboxes: after 201 games](assets/hexapawn-trained.png)
 ![Mouse in a maze: after the first run](assets/maze-early.png) ![Mouse in a maze: forty runs on](assets/maze-learned.png)
 ![Memory that repairs: damaged](assets/hopfield-damaged.png) ![Memory that repairs: mended](assets/hopfield-mended.png)
+![Langton's ant: the mess](assets/ant-mess.png) ![Langton's ant: the highway](assets/ant-highway.png)
+![One-line worlds: rule 30](assets/oneline-30.png) ![One-line worlds: rule 90](assets/oneline-90.png)
+![Threshold dial at 64](assets/threshold-64.png) ![Threshold dial at 42](assets/threshold-42.png)
+![Twelve steps: no reviews](assets/steps-none.png) ![Twelve steps: four reviews](assets/steps-four.png)
+![Next word: Canberra](assets/nextword-canberra.png) ![Next word: Sydney](assets/nextword-sydney.png)
 
 ## What is checked
 
@@ -61,6 +71,11 @@ About 18 more rooms are planned (`docs/03-lab-plan.md`).
 - **Matchboxes.** At every turn the board, the beads in all 19 boxes and the counts equal `sims/hexapawn_model.py`'s with the same dice, played by joystick and against white at random and at its best, and so does the picture; against the best it loses its last game and wins every one after (`tests/test_hexapawn.py`).
 - **Mouse in a maze.** On every frame the mouse, all 384 of its numbers, the runs and the dice equal `sims/maze_model.py`'s, and the picture dot for dot, through 30 runs, the cheese moved, SLOW, RESET and the second maze (`tests/test_maze.py`).
 - **Memory that repairs.** On every frame every cell and overlap equal `sims/hopfield_model.py`'s with the same dice, and the picture dot for dot when settled: damaged pictures mended, cells harmed by the cursor mended, and with 16 taught, stuck (`tests/test_hopfield.py`).
+- **Langton's ant.** On every frame every dot and ant equal `sims/ant_model.py`'s, past 11,000 steps into the highway, with dots flipped by the cursor and three ants (`tests/test_ant.py`).
+- **One-line worlds.** On every frame every dot equals `sims/oneline_model.py`'s: the rule's patterns and the world, for rules flipped by the cursor and chosen by the knob, from one cell and at random (`tests/test_oneline.py`).
+- **Threshold dial.** Its counts at all 101 thresholds, the presets it works out and every number and dot it shows equal `sims/threshold_model.py`'s, which reproduces the toy's 96.5%, 95.0%, $2,105 and $11,630 (`tests/test_threshold.py`).
+- **Twelve steps.** At each reliability and set of reviews tried, the runs right, both lines of text and every dot (boxes, flags, brackets, solid and hollow beads) equal `sims/drift_model.py`'s, which reproduces the toy's 54, 64, 65, 90 and 100 (`tests/test_steps.py`).
+- **Next word.** At every push the sentence, the chart (labels, percents, the mark and every dot of the bars) and both lines equal `sims/nextword_model.py`'s, rolled with the toy's dice, at every HEAT and on every prompt; the capital of Australia comes out Canberra, then Sydney, as in the toy (`tests/test_nextword.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.
