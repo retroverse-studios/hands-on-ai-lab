@@ -1,6 +1,6 @@
 # Hands-on AI Lab: the manual
 
-Twenty-seven ideas about machines that learn, each one a room you can play with in about ninety seconds, on an Atari 2600. Every number on the screen is worked out by the console itself, while you watch.
+Twenty-eight ideas about machines that learn, each one a room you can play with in about ninety seconds, on an Atari 2600. Every number on the screen is worked out by the console itself, while you watch.
 
 ## Where it came from
 
@@ -52,7 +52,7 @@ The islands came about as a way to organise the rooms: a map to explore instead 
 | **Simple rules surprise** | A rule you can write in one line, and a result nobody wrote | Life, Langton's ant, One-line worlds, Flock, Chaos game |
 | **How a machine learns** | Machines that change themselves from examples | Dividing line, Iced or hot, Ball on a slope, Decision tree, Memory that repairs, Biased coin |
 | **Words** | Machines that write and read, and how much they understand of it | Nearly English, Next word, Tiny GPT, Twelve steps, Good or bad, Word pieces |
-| **Learning by trying** | Machines that find answers by search and by reward | Matchboxes, Mouse in a maze, Every town, Mandelbrot |
+| **Learning by trying** | Machines that find answers by search and by reward | Matchboxes, Mouse in a maze, Every town, Mandelbrot, Breeding |
 | **Numbers that fool you** | Figures that are true and still mislead | Datasaurus, Mean vs median, Best fit, K-means stepper, Threshold dial, Rigged exam |
 
 ## A walk through the history of AI
@@ -77,6 +77,7 @@ The rooms were not chosen as a history, but taken in order of when their idea fi
 | 1982 | John Hopfield | A memory that is a shape the network falls into | Memory that repairs |
 | 1983 | Stephen Wolfram | Rules of eight bits, from order to chaos | One-line worlds |
 | 1983 | Scott Kirkpatrick and others | Simulated annealing: sometimes make it worse on purpose | Every town |
+| 1986 | Richard Dawkins | Biomorphs: creatures bred by picking, from nine genes | Breeding |
 | 1986 | Chris Langton | An ant that builds a highway after ten thousand steps | Langton's ant |
 | 1986 | Ross Quinlan | Decision trees, learned from examples | Decision tree |
 | 1986 | David Rumelhart, Geoffrey Hinton, Ronald Williams | Training hidden layers, the answer to the perceptron's limits of 1969 | Iced or hot |
@@ -91,7 +92,7 @@ The rooms were not chosen as a history, but taken in order of when their idea fi
 | 2020s | | Chat models: odds for the next word, and a roll | Next word |
 | 2020s | | AI agents: many steps, and errors that compound | Twelve steps |
 
-Sixteen of the twenty-seven ideas are younger than the console they run on here. Several are from the years it was in the shops: when Hopfield published his memory and Wolfram his rules, you could buy a 2600 new.
+Seventeen of the twenty-eight ideas are younger than the console they run on here. Several are from the years it was in the shops: when Hopfield published his memory and Wolfram his rules, you could buy a 2600 new.
 
 **As a course.** Following the table from the top is one way to use the cartridge over several lessons: chance and averages, then the first learning machines, then search and emergence, then language. Each idea leans on the ones before. The perceptron of 1958 (Dividing line) cannot learn the drinks pattern; Iced or hot shows the hidden layer of 1986 that can. Shannon's letter counting of 1948 (Nearly English) and the transformer of 2017 (Tiny GPT) are fed the same 671 game titles, and at this size write about as well as each other.
 
@@ -146,6 +147,8 @@ Each room below has the one thing it shows, and something to try first. Its help
 **Mouse in a maze.** Learning from reward alone. *Try:* the first run takes 620 steps. Watch the glow spread back from the cheese, run after run, until it goes straight there in 16.
 
 **Every town.** Twelve towns have 20 million routes. *Try:* watch the console comb out the crossings, two roads at a time, and stop after about 200 tries. Move a town and it untangles again.
+
+**Breeding.** Selection alone can build a shape nobody drew. *Try:* pick whichever child has the most going on, a dozen times or so. A tiny Y becomes a many-legged thing, the same on both sides, and the line under it shows the nine numbers that are all it is.
 
 **Mandelbrot.** A smarter search beats a faster machine. *Try:* let it draw: 31,634 multiplies, a minute. Turn on KNOWN and MIRROR and it draws the same picture, dot for dot, in 9,712.
 

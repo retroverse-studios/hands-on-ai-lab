@@ -458,6 +458,10 @@ The switch costs the fixed slice about 160 bytes, and it had 30. The room came f
 
 **Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. The plan's Tokens, named for what the player sees. Six real titles, chosen so that the seventh step makes SPACE one piece and a later one makes IDER, which SPIDER and RAIDERS share: small enough for the console to count every pair, a first piece at a time, about half a second a step. No pair crosses a space or a title's end. Each piece is underlined, so pieces glued show as one line. On the island Words. `rooms/word-pieces.md`.
 
+## 60. Breeding: Dawkins' biomorphs, picked by the player
+
+**Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Not from AI Toys. Nine genes as in *The Blind Watchmaker*: eight steps, each -3 to 3, and a depth of 1 to 6. Nine creatures in a 3 by 3 grid, the parent in the middle; each child has one gene changed by one, and one that would not fit its 32 by 21 cell is rolled again, so no creature is ever cut off. The plan's knob for the size of a change is left out: the stick and fire are all a player needs in the first ninety seconds. The genes of the creature the stick points at are shown, so it is plain the creature is nine numbers. On the island Learning by trying. `rooms/breeding.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

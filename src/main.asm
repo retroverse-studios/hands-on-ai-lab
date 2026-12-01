@@ -55,6 +55,7 @@ SL_BCT          = 64            ; and its text, read through FarRd
 SL_GB           = 65            ; Good or bad: the room,
 SL_GBT          = 66            ; and its text, read through FarRd
 SL_TK           = 67            ; Word pieces
+SL_BR           = 68            ; Breeding
 SL_EXD          = 62            ; and its test points, drawing and text, read through FarRd
 SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
@@ -67,7 +68,7 @@ SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr 
 ROOMTAB_SLICE   = SL_MENU       ; the table of rooms is in the menu's slice, not the fixed slice: KIT.md, "Room for more rooms"
         include "kit_defs.inc"
 
-NROOMS          = 28
+NROOMS          = 29
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -95,6 +96,7 @@ ROOM_EX         = 24
 ROOM_BC         = 25
 ROOM_GB         = 26
 ROOM_TK         = 27
+ROOM_BR         = 28
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -192,9 +194,12 @@ GBZP_END
         org ROOMZP
         include "rooms/pieces_zp.inc"
 TKZP_END
+        org ROOMZP
+        include "rooms/breed_zp.inc"
+BRZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- map to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1, "- Langton's ant to", ANTZP_END-1, "- One-line worlds to", OLZP_END-1, "- Threshold dial to", TDZP_END-1, "- Twelve steps to", WSZP_END-1, "- Next word to", NXZP_END-1, "- Ball on a slope to", BSZP_END-1, "- Rigged exam to", EXZP_END-1, "- Biased coin to", BCZP_END-1, "- Good or bad to", GBZP_END-1, "- Word pieces to", TKZP_END-1
-        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4 || ANTZP_END > $F4 || OLZP_END > $F4 || TDZP_END > $F4 || WSZP_END > $F4 || EXZP_END > $F4 || BCZP_END > $F4 || GBZP_END > $F4 || TKZP_END > $F4
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- map to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1, "- Langton's ant to", ANTZP_END-1, "- One-line worlds to", OLZP_END-1, "- Threshold dial to", TDZP_END-1, "- Twelve steps to", WSZP_END-1, "- Next word to", NXZP_END-1, "- Ball on a slope to", BSZP_END-1, "- Rigged exam to", EXZP_END-1, "- Biased coin to", BCZP_END-1, "- Good or bad to", GBZP_END-1, "- Word pieces to", TKZP_END-1, "- Breeding to", BRZP_END-1
+        IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4 || ANTZP_END > $F4 || OLZP_END > $F4 || TDZP_END > $F4 || WSZP_END > $F4 || EXZP_END > $F4 || BCZP_END > $F4 || GBZP_END > $F4 || TKZP_END > $F4 || BRZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -614,9 +619,15 @@ GF_HALF SET 32
         include "rooms/pieces.inc"
         ECHO "slice 67, Word pieces:", [$F800 - *]d, "bytes free"
 
-; Slices 68 on: free, to the fixed slice.
-        org 68 * $800
+; Slice 68: Breeding.
+        org SL_BR * $800
         rorg $F000
-        ds (SLICES - 69) * $800, $FF
+        include "rooms/breed.inc"
+        ECHO "slice 68, Breeding:", [$F800 - *]d, "bytes free"
+
+; Slices 69 on: free, to the fixed slice.
+        org 69 * $800
+        rorg $F000
+        ds (SLICES - 70) * $800, $FF
 
         include "kit_fixed.inc"

@@ -66,7 +66,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Langton's ant** (built, `rooms/langtons-ant.md`, two colours only) | An ant that turns by the colour it stands on, and after a long mess builds a road | The rule as a string of L and R (LLRR, RLR...), number of ants | Place ants, paint cells |
 | **One-line worlds** (rule 30, rule 110; built, `rooms/one-line-worlds.md`) | A row of cells scrolls down the screen, each row made from the one above | The rule's 8 bits, each shown as a little picture of three cells and the cell they make. Flip any one. These are the rule's weights in all but name | Set the first row by hand |
 | **Wires and brains** (Wireworld, Brian's Brain) | Electrons flowing through drawn circuits, or Brian's Brain's restless patterns | Which rule, speed | Draw wires, diodes and gates |
-| **Breeding** (Dawkins' biomorphs, new) | Nine little creatures on screen. Pick the one you like. It has eight children, each a little different. Repeat | Mutation size | You are the selection. This is the most hands-on room of all |
+| **Breeding** (Dawkins' biomorphs, new; built, `rooms/breeding.md`, without the mutation size knob) | Nine little creatures on screen. Pick the one you like. It has eight children, each a little different. Repeat | Mutation size | You are the selection. This is the most hands-on room of all |
 
 ### Chance and belief
 

@@ -43,6 +43,7 @@ import exam_model    # noqa: E402
 import coin_model    # noqa: E402
 import words_model   # noqa: E402
 import pieces_model  # noqa: E402
+import breed_model   # noqa: E402
 
 
 def main(out):
@@ -242,6 +243,7 @@ def main(out):
     coin(out)
     words(out)
     pieces(out)
+    breed(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
@@ -404,6 +406,19 @@ def words(out):
         f.write("GbFar\n")
         for t in list(m.HELP) + ["BAD                 GOOD", "UP: GOOD     DOWN: BAD"]:
             assert len(t) <= 24, t
+            f.write(f'        .byte "{t.ljust(24)}"\n')
+
+
+def breed(out):
+    """Breeding: the first creature's genes, the shift register's seed,
+    and the help page."""
+    m = breed_model
+    with open(os.path.join(out, "breed_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/breed_model.py. Do not edit.\n")
+        f.write(f"BR_SEED = ${m.SEED:04X}\n")
+        f.write("BrStart .byte " + ",".join(str(g & 255) for g in m.START) + "\n")
+        f.write("BrHelp\n")
+        for t in m.HELP:
             f.write(f'        .byte "{t.ljust(24)}"\n')
 
 
