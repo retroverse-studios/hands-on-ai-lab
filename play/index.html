@@ -9,38 +9,61 @@
 :root{--bg:#08080e;--panel:#0e0e18;--line:#22223a;--cell:#8ad88a;--gold:#f0a030;--body:#c9c9d9;--dim:#8a8aa8;--red:#e0503c}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--body);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.45;
-     display:flex;flex-direction:column;align-items:center}
-#box{position:relative;width:min(100vw,calc((100vh - 150px)*4/3));aspect-ratio:4/3;background:#000;border:1px solid var(--line)}
+body{background:var(--bg);color:var(--body);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.45}
+#player{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.25rem;align-items:start;padding:1rem;min-height:100%}
+@media (max-width:760px){#player{grid-template-columns:1fr}}
+#box{position:relative;width:min(100%,calc((100vh - 2rem)*4/3));aspect-ratio:4/3;margin:0 auto;background:#000;border:1px solid var(--line)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 #power{position:absolute;inset:0;margin:auto;width:13em;height:3.2em;background:var(--bg);color:var(--gold);
        border:2px solid var(--gold);font:inherit;font-size:1.1em;letter-spacing:.12em;cursor:pointer}
 #power:hover{background:var(--gold);color:#140a00}
 #power[disabled]{cursor:default;opacity:.8}
 #box.on #power{display:none}
-#bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;padding:.6rem .5rem .3rem}
-#bar button{background:var(--panel);color:var(--body);border:1px solid var(--line);padding:.3rem .7rem;font:inherit;cursor:pointer}
-#bar button:hover{border-color:var(--gold);color:var(--gold)}
-#keys{color:var(--dim);font-size:.9em;text-align:center;padding:.2rem .6rem .6rem;max-width:60rem}
-#keys b{color:var(--body);font-weight:normal}
-#note{color:var(--red);min-height:1.2em;text-align:center}
+.side h3{color:var(--gold);font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:1.25rem 0 .5rem}
+.side h3:first-child{margin-top:0}
+.controls{width:100%;border-collapse:collapse;font-size:.85rem}
+.controls td{padding:.35rem 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+.controls td:first-child{color:var(--body);white-space:nowrap;padding-right:.75rem}
+kbd{font:.78rem ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;
+    padding:.05rem .35rem;background:var(--panel);color:var(--body)}
+.switches{display:flex;flex-wrap:wrap;gap:.5rem}
+.switches button{background:var(--panel);color:var(--body);border:1px solid var(--line);padding:.55rem .8rem;
+                 font:600 .78rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+.switches button:hover{border-color:var(--gold);color:var(--gold)}
+.keys{color:var(--dim);font-size:.85rem;margin-top:.6rem}
+#note{color:var(--red);font-size:.85rem;margin-top:.6rem}
+#note:empty{display:none}
 </style>
 </head>
 <body>
-<div id="box">
-  <canvas id="screen" tabindex="0"></canvas>
-  <button id="power">POWER ON</button>
+<div id="player">
+  <div id="box">
+    <canvas id="screen" tabindex="0" aria-label="The console's picture. Click it, then use the arrow keys and Space."></canvas>
+    <button id="power">POWER ON</button>
+  </div>
+  <div class="side">
+    <h3>Controls</h3>
+    <table class="controls">
+      <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>The stick. Sail the boat, choose a room, move a room's cursor</td></tr>
+      <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>The stick too</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Fire. Land, go in, start a room from its help page</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>RESET: the room from the start</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd>Space</kbd></td><td>SELECT: back to the map</td></tr>
+      <tr><td><kbd>P</kbd></td><td>Pause the emulator</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Full screen</td></tr>
+    </table>
+    <h3>Console</h3>
+    <div class="switches" role="group" aria-label="Console switches">
+      <button id="select" type="button" title="The console's SELECT switch: back to the map">SELECT</button>
+      <button id="reset" type="button" title="The console's RESET switch: the room from the start">RESET</button>
+      <button id="full" type="button">FULL SCREEN</button>
+    </div>
+    <p id="note"></p>
+    <p class="keys">Click the picture first, so the keys reach it.</p>
+    <p class="keys">Each room opens on a help page with its own controls. In most rooms fire runs and pauses; paused, left and right choose a knob and up and down change it.</p>
+    <p class="keys">On the map, the harbour lists every room A to Z, the whirlpool takes you somewhere new, and the lighthouse switches the picture between scanlines and flicker.</p>
+  </div>
 </div>
-<div id="bar">
-  <button id="reset" title="The console's RESET switch: in Iced or hot, the next random start">RESET</button>
-  <button id="select" title="The console's SELECT switch: back to the menu">SELECT</button>
-  <button id="full">Full screen</button>
-</div>
-<p id="note"></p>
-<p id="keys">
-  Click the picture first. <b>Arrow keys</b> or <b>W A S D</b> are the joystick and <b>Space</b> is fire.
-  <b>Shift+Enter</b> is RESET and <b>Shift+Space</b> is SELECT. <b>P</b> pauses the emulator. <b>Enter</b> is full screen.
-</p>
 
 <script src="stellerator-embedded.js"></script>
 <script>
