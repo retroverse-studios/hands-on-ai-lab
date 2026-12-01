@@ -454,6 +454,10 @@ The switch costs the fixed slice about 160 bytes, and it had 30. The room came f
 
 **Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Twelve words of five letters at most, with starting weights from +3 to -3 and NOT, VERY, GAME and MUSIC at 0; phrases of up to four words; a meter for the sum. Teaching by the perceptron's rule, only on a mistake, a step a word, held within -9 and 9. The moment is two-fold: NOT GOOD is good because the model adds, and no weights get the four phrases GOOD, BAD, NOT GOOD and NOT BAD right, the drinks problem of Iced or hot in words. On the island Words. `rooms/good-or-bad.md`.
 
+## 59. Word pieces: tokens made by counting, on six titles
+
+**Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. The plan's Tokens, named for what the player sees. Six real titles, chosen so that the seventh step makes SPACE one piece and a later one makes IDER, which SPIDER and RAIDERS share: small enough for the console to count every pair, a first piece at a time, about half a second a step. No pair crosses a space or a title's end. Each piece is underlined, so pieces glued show as one line. On the island Words. `rooms/word-pieces.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

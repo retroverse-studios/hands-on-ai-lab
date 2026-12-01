@@ -1,6 +1,6 @@
 # Hands-on AI Lab: the manual
 
-Twenty-six ideas about machines that learn, each one a room you can play with in about ninety seconds, on an Atari 2600. Every number on the screen is worked out by the console itself, while you watch.
+Twenty-seven ideas about machines that learn, each one a room you can play with in about ninety seconds, on an Atari 2600. Every number on the screen is worked out by the console itself, while you watch.
 
 ## Where it came from
 
@@ -51,7 +51,7 @@ The islands came about as a way to organise the rooms: a map to explore instead 
 |---|---|---|
 | **Simple rules surprise** | A rule you can write in one line, and a result nobody wrote | Life, Langton's ant, One-line worlds, Flock, Chaos game |
 | **How a machine learns** | Machines that change themselves from examples | Dividing line, Iced or hot, Ball on a slope, Decision tree, Memory that repairs, Biased coin |
-| **Words** | Machines that write and read, and how much they understand of it | Nearly English, Next word, Tiny GPT, Twelve steps, Good or bad |
+| **Words** | Machines that write and read, and how much they understand of it | Nearly English, Next word, Tiny GPT, Twelve steps, Good or bad, Word pieces |
 | **Learning by trying** | Machines that find answers by search and by reward | Matchboxes, Mouse in a maze, Every town, Mandelbrot |
 | **Numbers that fool you** | Figures that are true and still mislead | Datasaurus, Mean vs median, Best fit, K-means stepper, Threshold dial, Rigged exam |
 
@@ -84,13 +84,14 @@ The rooms were not chosen as a history, but taken in order of when their idea fi
 | 1988 | Michael Barnsley | The chaos game: order out of dice | Chaos game |
 | 1989 | Chris Watkins | Q-learning: from reward alone | Mouse in a maze |
 | 1992 | | **Atari stops making the 2600** | |
+| 1994 | Philip Gage | Byte-pair encoding: glue the commonest pair, again; now how language models cut text into tokens | Word pieces |
 | 2002 | Bo Pang, Lillian Lee, Shivakumar Vaithyanathan | "Thumbs up?": learning whether a review is good or bad from its words | Good or bad |
 | 2017 | Justin Matejka and George Fitzmaurice | The Datasaurus: thirteen sets with the same summary | Datasaurus |
 | 2017 | Ashish Vaswani and others | The transformer, the design inside chat models | Tiny GPT |
 | 2020s | | Chat models: odds for the next word, and a roll | Next word |
 | 2020s | | AI agents: many steps, and errors that compound | Twelve steps |
 
-Fifteen of the twenty-six ideas are younger than the console they run on here. Several are from the years it was in the shops: when Hopfield published his memory and Wolfram his rules, you could buy a 2600 new.
+Sixteen of the twenty-seven ideas are younger than the console they run on here. Several are from the years it was in the shops: when Hopfield published his memory and Wolfram his rules, you could buy a 2600 new.
 
 **As a course.** Following the table from the top is one way to use the cartridge over several lessons: chance and averages, then the first learning machines, then search and emergence, then language. Each idea leans on the ones before. The perceptron of 1958 (Dividing line) cannot learn the drinks pattern; Iced or hot shows the hidden layer of 1986 that can. Shannon's letter counting of 1948 (Nearly English) and the transformer of 2017 (Tiny GPT) are fed the same 671 game titles, and at this size write about as well as each other.
 
@@ -133,6 +134,8 @@ Each room below has the one thing it shows, and something to try first. Its help
 **Tiny GPT.** The design inside the chat models, a transformer, with 4,688 weights instead of hundreds of billions. *Try:* watch the odds for each letter come up before it is chosen. The model never chooses; it only gives odds.
 
 **Good or bad.** A model that adds up words cannot read. *Try:* build NOT GOOD: it says GOOD, because NOT is worth 0. Teach it otherwise with fire and down, then teach it GOOD, BAD and NOT BAD too: it never gets all four right.
+
+**Word pieces.** Language models read pieces, not letters or words, and nobody designed the pieces. *Try:* press fire seven times and watch SPACE become one piece in all three titles; keep going for IDER, a piece no dictionary has.
 
 **Twelve steps.** Small errors compound, and a wrong answer does not look wrong. *Try:* twelve steps each 95% right: only 54 of 100 runs come out right, and the 46 wrong ones finish as tidily as the rest. One review at the end catches ten more; four spread through catch them all.
 

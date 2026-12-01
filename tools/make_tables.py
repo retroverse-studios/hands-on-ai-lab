@@ -42,6 +42,7 @@ import map_model     # noqa: E402
 import exam_model    # noqa: E402
 import coin_model    # noqa: E402
 import words_model   # noqa: E402
+import pieces_model  # noqa: E402
 
 
 def main(out):
@@ -240,6 +241,7 @@ def main(out):
     exam(out)
     coin(out)
     words(out)
+    pieces(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
@@ -402,6 +404,25 @@ def words(out):
         f.write("GbFar\n")
         for t in list(m.HELP) + ["BAD                 GOOD", "UP: GOOD     DOWN: BAD"]:
             assert len(t) <= 24, t
+            f.write(f'        .byte "{t.ljust(24)}"\n')
+
+
+def pieces(out):
+    """Word pieces: the titles, the starting stream of letters, each
+    letter's first place, and the help page."""
+    m = pieces_model
+    stream = m.start_stream()
+    text = "".join(l.ljust(24) for l in m.LINES)
+    with open(os.path.join(out, "pieces_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/pieces_model.py. Do not edit.\n")
+        f.write(f"WP_L = {len(m.LETTERS)}\nWP_N0 = {len(stream)}\n")
+        f.write("TkStart .byte " + ",".join(str(t) for t in stream) + "\n")
+        f.write("TkPos0  .byte " + ",".join(str(text.index(c)) for c in m.LETTERS) + "\n")
+        f.write("TkLines\n")
+        for l in m.LINES:
+            f.write(f'        .byte "{l.ljust(24)}"\n')
+        f.write("TkHelp\n")
+        for t in m.HELP:
             f.write(f'        .byte "{t.ljust(24)}"\n')
 
 

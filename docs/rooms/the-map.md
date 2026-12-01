@@ -24,7 +24,7 @@ The islands, as Michael agreed them:
 |---|---|---|
 | Simple rules, big surprises | `SIMPLE RULES SURPRISE`, label RULES | Life, Langton's ant, One-line worlds, Flock, Chaos game |
 | How a machine learns | `HOW A MACHINE LEARNS`, LEARNS | Dividing line, Iced or hot, Ball on a slope, Decision tree, Memory that repairs, Biased coin |
-| Words | `WORDS` | Nearly English, Next word, Tiny GPT, Twelve steps, Good or bad |
+| Words | `WORDS` | Nearly English, Next word, Tiny GPT, Twelve steps, Good or bad, Word pieces |
 | Learning by trying | `LEARNING BY TRYING`, TRYING | Matchboxes, Mouse in a maze, Every town, Mandelbrot |
 | Numbers that fool you | `NUMBERS THAT FOOL YOU`, NUMBERS | Datasaurus, Mean vs median, Best fit, K-means stepper, Threshold dial, Rigged exam |
 

@@ -8,7 +8,7 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 ![The map](assets/map.png) ![The harbour's list](assets/map-harbour.png)
 
-Twenty-six rooms so far, each checked against a Python model of itself:
+Twenty-seven rooms so far, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -37,8 +37,9 @@ Twenty-six rooms so far, each checked against a Python model of itself:
 - **Rigged exam.** From the AI Toys toy Overfit, with its points: nearest neighbours, k from 31 down to 1. At k = 1 it scores 100% on the points it learnt from, grows islands round the stray ones, and gets 73.3% of fresh points right, where k = 9 gets 91.7%. The console finds every point's nearest neighbours itself, and the toy's whole table comes out.
 - **Biased coin.** Two believers watch the same tosses: OPEN starts with no idea, SURE starts as sure the coin is fair as if it had seen 50 tosses. Their beliefs are curves, and each toss bends both by Bayes' rule. After 10 tosses they disagree, 0.67 and 0.53; after 200, both are thin spikes near the coin's 0.70.
 - **Good or bad.** Every word has a weight and a phrase is good or bad by their sum. NOT GOOD comes out good: it adds, it does not read. Teach it with thumbs up and down and it learns from its mistakes, but no weights get GOOD, BAD, NOT GOOD and NOT BAD all right.
+- **Word pieces.** How a language model's tokens are made: six Atari titles start as letters, and each push glues the commonest pair of neighbours into one piece. E+R, S+P, A+C, and at the seventh push SPACE is one piece. Then IDER, which SPIDER and RAIDERS share and no dictionary has.
 
-About 9 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K since it filled 128K.
+About 8 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K since it filled 128K.
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -62,6 +63,7 @@ About 9 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K si
 ![Rigged exam at k = 9](assets/exam-9.png) ![Rigged exam at k = 1, the test points](assets/exam-1.png)
 ![Biased coin after 10 tosses](assets/coin-10.png) ![Biased coin after 200 tosses](assets/coin-200.png)
 ![Good or bad: NOT GOOD says GOOD](assets/words-notgood.png) ![Good or bad: after two lessons](assets/words-taught.png)
+![Word pieces: letters only](assets/pieces-letters.png) ![Word pieces: SPACE in one piece](assets/pieces-space.png)
 
 ## What is checked
 
@@ -94,6 +96,7 @@ About 9 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K si
 - **Rigged exam.** At every push every dot of the map and the points, every line of text and which points blink equal `sims/exam_model.py`'s, which reproduces the toy's table of train and test accuracy at all seven k, with its sweet spot at k = 9 (`tests/test_exam.py`).
 - **Biased coin.** At every push every dot of both curves, the axis and the coin's mark, every line of text and the tosses equal `sims/coin_model.py`'s, which checks that the lowest point of each curve is always found where the console looks for it (`tests/test_coin.py`).
 - **Good or bad.** At every push every line of text, the meter and its needle, the cursor, the weights and the phrase equal `sims/words_model.py`'s, which checks that the four phrases can never all be learned (`tests/test_words.py`).
+- **Word pieces.** At every push every line of text, every underline and the stream of piece numbers in the cartridge's RAM equal `sims/pieces_model.py`'s, from letters to the end (`tests/test_pieces.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.
