@@ -440,6 +440,16 @@ The switch costs the fixed slice about 160 bytes, and it had 30. The room came f
 
 **Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Not from AI Toys. Bayes' rule shown as two Beta curves watching the same tosses: OPEN with a flat start, SURE as sure the coin is fair as if it had seen N tosses, N from 2 to 100. Each curve is drawn to the same height, so its width is its sureness; the guesses are the means. The coin's real bias is shown under the axis, not hidden: the gap between belief and truth is the point, and hiding it is left for a two-player mode. The dice start the same each time (the register at 163), so the moment, 7 heads in 10, can be shown in class. On the island How a machine learns. `rooms/biased-coin.md`.
 
+## 57. One cartridge, and the history of AI as its arc
+
+**Status:** Accepted, 2026-12-01. Michael asked whether the manual should say each island was going to be its own cartridge, or whether the lab should be several cartridges with a story arc, as Deep Six and Stella's Evolution are; then: "Let's do the arc that does fit without splitting."
+
+- **One cartridge.** It is a classroom tool: one file, one map, one A to Z list. The rooms are not a story, so an arc laid over several cartridges would be decoration.
+- **The manual says what happened.** It began as one 4K room and grew to 256K. No cartridge sold in the 2600's lifetime came near that, the largest being 32K, so a publisher of 1983 would have needed five or six. It fits on one because homebrew makers took the 2600 further after its makers stopped: AI is a modern idea, so it runs on the modern 2600. The islands came about as a way to organise the rooms, for exploring them and for demos (decision 52).
+- **The arc is the history of AI**, from Bayes in 1763 to the chat models of the 2020s, a room for each step, in a table in the manual. Fourteen of the twenty-five ideas are younger than the console. The series of labs, AI, Security and Algorithms, is the multi-cartridge story, and it is real.
+
+`MANUAL.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

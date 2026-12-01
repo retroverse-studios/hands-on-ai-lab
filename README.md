@@ -108,6 +108,8 @@ make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with
 
 ## Read these
 
+- `MANUAL.md`: the manual. How to play, the islands, a walk through the history of AI from 1763 to now, and every room.
+
 1. `docs/00-original-concept.md`: the idea, in Michael's words.
 2. `docs/01-ideas.md`: the first list of ideas.
 3. `docs/02-neural-net-plan.md`: the neural network worked through.
