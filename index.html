@@ -72,6 +72,12 @@ h2 { font-size: 1.6rem; margin: 3.5rem 0 1rem; }
 
 .player { width: 100%; height: min(82vh, 780px); border: 1px solid var(--line); background: #000; display: block; margin-top: 1rem; }
 .keys { color: var(--dim); font-size: .92rem; margin: .75rem 0 0; max-width: 52rem; }
+.isle { font-size: 1.25rem; margin: 2.5rem 0 .25rem; color: var(--ink); }
+.isle small { color: var(--dim); font-weight: normal; font-size: .85rem; margin-left: .5rem; }
+.isle-note { color: var(--dim); margin: 0 0 1rem; }
+.map { margin: 1.25rem 0 0; max-width: 40rem; }
+.map img { width: 100%; height: auto; display: block; border: 1px solid var(--line); image-rendering: pixelated; }
+.map figcaption { color: var(--dim); font-size: .85rem; margin-top: .4rem; }
 
 /* ---- the rooms as boxes on a shelf ---- */
 .shelf { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
@@ -159,165 +165,24 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on AI Lab in an Atari 2600 emulator" allow="fullscreen; gamepad"></iframe>
-  <p class="keys">Press POWER ON. The arrows sail the boat; Space on an island lands and lists its rooms, up and down choose one, Space enters it, and Space again starts it. The harbour lists every room A to Z, the whirlpool picks one you have not seen, and the lighthouse switches between scanlines and flicker. Space runs and pauses; while a room is paused, left and right choose a knob and up and down change it. Life is the exception: paused, the arrows move a cursor, a tap of Space flips a cell, and Space held down runs it. In Datasaurus, left and right change the set. SELECT goes back to the map. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON, then click the picture so the keys reach it. The controls are beside the picture, or under it on a phone. Sail the boat with the arrows, land on an island with Space, choose a room and Space again. Every room opens on a help page that says how to drive it; SELECT, Shift and Space, goes back to the map. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>All thirty-six are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>All thirty-six are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python. The cartridge opens on a map: sail the boat to one of six islands, each a theme, and land to see its rooms.</p>
+  <figure class="map"><img src="assets/map.png" width="640" height="424" alt="The map: six dotted islands named RULES, LEARNS, WORDS, TRYING, NUMBERS and CHANCE, a whirlpool, a lighthouse, and the boat in the harbour"><figcaption>The map, the boat in the harbour</figcaption></figure>
+  <h3 class="isle">Simple rules, big surprises <small>5 rooms</small></h3>
+  <p class="isle-note">A rule you can write in one line, and a result nobody wrote.</p>
   <ul class="shelf">
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
-        <span class="b-title">Iced or hot</span><span class="b-tag">One neuron is not enough</span><span class="b-rules"></span>
-        <img src="assets/one-neuron.png" alt="One neuron stuck at three right out of four"></span>
-      <div class="no">01 &middot; Playable</div>
-      <h3>Iced or hot</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>A neural network learns which drinks you enjoy.</b> One neuron settles on "anything hot is good" and never gets past three out of four. Give it a hidden layer and it learns all four in under half a minute.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 2</span><span class="b-no">2</span>
-        <span class="b-title">Chaos game</span><span class="b-tag">Order from dice</span><span class="b-rules"></span>
-        <img src="assets/chaos-five.png" alt="A pentagon made of pentagons, in dots"></span>
-      <div class="no">02 &middot; Playable</div>
-      <h3>Chaos game</h3>
-      <div class="where">Search and shape</div>
-      <p><b>A dot jumps half way to a corner picked by dice.</b> Nothing in the rule mentions a shape, and a triangle of triangles appears. Move a corner with the stick, or forbid the dice the same corner twice.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 3</span><span class="b-no">3</span>
-        <span class="b-title">K-Means</span><span class="b-tag">Two starts, two truths</span><span class="b-rules"></span>
-        <img src="assets/kmeans-assign.png" alt="Sixty points, each marked with a plus, a box or a cross for its group"></span>
-      <div class="no">03 &middot; Playable</div>
-      <h3>K-Means Stepper</h3>
-      <div class="where">Machines that learn &middot; from AI Toys</div>
-      <p><b>Sixty points sorted into groups, a step at a time.</b> From start A it converges. From start B it converges too, and ten of the sixty points have changed sides. It is as sure of one answer as the other. Five sets of points, or place your own, and the centres too.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 4</span><span class="b-no">4</span>
-        <span class="b-title">Flock</span><span class="b-tag">Nobody leads</span><span class="b-rules"></span>
-        <img src="assets/flock.png" alt="Twelve birds flying past a post, and a white hawk"></span>
-      <div class="no">04 &middot; Playable</div>
-      <h3>Flock</h3>
-      <div class="where">Simple rules, lifelike results</div>
-      <p><b>Twelve birds, three rules each.</b> Each sees only its neighbours, and a flock forms that is written nowhere in the program. Turn one rule off and it becomes a swarm of midges. Steer the hawk into them, or put posts in their way and watch them part and close again.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 5</span><span class="b-no">5</span>
-        <span class="b-title">Decision tree</span><span class="b-tag">Ask a useless question</span><span class="b-rules"></span>
-        <img src="assets/tree-iced.png" alt="Plus signs and boxes in four quarters, parted by three dotted lines"></span>
-      <div class="no">05 &middot; Playable</div>
-      <h3>Decision tree</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>Two kinds of point, parted by yes or no questions.</b> Each question is a straight line, and fire asks the next. On the drinks pattern no one question helps, so the machine gives up at 16 of 32. Tell it to ask anyway and three lines get them all.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 6</span><span class="b-no">6</span>
-        <span class="b-title">Dividing line</span><span class="b-tag">Every mistake nudges it</span><span class="b-rules"></span>
-        <img src="assets/neuron-mid.png" alt="A slanted line between plus signs and boxes, half way to parting them"></span>
-      <div class="no">06 &middot; Playable</div>
-      <h3>Dividing line</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>One straight line between two kinds of point, and every mistake nudges it.</b> It does not run through the points, as a line of best fit does. It parts them. The same points as the Decision tree. The slant that cost the tree 17 questions takes this ten nudges. The drinks pattern the tree solved in three, this never learns. Try it by hand with TILT and SLIDE. This is a perceptron: one neuron of a network, by itself.</p>
-    </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 7</span><span class="b-no">7</span>
         <span class="b-title">Life</span><span class="b-tag">Nobody wrote this</span><span class="b-rules"></span>
         <img src="assets/life-soup.png" alt="Conway's Game of Life: a field of cells nine generations on"></span>
       <div class="no">07 &middot; Playable</div>
       <h3>Life</h3>
-      <div class="where">Simple rules, lifelike results</div>
+      <div class="where">Simple rules, big surprises</div>
       <p><b>One rule about a cell and its eight neighbours.</b> Conway's Game of Life on 6,144 cells, after <a href="https://retroverse-studios.github.io/b3s23/">B3/S23</a>. Seven seeds to start from: a glider, a gun that fires them, seven cells that die out at generation 130. Pause it and draw your own with the stick.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 8</span><span class="b-no">8</span>
-        <span class="b-title">Datasaurus</span><span class="b-tag">Same numbers, different animal</span><span class="b-rules"></span>
-        <img src="assets/datasaurus-dino.png" alt="A dinosaur drawn in dots over three lines of statistics"></span>
-      <div class="no">08 &middot; Playable</div>
-      <h3>Datasaurus</h3>
-      <div class="where">Data and doubt &middot; from AI Toys</div>
-      <p><b>Thirteen sets of points with the same mean, spread and correlation.</b> One is a dinosaur, one a star, one a bullseye. The console adds each set up from nothing, 142 points at a time, and gets the same five numbers every time.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 9</span><span class="b-no">9</span>
-        <span class="b-title">Best fit</span><span class="b-tag">Least squares, drawn</span><span class="b-rules"></span>
-        <img src="assets/bestfit-flat.png" alt="A level line through eighteen points, with a large square on each point it misses"></span>
-      <div class="no">09 &middot; Playable</div>
-      <h3>Best fit</h3>
-      <div class="where">Machines that learn &middot; from AI Toys</div>
-      <p><b>A line through the points, and a square on every point it misses.</b> The best line is the one whose squares add up to the least. The level line that looks sensible scores 2,014. Move the two ends with the stick until you reach the machine's 108, and then try to beat it.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 10</span><span class="b-no">10</span>
-        <span class="b-title">Mean vs median</span><span class="b-tag">Whose average?</span><span class="b-rules"></span>
-        <img src="assets/meanmedian-top.png" alt="Twenty small marks, a solid line among them and a dotted line beyond the last"></span>
-      <div class="no">10 &middot; Playable</div>
-      <h3>Mean vs median</h3>
-      <div class="where">Data and doubt &middot; from AI Toys</div>
-      <p><b>Twenty wages and the owner's.</b> Hold the stick and the owner's pay runs up to two million. The mean walks past every wage in the building, until only the owner is above it. The median does not move a dot.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 11</span><span class="b-no">11</span>
-        <span class="b-title">Nearly English</span><span class="b-tag">Counting and dice</span><span class="b-rules"></span>
-        <img src="assets/nearly-3.png" alt="Ten invented game titles, among them ELEVATORM and HARATE UNIVAL II"></span>
-      <div class="no">11 &middot; Playable</div>
-      <h3>Nearly English</h3>
-      <div class="where">Words</div>
-      <p><b>Shannon's experiment of 1948, on 671 Atari game titles.</b> Count which letter follows which, then let dice write. Looking back no letters gives soup. Looking back three gives ELEVATORM and COSMIC SWAR WORLD, and now and then a real title it was shown.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 12</span><span class="b-no">12</span>
-        <span class="b-title">Mandelbrot</span><span class="b-tag">Smarter, not faster</span><span class="b-rules"></span>
-        <img src="assets/mandel-fine.png" alt="The Mandelbrot set in green dots"></span>
-      <div class="no">12 &middot; Playable</div>
-      <h3>Mandelbrot</h3>
-      <div class="where">Search and shape</div>
-      <p><b>The Mandelbrot set, in whole numbers, on a 6507.</b> Plain, it takes 31,634 multiplies and a minute. Turn on two shortcuts and it draws the same picture, dot for dot, with 9,712 in 18 seconds. The console did not get any faster. Move the dot and tap fire to zoom in, seven times, to the smallest step its numbers have.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 13</span><span class="b-no">13</span>
-        <span class="b-title">Tiny GPT</span><span class="b-tag">The odds, then the dice</span><span class="b-rules"></span>
-        <img src="assets/gpt-room.png" alt="Invented Atari titles, one being typed, with bars under it and the odds of the next letter"></span>
-      <div class="no">13 &middot; Playable</div>
-      <h3>Tiny GPT</h3>
-      <div class="where">Words</div>
-      <p><b>The design of the big chat models, at 4,688 weights.</b> It reads the title so far, gives every next letter odds, and the dice choose: CHURL KAD, TOME ONTHE MELES. Bars show where it looked. At this size it does no better than counting letters, which is the point. <a href="https://github.com/retroverse-studios/hands-on-ai-lab/blob/main/notebooks/atari_titles_gpt.ipynb">The notebook that trains it.</a></p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 14</span><span class="b-no">14</span>
-        <span class="b-title">Every town</span><span class="b-tag">Too many to try</span><span class="b-rules"></span>
-        <img src="assets/route-done.png" alt="Twelve towns joined by a route with no roads crossing"></span>
-      <div class="no">14 &middot; Playable</div>
-      <h3>Every town</h3>
-      <div class="where">Search and shape</div>
-      <p><b>The travelling salesman.</b> Twelve towns have 20 million routes. The console takes the one the dice dealt, a star of crossing roads, and uncrosses two roads at a time: 203 tries and it is done. Or let it cool, making the route worse now and then on purpose to get out of dead ends. Move a town and watch it untangle again.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 15</span><span class="b-no">15</span>
-        <span class="b-title">Matchboxes</span><span class="b-tag">A bead for every move</span><span class="b-rules"></span>
-        <img src="assets/hexapawn-think.png" alt="A three by three board of pawns, lines showing the console's possible moves, and a wall of small boxes holding beads"></span>
-      <div class="no">15 &middot; Playable</div>
-      <h3>Matchboxes</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>Martin Gardner's machine of 1962, made of matchboxes.</b> A box for every position in hexapawn, a bead for every move. It draws a bead and plays it; when it loses, that bead is thrown away. Play it yourself, or let it play the best player there is: it loses 12 games, then never again.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 16</span><span class="b-no">16</span>
-        <span class="b-title">Mouse in a maze</span><span class="b-tag">Told nothing, learns the way</span><span class="b-rules"></span>
-        <img src="assets/maze-learned.png" alt="A maze with a glowing path from the start to the cheese"></span>
-      <div class="no">16 &middot; Playable</div>
-      <h3>Mouse in a maze</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>Q-learning, on a 1977 console.</b> The mouse knows nothing and wanders 620 steps to the cheese. Every square glows by how good it has learned its moves are, and the glow spreads back from the cheese, run by run, until the mouse goes straight there in 16. Move the cheese and watch it look where it was, then relearn.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 17</span><span class="b-no">17</span>
-        <span class="b-title">Memory that repairs</span><span class="b-tag">It falls into place</span><span class="b-rules"></span>
-        <img src="assets/hopfield-mended.png" alt="A face of 8 by 8 squares, mended, with small pictures beside it"></span>
-      <div class="no">17 &middot; Playable</div>
-      <h3>Memory that repairs</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>A Hopfield network of 64 cells.</b> Teach it some pictures, show it one damaged, and the wrong cells turn back one at a time until it is whole. Harm it yourself and it mends again. Teach it more than about nine and pictures it was taught turn into blends of others.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 18</span><span class="b-no">18</span>
@@ -325,7 +190,7 @@ footer p { max-width: 48rem; }
         <img src="assets/ant-highway.png" alt="A ragged blob of dots with a diagonal striped highway running out of it"></span>
       <div class="no">18 &middot; Playable</div>
       <h3>Langton's ant</h3>
-      <div class="where">Simple rules, lifelike results</div>
+      <div class="where">Simple rules, big surprises</div>
       <p><b>One rule: right on an empty dot, left on a lit one, flip it, step.</b> For ten thousand steps the ant scribbles a mess. Then it starts building a highway and never stops. Flip a dot under it and see what changes.</p>
     </li>
     <li>
@@ -334,26 +199,108 @@ footer p { max-width: 48rem; }
         <img src="assets/oneline-90.png" alt="Rows of dots forming Sierpinski triangles under a strip of eight small rule patterns"></span>
       <div class="no">19 &middot; Playable</div>
       <h3>One-line worlds</h3>
-      <div class="where">Simple rules, lifelike results</div>
+      <div class="where">Simple rules, big surprises</div>
       <p><b>Each row made from the one above, by a rule of eight bits.</b> The rule is drawn at the top; flip any of its patterns. Rule 30 makes chaos from one cell, rule 90 Sierpinski's triangle, and rule 110, no bigger, can compute anything.</p>
     </li>
     <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 20</span><span class="b-no">20</span>
-        <span class="b-title">Threshold dial</span><span class="b-tag">96.5% and useless</span><span class="b-rules"></span>
-        <img src="assets/threshold-64.png" alt="A histogram of scores with a dotted threshold line and pins for faulty units"></span>
-      <div class="no">20 &middot; Playable</div>
-      <h3>Threshold dial</h3>
-      <div class="where">Data and doubt</div>
-      <p><b>From AI Toys, with its data.</b> A fault detector at its best headline, 96.5% right, ships 29 of the 50 faults, and one that flags nothing scores 95.0%. Turn the dial; the console counts every threshold and finds the cheapest itself.</p>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 4</span><span class="b-no">4</span>
+        <span class="b-title">Flock</span><span class="b-tag">Nobody leads</span><span class="b-rules"></span>
+        <img src="assets/flock.png" alt="Twelve birds flying past a post, and a white hawk"></span>
+      <div class="no">04 &middot; Playable</div>
+      <h3>Flock</h3>
+      <div class="where">Simple rules, big surprises</div>
+      <p><b>Twelve birds, three rules each.</b> Each sees only its neighbours, and a flock forms that is written nowhere in the program. Turn one rule off and it becomes a swarm of midges. Steer the hawk into them, or put posts in their way and watch them part and close again.</p>
     </li>
     <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 21</span><span class="b-no">21</span>
-        <span class="b-title">Twelve steps</span><span class="b-tag">95% is not enough</span><span class="b-rules"></span>
-        <img src="assets/steps-four.png" alt="Twelve boxes in a row with four flags and brackets above a square of a hundred solid beads"></span>
-      <div class="no">21 &middot; Playable</div>
-      <h3>Twelve steps</h3>
-      <div class="where">Chance and belief</div>
-      <p><b>From AI Toys' Drift Compounds, with its runs.</b> A job of twelve steps, each right 95% of the time: of 100 runs, 54 come out right and 46 come out wrong, finished and tidy. One review at the end catches 10 more. Four spread through the job catch every one.</p>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 32</span><span class="b-no">32</span>
+        <span class="b-title">Wires and brains</span><span class="b-tag">One rule carries signals</span><span class="b-rules"></span>
+        <img src="assets/wires-diodes.png" alt="A clock loop feeding a wire that splits into two diodes, electrons passing only the top one"></span>
+      <div class="no">32 &middot; Playable</div>
+      <h3>Wires and brains</h3>
+      <div class="where">Simple rules, big surprises</div>
+      <p><b>Wireworld and Brian&#x27;s Brain.</b> Electrons run along wire, and a small knot of wire lets them through one way only. Draw wire with the stick. Then a soup of Brian&#x27;s Brain that never settles.</p>
+    </li>
+  </ul>
+
+  <h3 class="isle">How a machine learns <small>7 rooms</small></h3>
+  <p class="isle-note">Machines that change themselves from examples.</p>
+  <ul class="shelf">
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 6</span><span class="b-no">6</span>
+        <span class="b-title">Dividing line</span><span class="b-tag">Every mistake nudges it</span><span class="b-rules"></span>
+        <img src="assets/neuron-mid.png" alt="A slanted line between plus signs and boxes, half way to parting them"></span>
+      <div class="no">06 &middot; Playable</div>
+      <h3>Dividing line</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>One straight line between two kinds of point, and every mistake nudges it.</b> It does not run through the points, as a line of best fit does. It parts them. The same points as the Decision tree. The slant that cost the tree 17 questions takes this ten nudges. The drinks pattern the tree solved in three, this never learns. Try it by hand with TILT and SLIDE. This is a perceptron: one neuron of a network, by itself.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
+        <span class="b-title">Iced or hot</span><span class="b-tag">One neuron is not enough</span><span class="b-rules"></span>
+        <img src="assets/one-neuron.png" alt="One neuron stuck at three right out of four"></span>
+      <div class="no">01 &middot; Playable</div>
+      <h3>Iced or hot</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>A neural network learns which drinks you enjoy.</b> One neuron settles on "anything hot is good" and never gets past three out of four. Give it a hidden layer and it learns all four in under half a minute.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 23</span><span class="b-no">23</span>
+        <span class="b-title">Ball on a slope</span><span class="b-tag">It only feels the slope</span><span class="b-rules"></span>
+        <img src="assets/slope-deep.png" alt="An error curve with two valleys, a ball settled in the deep one, and footprints under it"></span>
+      <div class="no">23 &middot; Playable</div>
+      <h3>Ball on a slope</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>From AI Toys' Gradient Descent, with its curve.</b> Training steps downhill by the slope under its feet. Dropped at 8.8 the ball settles in the shallow valley, content; dropped at 1.0, in the deep one at less than half the error. Too big a step and it flies off the edge. The console works out the curve, the slope and every step.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 5</span><span class="b-no">5</span>
+        <span class="b-title">Decision tree</span><span class="b-tag">Ask a useless question</span><span class="b-rules"></span>
+        <img src="assets/tree-iced.png" alt="Plus signs and boxes in four quarters, parted by three dotted lines"></span>
+      <div class="no">05 &middot; Playable</div>
+      <h3>Decision tree</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>Two kinds of point, parted by yes or no questions.</b> Each question is a straight line, and fire asks the next. On the drinks pattern no one question helps, so the machine gives up at 16 of 32. Tell it to ask anyway and three lines get them all.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 17</span><span class="b-no">17</span>
+        <span class="b-title">Memory that repairs</span><span class="b-tag">It falls into place</span><span class="b-rules"></span>
+        <img src="assets/hopfield-mended.png" alt="A face of 8 by 8 squares, mended, with small pictures beside it"></span>
+      <div class="no">17 &middot; Playable</div>
+      <h3>Memory that repairs</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>A Hopfield network of 64 cells.</b> Teach it some pictures, show it one damaged, and the wrong cells turn back one at a time until it is whole. Harm it yourself and it mends again. Teach it more than about nine and pictures it was taught turn into blends of others.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 25</span><span class="b-no">25</span>
+        <span class="b-title">Biased coin</span><span class="b-tag">Same tosses, two beliefs</span><span class="b-rules"></span>
+        <img src="assets/coin-10.png" alt="Two curves of belief about a coin's bias, a wide one peaking at 0.67 and a narrow one at 0.53, after 7 heads in 10 tosses"></span>
+      <div class="no">25 &middot; Playable</div>
+      <h3>Biased coin</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>Bayes' rule, as two curves.</b> OPEN starts with no idea about the coin; SURE starts sure it is fair. They watch the same tosses. After 7 heads in 10 they still disagree, 0.67 against 0.53; after 200 tosses both are thin spikes near the coin's real 0.70. The console works out every curve.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 33</span><span class="b-no">33</span>
+        <span class="b-title">The drink mixer</span><span class="b-tag">It learns your taste</span><span class="b-rules"></span>
+        <img src="assets/drinks-learning.png" alt="Sixteen glasses labelled with their ingredients, the ones it thinks you like filled"></span>
+      <div class="no">33 &middot; Playable</div>
+      <h3>The drink mixer</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>One neuron, four weights and a bias.</b> It offers a drink and guesses if you will like it; you say yes or no. Sixteen glasses show its idea of your taste. Like ice or lemon but not both, and it never learns it.</p>
+    </li>
+  </ul>
+
+  <h3 class="isle">Words <small>7 rooms</small></h3>
+  <p class="isle-note">Machines that write and read, and how much they understand of it.</p>
+  <ul class="shelf">
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 11</span><span class="b-no">11</span>
+        <span class="b-title">Nearly English</span><span class="b-tag">Counting and dice</span><span class="b-rules"></span>
+        <img src="assets/nearly-3.png" alt="Ten invented game titles, among them ELEVATORM and HARATE UNIVAL II"></span>
+      <div class="no">11 &middot; Playable</div>
+      <h3>Nearly English</h3>
+      <div class="where">Words</div>
+      <p><b>Shannon's experiment of 1948, on 671 Atari game titles.</b> Count which letter follows which, then let dice write. Looking back no letters gives soup. Looking back three gives ELEVATORM and COSMIC SWAR WORLD, and now and then a real title it was shown.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 22</span><span class="b-no">22</span>
@@ -365,31 +312,22 @@ footer p { max-width: 48rem; }
       <p><b>From AI Toys' Next Token, with its tables and dice.</b> A language model gives odds for the next word and rolls. The capital of Australia is Canberra; ask again and it is Sydney, which sat at 24% all along. Turn up the heat and the bars flatten. The console works out every share and every roll.</p>
     </li>
     <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 23</span><span class="b-no">23</span>
-        <span class="b-title">Ball on a slope</span><span class="b-tag">It only feels the slope</span><span class="b-rules"></span>
-        <img src="assets/slope-deep.png" alt="An error curve with two valleys, a ball settled in the deep one, and footprints under it"></span>
-      <div class="no">23 &middot; Playable</div>
-      <h3>Ball on a slope</h3>
-      <div class="where">Machines that learn</div>
-      <p><b>From AI Toys' Gradient Descent, with its curve.</b> Training steps downhill by the slope under its feet. Dropped at 8.8 the ball settles in the shallow valley, content; dropped at 1.0, in the deep one at less than half the error. Too big a step and it flies off the edge. The console works out the curve, the slope and every step.</p>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 13</span><span class="b-no">13</span>
+        <span class="b-title">Tiny GPT</span><span class="b-tag">The odds, then the dice</span><span class="b-rules"></span>
+        <img src="assets/gpt-room.png" alt="Invented Atari titles, one being typed, with bars under it and the odds of the next letter"></span>
+      <div class="no">13 &middot; Playable</div>
+      <h3>Tiny GPT</h3>
+      <div class="where">Words</div>
+      <p><b>The design of the big chat models, at 4,688 weights.</b> It reads the title so far, gives every next letter odds, and the dice choose: CHURL KAD, TOME ONTHE MELES. Bars show where it looked. At this size it does no better than counting letters, which is the point. <a href="https://github.com/retroverse-studios/hands-on-ai-lab/blob/main/notebooks/atari_titles_gpt.ipynb">The notebook that trains it.</a></p>
     </li>
     <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 24</span><span class="b-no">24</span>
-        <span class="b-title">Rigged exam</span><span class="b-tag">It marks its own homework</span><span class="b-rules"></span>
-        <img src="assets/exam-1.png" alt="A dotted map of two kinds of point, with islands round stray points, and the scores TRAIN 100.0% TEST 73.3%"></span>
-      <div class="no">24 &middot; Playable</div>
-      <h3>Rigged exam</h3>
-      <div class="where">Numbers that fool you</div>
-      <p><b>From AI Toys' Overfit, with its points.</b> Nearest neighbours: each spot takes the kind of its k nearest points. At k = 1 it is 100% right on the points it learnt from, with islands round every stray one, and 73.3% right on fresh points, against 91.7% at k = 9. The console finds every neighbour itself.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 25</span><span class="b-no">25</span>
-        <span class="b-title">Biased coin</span><span class="b-tag">Same tosses, two beliefs</span><span class="b-rules"></span>
-        <img src="assets/coin-10.png" alt="Two curves of belief about a coin's bias, a wide one peaking at 0.67 and a narrow one at 0.53, after 7 heads in 10 tosses"></span>
-      <div class="no">25 &middot; Playable</div>
-      <h3>Biased coin</h3>
-      <div class="where">How a machine learns</div>
-      <p><b>Bayes' rule, as two curves.</b> OPEN starts with no idea about the coin; SURE starts sure it is fair. They watch the same tosses. After 7 heads in 10 they still disagree, 0.67 against 0.53; after 200 tosses both are thin spikes near the coin's real 0.70. The console works out every curve.</p>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 21</span><span class="b-no">21</span>
+        <span class="b-title">Twelve steps</span><span class="b-tag">95% is not enough</span><span class="b-rules"></span>
+        <img src="assets/steps-four.png" alt="Twelve boxes in a row with four flags and brackets above a square of a hundred solid beads"></span>
+      <div class="no">21 &middot; Playable</div>
+      <h3>Twelve steps</h3>
+      <div class="where">Words</div>
+      <p><b>From AI Toys' Drift Compounds, with its runs.</b> A job of twelve steps, each right 95% of the time: of 100 runs, 54 come out right and 46 come out wrong, finished and tidy. One review at the end catches 10 more. Four spread through the job catch every one.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 26</span><span class="b-no">26</span>
@@ -410,6 +348,56 @@ footer p { max-width: 48rem; }
       <p><b>How a language model's tokens are made.</b> Six Atari titles start as letters. Each push counts every pair of neighbours and glues the commonest into one piece: E+R, S+P, and at the seventh push SPACE is one piece. Then IDER, which SPIDER and RAIDERS share and no dictionary has. The console counts every pair.</p>
     </li>
     <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 34</span><span class="b-no">34</span>
+        <span class="b-title">ELIZA</span><span class="b-tag">It answers, and understands nothing</span><span class="b-rules"></span>
+        <img src="assets/eliza.png" alt="I AM A BANANA, HOW LONG HAVE YOU BEEN A BANANA?"></span>
+      <div class="no">34 &middot; Playable</div>
+      <h3>ELIZA</h3>
+      <div class="where">Words</div>
+      <p><b>Weizenbaum&#x27;s therapist of 1966.</b> Build a sentence from two lists and it answers with your own words turned round. Tell it you are a banana and it asks how long you have been one.</p>
+    </li>
+  </ul>
+
+  <h3 class="isle">Learning by trying <small>7 rooms</small></h3>
+  <p class="isle-note">Machines that find answers by search, by reward and by being told.</p>
+  <ul class="shelf">
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 15</span><span class="b-no">15</span>
+        <span class="b-title">Matchboxes</span><span class="b-tag">A bead for every move</span><span class="b-rules"></span>
+        <img src="assets/hexapawn-think.png" alt="A three by three board of pawns, lines showing the console's possible moves, and a wall of small boxes holding beads"></span>
+      <div class="no">15 &middot; Playable</div>
+      <h3>Matchboxes</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>Martin Gardner's machine of 1962, made of matchboxes.</b> A box for every position in hexapawn, a bead for every move. It draws a bead and plays it; when it loses, that bead is thrown away. Play it yourself, or let it play the best player there is: it loses 12 games, then never again.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 16</span><span class="b-no">16</span>
+        <span class="b-title">Mouse in a maze</span><span class="b-tag">Told nothing, learns the way</span><span class="b-rules"></span>
+        <img src="assets/maze-learned.png" alt="A maze with a glowing path from the start to the cheese"></span>
+      <div class="no">16 &middot; Playable</div>
+      <h3>Mouse in a maze</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>Q-learning, on a 1977 console.</b> The mouse knows nothing and wanders 620 steps to the cheese. Every square glows by how good it has learned its moves are, and the glow spreads back from the cheese, run by run, until the mouse goes straight there in 16. Move the cheese and watch it look where it was, then relearn.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 14</span><span class="b-no">14</span>
+        <span class="b-title">Every town</span><span class="b-tag">Too many to try</span><span class="b-rules"></span>
+        <img src="assets/route-done.png" alt="Twelve towns joined by a route with no roads crossing"></span>
+      <div class="no">14 &middot; Playable</div>
+      <h3>Every town</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>The travelling salesman.</b> Twelve towns have 20 million routes. The console takes the one the dice dealt, a star of crossing roads, and uncrosses two roads at a time: 203 tries and it is done. Or let it cool, making the route worse now and then on purpose to get out of dead ends. Move a town and watch it untangle again.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 12</span><span class="b-no">12</span>
+        <span class="b-title">Mandelbrot</span><span class="b-tag">Smarter, not faster</span><span class="b-rules"></span>
+        <img src="assets/mandel-fine.png" alt="The Mandelbrot set in green dots"></span>
+      <div class="no">12 &middot; Playable</div>
+      <h3>Mandelbrot</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>The Mandelbrot set, in whole numbers, on a 6507.</b> Plain, it takes 31,634 multiplies and a minute. Turn on two shortcuts and it draws the same picture, dot for dot, with 9,712 in 18 seconds. The console did not get any faster. Move the dot and tap fire to zoom in, seven times, to the smallest step its numbers have.</p>
+    </li>
+    <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 28</span><span class="b-no">28</span>
         <span class="b-title">Breeding</span><span class="b-tag">You are the selection</span><span class="b-rules"></span>
         <img src="assets/breeding-14.png" alt="Nine branching creatures in a 3 by 3 grid, the parent marked in the middle, with its nine genes underneath"></span>
@@ -417,6 +405,97 @@ footer p { max-width: 48rem; }
       <h3>Breeding</h3>
       <div class="where">Learning by trying</div>
       <p><b>Richard Dawkins' biomorphs.</b> Nine numbers draw a creature. Its eight children each have one number changed by one; pick the one you like and it has eight of its own. A dozen picks from a tiny Y there is a many-legged thing on the screen that nobody drew. The console draws every line.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 35</span><span class="b-no">35</span>
+        <span class="b-title">Twenty questions</span><span class="b-tag">Learning by being told</span><span class="b-rules"></span>
+        <img src="assets/animals-giveup.png" alt="I GIVE UP. WHAT WAS IT? and a list of animals to choose from"></span>
+      <div class="no">35 &middot; Playable</div>
+      <h3>Twenty questions</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>The Animal game.</b> It starts knowing only the cat and asks its way down a tree of questions. Each time it guesses wrong you teach it your animal and a question, and the tree grows.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 36</span><span class="b-no">36</span>
+        <span class="b-title">Real or fake</span><span class="b-tag">A judge against a writer</span><span class="b-rules"></span>
+        <img src="assets/fake-answered.png" alt="A title, your answer, the judge&#x27;s, and IT WAS A REAL GAME."></span>
+      <div class="no">36 &middot; Playable</div>
+      <h3>Real or fake</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>A real Atari title, or one Tiny GPT made up?</b> You say, then a judge that knows only which pairs of letters are common. KWIBBLE was sold; STAR PHACK was not. The judge gets about two in three.</p>
+    </li>
+  </ul>
+
+  <h3 class="isle">Numbers that fool you <small>6 rooms</small></h3>
+  <p class="isle-note">Figures that are true and still mislead.</p>
+  <ul class="shelf">
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 8</span><span class="b-no">8</span>
+        <span class="b-title">Datasaurus</span><span class="b-tag">Same numbers, different animal</span><span class="b-rules"></span>
+        <img src="assets/datasaurus-dino.png" alt="A dinosaur drawn in dots over three lines of statistics"></span>
+      <div class="no">08 &middot; Playable</div>
+      <h3>Datasaurus</h3>
+      <div class="where">Numbers that fool you &middot; from AI Toys</div>
+      <p><b>Thirteen sets of points with the same mean, spread and correlation.</b> One is a dinosaur, one a star, one a bullseye. The console adds each set up from nothing, 142 points at a time, and gets the same five numbers every time.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 10</span><span class="b-no">10</span>
+        <span class="b-title">Mean vs median</span><span class="b-tag">Whose average?</span><span class="b-rules"></span>
+        <img src="assets/meanmedian-top.png" alt="Twenty small marks, a solid line among them and a dotted line beyond the last"></span>
+      <div class="no">10 &middot; Playable</div>
+      <h3>Mean vs median</h3>
+      <div class="where">Numbers that fool you &middot; from AI Toys</div>
+      <p><b>Twenty wages and the owner's.</b> Hold the stick and the owner's pay runs up to two million. The mean walks past every wage in the building, until only the owner is above it. The median does not move a dot.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 9</span><span class="b-no">9</span>
+        <span class="b-title">Best fit</span><span class="b-tag">Least squares, drawn</span><span class="b-rules"></span>
+        <img src="assets/bestfit-flat.png" alt="A level line through eighteen points, with a large square on each point it misses"></span>
+      <div class="no">09 &middot; Playable</div>
+      <h3>Best fit</h3>
+      <div class="where">Numbers that fool you &middot; from AI Toys</div>
+      <p><b>A line through the points, and a square on every point it misses.</b> The best line is the one whose squares add up to the least. The level line that looks sensible scores 2,014. Move the two ends with the stick until you reach the machine's 108, and then try to beat it.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 3</span><span class="b-no">3</span>
+        <span class="b-title">K-Means</span><span class="b-tag">Two starts, two truths</span><span class="b-rules"></span>
+        <img src="assets/kmeans-assign.png" alt="Sixty points, each marked with a plus, a box or a cross for its group"></span>
+      <div class="no">03 &middot; Playable</div>
+      <h3>K-Means Stepper</h3>
+      <div class="where">Numbers that fool you &middot; from AI Toys</div>
+      <p><b>Sixty points sorted into groups, a step at a time.</b> From start A it converges. From start B it converges too, and ten of the sixty points have changed sides. It is as sure of one answer as the other. Five sets of points, or place your own, and the centres too.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 20</span><span class="b-no">20</span>
+        <span class="b-title">Threshold dial</span><span class="b-tag">96.5% and useless</span><span class="b-rules"></span>
+        <img src="assets/threshold-64.png" alt="A histogram of scores with a dotted threshold line and pins for faulty units"></span>
+      <div class="no">20 &middot; Playable</div>
+      <h3>Threshold dial</h3>
+      <div class="where">Numbers that fool you</div>
+      <p><b>From AI Toys, with its data.</b> A fault detector at its best headline, 96.5% right, ships 29 of the 50 faults, and one that flags nothing scores 95.0%. Turn the dial; the console counts every threshold and finds the cheapest itself.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 24</span><span class="b-no">24</span>
+        <span class="b-title">Rigged exam</span><span class="b-tag">It marks its own homework</span><span class="b-rules"></span>
+        <img src="assets/exam-1.png" alt="A dotted map of two kinds of point, with islands round stray points, and the scores TRAIN 100.0% TEST 73.3%"></span>
+      <div class="no">24 &middot; Playable</div>
+      <h3>Rigged exam</h3>
+      <div class="where">Numbers that fool you</div>
+      <p><b>From AI Toys' Overfit, with its points.</b> Nearest neighbours: each spot takes the kind of its k nearest points. At k = 1 it is 100% right on the points it learnt from, with islands round every stray one, and 73.3% right on fresh points, against 91.7% at k = 9. The console finds every neighbour itself.</p>
+    </li>
+  </ul>
+
+  <h3 class="isle">Chance makes shapes <small>4 rooms</small></h3>
+  <p class="isle-note">Dice, and the patterns that come out of them anyway.</p>
+  <ul class="shelf">
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 2</span><span class="b-no">2</span>
+        <span class="b-title">Chaos game</span><span class="b-tag">Order from dice</span><span class="b-rules"></span>
+        <img src="assets/chaos-five.png" alt="A pentagon made of pentagons, in dots"></span>
+      <div class="no">02 &middot; Playable</div>
+      <h3>Chaos game</h3>
+      <div class="where">Chance makes shapes</div>
+      <p><b>A dot jumps half way to a corner picked by dice.</b> Nothing in the rule mentions a shape, and a triangle of triangles appears. Move a corner with the stick, or forbid the dice the same corner twice.</p>
     </li>
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 29</span><span class="b-no">29</span>
@@ -444,51 +523,6 @@ footer p { max-width: 48rem; }
       <h3>Random walkers</h3>
       <div class="where">Chance makes shapes</div>
       <p><b>Sixteen walkers, a dot a step any way at random.</b> At 16, 64 and 256 steps they are about 4, 8 and 15 dots out, beside the square roots 4, 8 and 16.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 32</span><span class="b-no">32</span>
-        <span class="b-title">Wires and brains</span><span class="b-tag">One rule carries signals</span><span class="b-rules"></span>
-        <img src="assets/wires-diodes.png" alt="A clock loop feeding a wire that splits into two diodes, electrons passing only the top one"></span>
-      <div class="no">32 &middot; Playable</div>
-      <h3>Wires and brains</h3>
-      <div class="where">Simple rules surprise</div>
-      <p><b>Wireworld and Brian&#x27;s Brain.</b> Electrons run along wire, and a small knot of wire lets them through one way only. Draw wire with the stick. Then a soup of Brian&#x27;s Brain that never settles.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 33</span><span class="b-no">33</span>
-        <span class="b-title">The drink mixer</span><span class="b-tag">It learns your taste</span><span class="b-rules"></span>
-        <img src="assets/drinks-learning.png" alt="Sixteen glasses labelled with their ingredients, the ones it thinks you like filled"></span>
-      <div class="no">33 &middot; Playable</div>
-      <h3>The drink mixer</h3>
-      <div class="where">How a machine learns</div>
-      <p><b>One neuron, four weights and a bias.</b> It offers a drink and guesses if you will like it; you say yes or no. Sixteen glasses show its idea of your taste. Like ice or lemon but not both, and it never learns it.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 34</span><span class="b-no">34</span>
-        <span class="b-title">ELIZA</span><span class="b-tag">It answers, and understands nothing</span><span class="b-rules"></span>
-        <img src="assets/eliza.png" alt="I AM A BANANA, HOW LONG HAVE YOU BEEN A BANANA?"></span>
-      <div class="no">34 &middot; Playable</div>
-      <h3>ELIZA</h3>
-      <div class="where">Words</div>
-      <p><b>Weizenbaum&#x27;s therapist of 1966.</b> Build a sentence from two lists and it answers with your own words turned round. Tell it you are a banana and it asks how long you have been one.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 35</span><span class="b-no">35</span>
-        <span class="b-title">Twenty questions</span><span class="b-tag">Learning by being told</span><span class="b-rules"></span>
-        <img src="assets/animals-giveup.png" alt="I GIVE UP. WHAT WAS IT? and a list of animals to choose from"></span>
-      <div class="no">35 &middot; Playable</div>
-      <h3>Twenty questions</h3>
-      <div class="where">Learning by trying</div>
-      <p><b>The Animal game.</b> It starts knowing only the cat and asks its way down a tree of questions. Each time it guesses wrong you teach it your animal and a question, and the tree grows.</p>
-    </li>
-    <li>
-      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 36</span><span class="b-no">36</span>
-        <span class="b-title">Real or fake</span><span class="b-tag">A judge against a writer</span><span class="b-rules"></span>
-        <img src="assets/fake-answered.png" alt="A title, your answer, the judge&#x27;s, and IT WAS A REAL GAME."></span>
-      <div class="no">36 &middot; Playable</div>
-      <h3>Real or fake</h3>
-      <div class="where">Learning by trying</div>
-      <p><b>A real Atari title, or one Tiny GPT made up?</b> You say, then a judge that knows only which pairs of letters are common. KWIBBLE was sold; STAR PHACK was not. The judge gets about two in three.</p>
     </li>
   </ul>
 
