@@ -37,6 +37,7 @@ import hopfield_model  # noqa: E402
 import threshold_model  # noqa: E402
 import drift_model   # noqa: E402
 import nextword_model  # noqa: E402
+import slope_model   # noqa: E402
 
 
 def main(out):
@@ -230,11 +231,32 @@ def main(out):
             for j in range(0, 200, 20):
                 f.write("        .byte " + ",".join(map(str, v[j:j + 20])) + "\n")
     nextword(out)
+    slope(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
         f.write("StartLo .byte " + ",".join(f"${s & 0xFF:02X}" for s in seeds) + "\n")
         f.write("StartHi .byte " + ",".join(f"${s >> 8:02X}" for s in seeds) + "\n")
+
+
+def slope(out):
+    """Ball on a slope: each piece's start, its R, the error's a0-a3 and the
+    slope's e1-e3, and K for each step size, from sims/slope_model.py."""
+    m = slope_model
+
+    def words(name, v):
+        lo = ",".join(f"${x & 0xFF:02X}" for x in v)
+        hi = ",".join(f"${(x >> 8) & 0xFF:02X}" for x in v)
+        return f"{name}Lo .byte {lo}\n{name}Hi .byte {hi}\n"
+    with open(os.path.join(out, "slope_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/slope_model.py. Do not edit.\n")
+        f.write(words("BsX", m.XB))
+        f.write(words("BsR", [p[2] for p in m.PIECES]))
+        for k in range(4):
+            f.write(words(f"BsA{k}", [p[0][k] for p in m.PIECES]))
+        for k in range(3):
+            f.write(words(f"BsE{k + 1}", [p[1][k] for p in m.PIECES]))
+        f.write(words("BsK", m.KS))
 
 
 def nextword(out):

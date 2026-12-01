@@ -4,7 +4,7 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.5.** The framework and twenty-two rooms, each checked against a Python model of itself:
+**Status, 2026-11-29: early build 0.5.** The framework and twenty-three rooms, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -28,8 +28,9 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 - **Threshold dial.** From the AI Toys toy, with its data: the threshold with the best headline, 96.5% right, ships 29 of 50 faults, and flagging nothing scores 95.0%. The console counts every threshold itself.
 - **Twelve steps.** From the AI Toys toy Drift Compounds, with its runs: a job of twelve steps, each right 95% of the time, comes out right only 54 times in 100, and the 46 wrong ones finish as tidily as the rest. A review at the end catches 10 more; four spread through the job catch them all.
 - **Next word.** From the AI Toys toy Next Token, with its tables and dice: a language model's odds for the next word, and a roll. The capital of Australia is Canberra; the same prompt again, Sydney, which sat at 24% all along. HEAT flattens or sharpens the odds, and the console works out every share and every roll itself.
+- **Ball on a slope.** From the AI Toys toy Gradient Descent, with its curve: a ball steps downhill by the slope under it. Dropped at 8.8 it settles in the shallow valley; dropped at 1.0, in the deep one, at less than half the error. Too big a step throws it off the edge or keeps it bouncing. The console works out the curve, the slope and every step itself.
 
-About 13 more rooms are planned (`docs/03-lab-plan.md`).
+About 12 more rooms are planned (`docs/03-lab-plan.md`).
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -49,6 +50,7 @@ About 13 more rooms are planned (`docs/03-lab-plan.md`).
 ![Threshold dial at 64](assets/threshold-64.png) ![Threshold dial at 42](assets/threshold-42.png)
 ![Twelve steps: no reviews](assets/steps-none.png) ![Twelve steps: four reviews](assets/steps-four.png)
 ![Next word: Canberra](assets/nextword-canberra.png) ![Next word: Sydney](assets/nextword-sydney.png)
+![Ball on a slope: the shallow valley](assets/slope-shallow.png) ![Ball on a slope: the deep valley](assets/slope-deep.png)
 
 ## What is checked
 
@@ -76,6 +78,7 @@ About 13 more rooms are planned (`docs/03-lab-plan.md`).
 - **Threshold dial.** Its counts at all 101 thresholds, the presets it works out and every number and dot it shows equal `sims/threshold_model.py`'s, which reproduces the toy's 96.5%, 95.0%, $2,105 and $11,630 (`tests/test_threshold.py`).
 - **Twelve steps.** At each reliability and set of reviews tried, the runs right, both lines of text and every dot (boxes, flags, brackets, solid and hollow beads) equal `sims/drift_model.py`'s, which reproduces the toy's 54, 64, 65, 90 and 100 (`tests/test_steps.py`).
 - **Next word.** At every push the sentence, the chart (labels, percents, the mark and every dot of the bars) and both lines equal `sims/nextword_model.py`'s, rolled with the toy's dice, at every HEAT and on every prompt; the capital of Australia comes out Canberra, then Sydney, as in the toy (`tests/test_nextword.py`).
+- **Ball on a slope.** At every push every dot of the curve, the ball and the footprints, every line of text and where the ball is equal `sims/slope_model.py`'s, which reproduces the toy's five runs with their step counts: 14, 7, 1, 200 and 113 (`tests/test_slope.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.

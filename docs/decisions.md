@@ -396,6 +396,10 @@ The kit (37875e4) lets a cartridge keep its table of rooms in a slice of its own
 
 **Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. Next Token's five prompts, tables and seeded dice, so Canberra then Sydney comes up as in the toy. Temperature called HEAT, in four steps the console can work out exactly (0, 0.5, 1, 2) where the toy has a slider. The chart shows three words and the rest together, to leave four lines for the sentence. Chart labels are cut from the words' texts, so FIGURES. stands for the toy's "according to preliminary figures." `rooms/next-word.md`.
 
+## 51. Ball on a slope: the toy's curve, worked out by the console
+
+**Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. Gradient Descent's nine points and Catmull-Rom pieces, with the error and the slope worked out on the console as cubics in 16-bit fixed point, so the toy's five runs come out with its step counts. The learning rate is called step size on screen, in eight steps where the toy has a slider. The trail is footprints on a line under the curve, because a trail on the curve is lost in its dots. The room's text lives in Memory that repairs' text slice, read through `FarRd`, to keep the room to one slice. `rooms/ball-on-a-slope.md`.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.
