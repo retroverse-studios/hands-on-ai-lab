@@ -39,7 +39,7 @@ Best fit is built (`best-fit.md`), and its document has a table setting the two 
 | Left, right | Choose a knob |
 | Up, down | Change it. Held on TILT or SLIDE, the line keeps moving |
 | Reset | The line as TILT and SLIDE have it, and nothing learned |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs: **SET** CLUMPS, SLOPE, ICED or NOISY. **TILT** 0 to 31, the line's direction, and it goes right round: 16 steps on is the same line with the sides swapped. **SLIDE** -16 to 16, the line moved across itself. **AUTO** no or yes.
 

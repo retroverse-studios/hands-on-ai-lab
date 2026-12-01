@@ -41,7 +41,7 @@ The toy's five runs, all reproduced with its step counts:
 | Left, right | The drop point, a tenth a push, faster when held; the ball dropped there |
 | Up, down | The step size: 0.05, 0.10, 0.25, 0.50, 1.00, 1.50, 2.00 or 2.50 |
 | Reset | Dropped at 8.8, step size 1.00 |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 The room takes a push only when it has finished drawing, a fraction of a second.
 

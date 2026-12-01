@@ -25,6 +25,20 @@ Sizes: `SLICES` × 2K. Use 16 or more: the kit's 6507 model takes anything over 
 
 The cartridge keeps its own copy of the kit, so its repository builds by itself. `kit/VERSION` says which kit it has. Never edit `kit/` in place: see "Changing the kit".
 
+## Designing a lab
+
+The rules every lab follows, from Hands-on AI Lab and Michael's AI Toys. They are about the player, not the code, so the kit cannot check them: check them in review.
+
+- **One idea a room.** Written as one sentence at the top of the room's spec: the thing it teaches.
+- **Playable in 90 seconds.** Fire from the help page and something happens at once.
+- **A "wait, what?" moment**, named in the spec: the push or two after which the player sees the idea for themselves.
+- **A spec for every room**, in `docs/rooms/`: the idea, the moment, the screen, the controls, the model, and what it must reproduce.
+- **A model and a test.** The room's rule in Python, in whole numbers, and a test that drives the room by joystick and matches it dot for dot ("Testing", below).
+- **Name a room for what the player sees.** "Ball on a slope", not "Gradient descent"; the term goes in its help page and its spec.
+- **Open on a map, not a list.** A lab opens on a map of its themes: a boat sails between islands, each island a theme holding four to seven rooms, and fire on an island lists its rooms on one screen. A list shows its top and its bottom, and the rooms in its middle go unfound. The map also tells the player what kind of thing a room is before they open it. With it: rooms already visited are marked, a whirlpool goes to one not yet seen, a harbour lists every room A to Z for a teacher, and a lighthouse holds the settings. The islands are the lab's own: decide them with Michael and record them in its decision log.
+
+Hands-on AI Lab is building the first map (its decision 52, `docs/rooms/the-map.md`). Once it works it comes into the kit, and this section will say how a cartridge gives it its islands. Until then the kit's menu (`kit_menu.inc`) is what a cartridge has.
+
 ## What the cartridge provides
 
 | File | What |
@@ -83,6 +97,8 @@ ROOMTAB_SLICE   = SL_MENU
 
 Then a room costs no fixed slice at all. The kit reads the table with that slice in the window, a few cycles more at a room's start, at each call of its work, and just before the picture. Anything of the cartridge's own that reads `RoomSlice` must put `ROOMTAB_SLICE` in the window first. `make -C example test-roomtab` builds the example this way and runs its test.
 
+**Leaving out what a cartridge does not use.** Two parts of the fixed slice are there for Hands-on AI Lab and may be of no use to another cartridge: the multiply (`MulSA`, `MulQS`, `MulSSigned`, about 160 bytes) and `DrawCell` with its table of shades (about 150). Define `KIT_NO_MULTIPLY` and the multiply is left out, and the cartridge needs no `SL_SQUARES` slice and no `squares.inc`. Define `KIT_NO_CELLS` and `DrawCell` and its table are left out. Without them the kit builds byte for byte as before. `make -C example test-lean` builds the example with both and runs its test. A cartridge that uses the multiply but never `MulSA`, the slow one, may define `KIT_NO_MULSA` and save its 43 bytes; `MulQS` does not need it.
+
 ## The controls
 
 Set by the kit each frame before the first call to a room's work:
@@ -101,12 +117,13 @@ The lab's convention, which a room is free to break when it has a reason: fire r
 
 ## The picture
 
-96 dots across and 80 down, one colour, from 1K of cartridge RAM. Each frame draws half the columns, so it flickers at 30 Hz, as B3/S23 does. Rows 0 to 63 are the picture; the two lines under it are text: the status line at row `ST_ROW` (64) and the knob line at `KN_ROW` (72).
+96 dots across and 80 down, one colour, from 1K of cartridge RAM. Each frame draws half the columns, so it flickers at 30 Hz, as B3/S23 does, unless the cartridge asks for scanlines (below). Rows 0 to 63 are the picture; the two lines under it are text: the status line at row `ST_ROW` (64) and the knob line at `KN_ROW` (72).
 
 | Routine | What |
 |---|---|
 | `Plot` | Light the dot at column X, row Y |
 | `Unplot` | Put it out |
+| `FlipDot` | Turn it over. A = what it was: 0 off, not 0 on, and Z set if it was off |
 | `ClearCol` | Clear rows 0 to 63 of column X (0 to 11, 8 dots each). 14 ticks |
 | `DrawCell` | Shade the 8 by 8 square at column X (0 to 11), row Y (0 to 7) to level A, 0 to 16 |
 | `SetCursor` | Put the cursor (white, 2 dots wide) at column A, row Y. Takes 3 scanlines |
@@ -139,6 +156,23 @@ The 6507 cannot multiply. The kit's multiply is `MulQS`: `mw` (signed 16-bit) ti
 The kit makes none, and leaves the six sound registers to the room: `AUDC0`, `AUDF0`, `AUDV0` and the same for channel 1. A room writes them from its work. A sound lasts until its volume is set to 0, so every sound needs a count of its own.
 
 The kit sets both volumes to 0 whenever a room starts, so a note cannot hang on into the menu when SELECT is pressed in the middle of one.
+
+## Scanlines, not flicker
+
+A cartridge that defines `KIT_SCANLINES` (in its main file, before the kit's includes, or `-DKIT_SCANLINES` to dasm) gets a picture that does not flicker. Each row of the picture is two scanlines; the top one shows the even 8-dot strips and the bottom one the odd strips, on every frame. Every dot is lit 60 times a second, and is one scanline tall with a dark line under it, which looks like a terminal's scanlines. Pairs of characters sit a scanline apart in turn: in a sharp emulator the text has a slight wave, on a television it hardly shows. Phosphor Deep asked for it; nothing else changes, and without `KIT_SCANLINES` the kit builds byte for byte as before.
+
+How: the players sit in the even place on every frame. An ordinary `HMOVE` at the start of each bottom line moves them 8 dots right, and one at the very end of it (cycle 73) moves them 8 back, because an `HMOVE` that late moves every object 8 dots further left than its `HMxx` says. There is no `WSYNC` between a bottom line and the next top line. The kernel is 11 bytes smaller than the flicker one.
+
+What a cartridge with scanlines must know:
+
+- The bottom line starts with an `HMOVE`, so it has the 8-dot black comb at the left edge. The picture starts at dot 32, well clear of it.
+- The ball (the cursor) stays put: the kernel sets `HMBL` to 0 and `$80` around the two `HMOVE`s, and clears it after the picture.
+- The missiles move 8 dots left for every row the kit draws, because their `HMxx` are 0. Nothing in the kit uses them; a room's kernel that does must place them every frame.
+- A room's own kernel works as before (below), and must leave the players where it found them, in the even place.
+
+**Both, chosen while it runs.** A cartridge that defines `KIT_DISPLAY_SWITCH` instead gets both kernels and a kit variable, `flicker`: 0 (at power on) draws scanlines, anything else flicker, from the next frame. A settings page can offer the choice; flicker gives solid letters two scanlines tall, which some prefer on a television or with an emulator's phosphor blending. It costs the fixed slice about 160 bytes more than flicker alone, less when the scanline loop's page has to start fresh: the gap before it then holds `ColWLo`, `ColWHi` and `BitMask`, 32 bytes, if they fit. `make -C example test-display-switch` checks it.
+
+`make -C example test-scanlines` runs the example's test on a scanline build, then plays both builds in the checker and compares the screens dot for dot: one scanline frame against two flicker frames.
 
 ## A kernel of your own
 

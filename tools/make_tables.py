@@ -38,6 +38,7 @@ import threshold_model  # noqa: E402
 import drift_model   # noqa: E402
 import nextword_model  # noqa: E402
 import slope_model   # noqa: E402
+import map_model     # noqa: E402
 
 
 def main(out):
@@ -232,6 +233,7 @@ def main(out):
                 f.write("        .byte " + ",".join(map(str, v[j:j + 20])) + "\n")
     nextword(out)
     slope(out)
+    map_(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
@@ -257,6 +259,51 @@ def slope(out):
         for k in range(3):
             f.write(words(f"BsE{k + 1}", [p[1][k] for p in m.PIECES]))
         f.write(words("BsK", m.KS))
+
+
+def map_(out):
+    """The map: its picture for slice 0, and its tables and strings, from
+    sims/map_model.py."""
+    m = map_model
+    with open(os.path.join(out, "map_pic.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/map_model.py. Do not edit.\n")
+        f.write("; The map's picture: 64 rows of 12 bytes, the leftmost dot in bit 7.\n")
+        f.write("MapPic\n")
+        for y in range(m.H):
+            row = [sum(0x80 >> b for b in range(8) if (8 * c + b, y) in m.ART) for c in range(12)]
+            f.write("        .byte " + ",".join(f"${v:02X}" for v in row) + "\n")
+    strs = ([m.STATUS[m.SEA]] + [i[0] for i in m.ISLANDS] + [m.STATUS[m.HARBOUR], m.STATUS[m.WHIRLPOOL],
+            m.STATUS[m.LIGHTHOUSE], f"SEEN {'':2} OF {m.NROOMS} ROOMS", "FIRE: LAND   SEEN   OF",
+            m.KNOB[m.HARBOUR], m.KNOB[m.WHIRLPOOL], m.LIGHT_KNOB[0], m.LIGHT_KNOB[1], m.AZ_TITLE,
+            "SEEN   OF", "PAGE   OF", m.LIST_KNOB, ""])
+    lists = [i[4] for i in m.ISLANDS] + [m.AZ]
+    starts, flat = [0], []
+    for L in lists:
+        starts.append(len(flat))
+        flat += L
+    with open(os.path.join(out, "map_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/map_model.py. Do not edit.\n")
+        f.write(f"MAP_X0 = {m.START[0]}\nMAP_Y0 = {m.START[1]}\nNROOMS_MAP = {m.NROOMS}\n")
+        f.write(f"NBOXES = {len(m.BOXES)}\nPER_PAGE = {m.PER_PAGE}\n")
+        f.write("S_AZ = 15\nS_SEEN = 16\nS_PAGE = 17\nS_LISTKNOB = 18\nS_BLANK = 19\n")
+        f.write("; Each place's knob line, by where the boat is: the lighthouse's is 13 or 14.\n")
+        f.write("KnobS   .byte 9, 10, 10, 10, 10, 10, 11, 12, 13\n")
+        for name, k in (("RegX0", 0), ("RegY0", 1), ("RegX1", 2), ("RegY1", 3)):
+            f.write(f"{name}   .byte " + ",".join(str(b[k]) for b in m.BOXES) + "\n")
+        f.write("HutX    .byte 0," + ",".join(str(m.HUT[r][0]) for r in range(1, m.NROOMS + 1)) + "\n")
+        f.write("HutY    .byte 0," + ",".join(str(m.HUT[r][1]) for r in range(1, m.NROOMS + 1)) + "\n")
+        f.write("HullDX  .byte " + ",".join(f"${dx & 0xFF:02X}" for dx, _ in m.HULL) + "\n")
+        f.write("HullDY  .byte " + ",".join(f"${dy & 0xFF:02X}" for _, dy in m.HULL) + "\n")
+        f.write("; The lists: islands 1-5, then the harbour's, A to Z. Index 0 is unused.\n")
+        f.write("ListRooms .byte " + ",".join(str(r) for r in flat) + "\n")
+        f.write("ListStart .byte " + ",".join(str(v) for v in starts) + "\n")
+        f.write("ListLen .byte 0," + ",".join(str(len(L)) for L in lists) + "\n")
+        f.write("ListPages .byte 0," + ",".join(str((len(L) + m.PER_PAGE - 1) // m.PER_PAGE) for L in lists) + "\n")
+        f.write("MStrLo  .byte " + ",".join(f"<MStr{i}" for i in range(len(strs))) + "\n")
+        f.write("MStrHi  .byte " + ",".join(f">MStr{i}" for i in range(len(strs))) + "\n")
+        for i, t in enumerate(strs):
+            assert len(t) <= 24, t
+            f.write(f'MStr{i}   .byte "{t.ljust(24)}"\n')
 
 
 def nextword(out):

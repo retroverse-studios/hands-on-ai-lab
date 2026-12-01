@@ -113,12 +113,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(12):
-        lab.press("D")                      # the menu's thirteenth room
-    lab.press(fire=True)
+    lab.enter(13)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 13 and lab.z("GROOM") == 0, "the menu's thirteenth room opens Tiny GPT's help page"))
+    r.results.append((lab.z("room") == 13 and lab.z("GROOM") == 0, "the harbour's list opens Tiny GPT's help page"))
     r.results.append((r.text(0) == "        TINY GPT        " and r.text(72) == "FIRE TO START           ",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(72).strip()))
     r.press(fire=True)

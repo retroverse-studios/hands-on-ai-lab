@@ -400,6 +400,34 @@ The kit (37875e4) lets a cartridge keep its table of rooms in a slice of its own
 
 **Status:** Proposed, 2026-11-30, in the "as many rooms as possible" run. Gradient Descent's nine points and Catmull-Rom pieces, with the error and the slope worked out on the console as cubics in 16-bit fixed point, so the toy's five runs come out with its step counts. The learning rate is called step size on screen, in eight steps where the toy has a slider. The trail is footprints on a line under the curve, because a trail on the curve is lost in its dots. The room's text lives in Memory that repairs' text slice, read through `FarRd`, to keep the room to one slice. `rooms/ball-on-a-slope.md`.
 
+## 52. The cartridge opens on a map of five islands
+
+**Status:** Accepted, 2026-12-01. Michael: "A fixed list means the ones at the top, and perhaps the bottom if they scroll backwards, get discovered most. So it is hard to discover things in the middle or back of the menu." He asked whether to "break the AI stuff into themes to explore, like a map: move a dot on the map to a region, click fire and get a menu of AI stuff in the region, so it feels like we are an explorer, not just scrolling a list." On the five islands: "the five islands sound right". On the opening screen: "Yes, let the map replace the opening screen", with "a simple settings option for flicker or line".
+
+- **The map replaces the menu as room 0.** The player sails a boat. Each island holds the rooms of one theme, and fire on an island lands there and lists its rooms on one screen, with no scrolling.
+- **The five islands:** Simple rules, big surprises (Life, Langton's ant, One-line worlds, Flock, Chaos game); How a machine learns (Dividing line, Iced or hot, Ball on a slope, Decision tree, Memory that repairs); Learning by trying (Matchboxes, Mouse in a maze, Every town, Mandelbrot); Words (Nearly English, Next word, Tiny GPT, Twelve steps); Numbers that fool you (Datasaurus, Mean vs median, Best fit, K-means stepper, Threshold dial). New rooms join an island.
+- **Rooms you have been into are marked**, on the island's list and as a filled hut on the map, with a count for each island. The marks last until the console is switched off or RESET is pressed on the map.
+- **A whirlpool** takes you to a room you have not been into yet, chosen at random. A random room you have not seen, not any random room, so that it always shows something new.
+- **The harbour** lists every room, A to Z, for a teacher who wants a class in one room. The boat starts there.
+- **A lighthouse** holds the one setting: scanlines or flicker (decision 54).
+- **Not chosen:** a random order or an alphabetical menu as the only way in. A random order costs a teacher's "go to room 12" and the player's memory of where things are, and the whirlpool gives the surprise without that. Alphabetical does not help anyone find what they did not know to look for, so it is only the harbour's list.
+
+The same map, with each lab's own islands, is to open Hands-on Security Lab and Hands-on Algorithms Lab. It is built here first and then lifted into the kit, as the kit itself was; the kit's manual has the rule meanwhile ("Designing a lab"). `rooms/the-map.md`.
+
+## 53. Past 128K is allowed
+
+**Status:** Accepted, 2026-12-01. Michael: "okay to go to 256K as well, no real hard limit other than not to use ARM."
+
+When the 128K is full the cartridge goes to 256K, still 3E. Before that build is published a test build goes to Michael for his flash cartridges. Past 128K, Gopher2600 no longer runs the cartridge, so the format check has one emulator, not two.
+
+## 54. Scanlines or flicker, chosen at the lighthouse
+
+**Status:** Accepted, 2026-12-01. Michael asked for "a simple settings option for flicker or line".
+
+The kit can draw the picture both ways and switch while it runs (`KIT_DISPLAY_SWITCH`, added for Phosphor Deep). The map's lighthouse switches it, and the choice holds in every room until the console is switched off. Scanlines at power on: every dot is lit on every frame, so nothing flickers.
+
+The switch costs the fixed slice about 160 bytes, and it had 30. The room came from three changes to the kit and two here: the kit may leave out `MulSA`, which this cartridge never calls (`KIT_NO_MULSA`, 43 bytes); `FlipDot` moved into the kit and shares `Unplot`'s code (53 bytes, and `Unplot` about 17 cycles slower, so Mean vs median's drawing step now waits for 43 ticks, not 39); the scanline loop's page gap holds the picture's tables (32); `DataStr` reaches the strings' slice through a shared entry of `Far`, `GpFar` shares `Far`'s ending, and the network's two table reads may change Y (about 20); and Iced or hot's `doh`, only ever the sign of `dol`, is worked out instead of kept, which gave the switch its byte of zero page. None of it makes the stack deeper. 4 bytes of the fixed slice are left, so whatever comes next for the fixed slice must first find its own room.
+
 ## Not yet decided
 
 - Which rooms go in. `03-lab-plan.md` lists 33.

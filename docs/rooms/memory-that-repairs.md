@@ -32,7 +32,7 @@ In the model, at NOISE 10%, 40 tries a setting: with up to 8 taught it mends 39 
 | Fire, a tap | Turn the cell under the dot over; the network goes on settling | Go on |
 | Fire, held two thirds of a second | Pause | |
 | Reset | The next picture taught, damaged by NOISE | The same |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 | Knob | Values | Starts at |
 |---|---|---|

@@ -27,7 +27,7 @@
 | Fire, a tap | Turn over the dot under the cursor | Go on |
 | Fire, held two thirds of a second | Pause | |
 | Reset | A clear grid, the ants where they start | The same |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 | Knob | Values | Starts at |
 |---|---|---|

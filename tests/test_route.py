@@ -121,12 +121,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(13):
-        lab.press("D")                      # the menu's fourteenth room
-    lab.press(fire=True)
+    lab.enter(14)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 14 and r.z("RTROOM") == 0, "the menu's fourteenth room opens Every town's help page"))
+    r.results.append((lab.z("room") == 14 and r.z("RTROOM") == 0, "the harbour's list opens Every town's help page"))
     r.results.append((r.text(0) == "       EVERY TOWN       " and r.text(48) == "MOVE THE DOT, FIRE: MOVE",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     r.pending = "new"

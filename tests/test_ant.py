@@ -91,12 +91,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(17):
-        lab.press("D")                      # the menu's eighteenth room
-    lab.press(fire=True)
+    lab.enter(18)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 18 and r.z("LAROOM") == 0, "the menu's eighteenth room opens Langton's ant's help page"))
+    r.results.append((lab.z("room") == 18 and r.z("LAROOM") == 0, "the harbour's list opens Langton's ant's help page"))
     r.results.append((r.text(0) == "     LANGTON'S ANT      " and r.text(48) == "DOT AND FIRE: FLIP A DOT",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     r.pending = "new"

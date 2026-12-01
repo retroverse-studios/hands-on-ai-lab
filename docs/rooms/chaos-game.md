@@ -35,7 +35,7 @@ Before the room starts, a help page: what the rule is, the question "what will r
 | Left, right, while paused | Choose a knob |
 | Up, down, while paused | Change it. All but SPEED and MOVE start the picture again |
 | Reset | The corners back where they started |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs:
 

@@ -10,28 +10,20 @@ GetSig  lda #SL_NN
 GetDer  lda #SL_NN
         sta $3F
         lda Der,x
-.back   pha
-        lda curslice
-        sta $3F
-        pla
+.back   ldy curslice            ; Y is free: the network uses it only to index
+        sty $3F
         rts
 
 ; DataStr: draw string number X of strings.inc, which is in a slice of its own,
-; at tcol, trow. PutPair puts curslice back after each pair of characters,
-; so curslice is that slice while the string is drawn.
+; at tcol, trow: StrGo, at the start of that slice, then back to the slice
+; that called, which may be one Far called (K-means' second slice). PutPair
+; puts curslice back after each pair of characters, so curslice is that
+; slice while the string is drawn. Its stack is as deep as it always was.
         SUBROUTINE
 DataStr lda curslice
         pha
         lda #SL_STR
-        sta curslice
-        sta $3F
-        lda StrLo,x
-        sta tptr
-        lda StrHi,x
-        sta tptr+1
-        lda StrLen,x
-        sta tlen
-        jsr DrawStr
+        jsr Far1
         pla
         sta curslice
         sta $3F
@@ -140,6 +132,26 @@ RamWr   pha
         stx $3F
         rts
 
+; MapKeep: the map's kept bytes, MKEEP on, to RAM bank 2 (carry set) or back
+; from it (carry clear), so the boat and the rooms visited outlast the
+; rooms. The kit clears only bank 0, the picture. Changes A and X.
+RAM_MAP = 2
+        SUBROUTINE
+MapKeep ldx #RAM_MAP
+        stx $3E
+        ldx #MKEEPN-1
+.l      bcc .ld
+        lda MKEEP,x
+        sta $F400,x
+        bcs .n
+.ld     lda $F000,x
+        sta MKEEP,x
+.n      dex
+        bpl .l
+        lda curslice
+        sta $3F
+        rts
+
 ; FarRd: A = the byte at (mw),Y in slice X: a room's data that will not fit
 ; in its own slice. Changes X.
         SUBROUTINE
@@ -149,70 +161,29 @@ FarRd   stx $3F
         stx $3F
         rts
 
-; GpFar: call Tiny GPT's slice A at GP_GO, and come back to its room's
-; slice. The carry comes back as that slice left it.
-        SUBROUTINE
-GpFar   sta curslice
-        sta $3F
-        jsr GP_GO
-        lda #SL_GPT
-        sta curslice
-        sta $3F
-        rts
-
 ; Far: call slice A at its start (FAR_GO) with X as it is, and come back
 ; to the slice of the room that is running. The carry comes back as the
 ; slice left it; A and X do not. K-means' second slice, Every town's
-; search and Matchboxes' rules are called this way. It keeps nothing on the stack but its own return,
-; so the stack stays inside its 12 bytes.
+; search and Matchboxes' rules are called this way. It keeps nothing on the
+; stack but its own return, so the stack stays inside its 12 bytes.
         SUBROUTINE
-Far     sta curslice
-        sta $3F
-        jsr FAR_GO
-        lda #ROOMTAB_SLICE      ; the room's slice, from the table of rooms
+Far     jsr Far1
+FarRoom lda #ROOMTAB_SLICE      ; the room's slice, from the table of rooms
         sta $3F
         ldx room
         lda RoomSlice,x
         sta curslice
         sta $3F
         rts
-
-; FlipDot: the dot at column X, row Y of the picture turned over. A = what
-; it was: 0 off, not 0 on. Uses g1 and wp, as Plot does. Langton's ant.
-        SUBROUTINE
-FlipDot txa
-        and #7
-        sta g1
-        txa
-        lsr
-        lsr
-        lsr
-        tax
-        lda ColWLo,x
-        sta wp
-        lda ColWHi,x
-        and #$FB                ; the read port
-        sta wp+1
-        tya
-        eor #$FF
-        sec
-        adc #79                 ; 79 - row
-        tay
-        lda #RAM_PIC
-        sta $3E
-        ldx g1
-        lda (wp),y
-        pha
-        eor BitMask,x
-        tax
-        lda wp+1
-        ora #$04                ; the write port
-        sta wp+1
-        txa
-        sta (wp),y
-        lda curslice
+Far1    sta curslice
         sta $3F
-        ldx g1
-        pla
-        and BitMask,x
-        rts
+        jmp FAR_GO
+
+; GpFar: call Tiny GPT's slice A at GP_GO, and come back to its room's
+; slice. The carry comes back as that slice left it.
+        SUBROUTINE
+GpFar   sta curslice
+        sta $3F
+        jsr GP_GO
+        jmp FarRoom
+

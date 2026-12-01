@@ -16,7 +16,7 @@ MM_MEANE = 52
 
 ; Timer ticks: the longest time measured with `make run`, plus 2.
 MM_CLEAR_T = 17
-MM_SEQ_T   = 39                 ; any step of the working and drawing
+MM_SEQ_T   = 43                 ; any step of the working and drawing: 40.3 at most, measured, since Unplot became the kit's FlipDot's twin
 MM_LAB_T   = 38                 ; a label, up to 14 characters
 MM_NUM_T   = 20                 ; a number
 

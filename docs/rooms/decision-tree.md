@@ -33,7 +33,7 @@ A third: NOISY, at DEPTH 5 with STUCK at ASK. Fourteen questions, RIGHT 32/32, F
 | Left, right | Choose a knob |
 | Up, down | Change it. SET, DEPTH and STUCK begin again |
 | Reset | Begin again with these settings |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs: **SET** CLUMPS, SLOPE, ICED or NOISY. **DEPTH** 1 to 5, starting at 3: how many questions deep a point may be asked. **STUCK** STOP or ASK: what to do when no question helps. **AUTO** no or yes: with yes it asks each question as soon as it is ready.
 

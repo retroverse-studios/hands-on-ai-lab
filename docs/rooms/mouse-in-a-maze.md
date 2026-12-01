@@ -30,7 +30,7 @@ Then tap fire: the cheese moves. The mouse runs to where the cheese was, finds n
 | Fire, held two thirds of a second | Pause | |
 | Stick | | Left, right: choose a knob. Up, down: change it |
 | Reset | The mouse forgets: every number to nought, back to the start | The same |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 | Knob | Values | Starts at | Takes effect |
 |---|---|---|---|

@@ -30,7 +30,7 @@ Then the other prompts. "2 + 2 =" is 4 at 97%: that is what knowing looks like f
 | Up, down | Another prompt, of five |
 | Left, right | HEAT down or up: 0, 0.5, 1, 2 |
 | Reset | Every prompt's dice from the start, HEAT 1, the first prompt |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 The room takes a push only when it has finished drawing, a fraction of a second.
 

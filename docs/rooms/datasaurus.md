@@ -37,7 +37,7 @@ MEAN is the mean, SD the spread (the sample standard deviation), R the correlati
 | Right, or fire | The next set |
 | Left | The set before |
 | Reset | Back to the dinosaur |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 The list goes round at both ends. The sets, in order: DINOSAUR, STAR, CIRCLE, BULLSEYE, X SHAPE, AWAY, DOTS, H LINES, V LINES, HIGH LINES, WIDE LINES, SLANT UP, SLANT DOWN.
 

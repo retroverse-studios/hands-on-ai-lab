@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "sims"))
 import labtest         # noqa: E402
 import nn_model as nn  # noqa: E402
+import map_model       # noqa: E402
 
 
 class Lab(labtest.Lab):
@@ -46,10 +47,29 @@ class Lab(labtest.Lab):
         h, l = self.rs(3), self.rs(2)       # BCD
         return (h >> 4) * 1000 + (h & 15) * 100 + (l >> 4) * 10 + (l & 15)
 
-    def into_room(self):
-        for _ in range(30):
+    def map_idle(self, most=600):
+        """Wait for the map, room 0, to finish drawing."""
+        idle = self.sym["MJ_IDLE"]
+        for _ in range(most):
+            if (self.z("room") == 0 and self.z("clearing") == 0 and self.z("nextroom") == 0xFF
+                    and self.z("MJOB") == idle and self.z("MDIRTY") == 0 and self.z("MDIRTY", 1) == 0):
+                return True
             self.frame()
-        self.press(fire=True)               # the menu: Iced or hot
+        return False
+
+    def enter(self, room):
+        """Into a room the way a teacher would: the boat starts in the
+        harbour, fire for its list A to Z, down to the room, and fire."""
+        self.map_idle()
+        self.press(fire=True)
+        self.map_idle()
+        for _ in range(map_model.AZ.index(room)):
+            self.press("D")
+            self.map_idle()
+        self.press(fire=True)
+
+    def into_room(self):
+        self.enter(1)                       # Iced or hot
         for _ in range(30):
             self.frame()
         self.press(fire=True)               # the help page: into the room, paused

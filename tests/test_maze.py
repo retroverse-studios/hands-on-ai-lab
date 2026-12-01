@@ -130,12 +130,9 @@ def main():
     r = Room()
     lab = r.lab
     m = r.m
-    lab.frames(30)
-    for _ in range(15):
-        lab.press("D")                      # the menu's sixteenth room
-    lab.press(fire=True)
+    lab.enter(16)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 16 and r.z("MZROOM") == 0, "the menu's sixteenth room opens Mouse in a maze's help page"))
+    r.results.append((lab.z("room") == 16 and r.z("MZROOM") == 0, "the harbour's list opens Mouse in a maze's help page"))
     r.results.append((r.text(0) == "     MOUSE IN A MAZE    " and r.text(48) == "FIRE MOVES THE CHEESE.  ",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     r.press(fire=True)

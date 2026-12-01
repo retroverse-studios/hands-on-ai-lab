@@ -42,7 +42,7 @@ Checked with the model. "Together" is 1 when all fly one way and 0 when every wh
 | Left, right, while paused | Choose a knob |
 | Up, down, while paused | Change it. The birds carry on from where they are |
 | Reset | A new flock at random |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs: **SEPARATE**, **ALIGN**, **COHERE**, each 0 to 3 and starting at 2. **SIGHT** near, mid or far: 5, 8 or 11 dots each way. **SPEED** slow, mid or fast. **POSTS** 0, 1 or 2, starting at 0.
 

@@ -10,6 +10,8 @@ The name matches Michael's Python package, Hands on AI. Accepted 2026-11-29.
 
 ## The shape of it
 
+**Update, 2026-12-01:** the menu is now a map of five islands, one theme each: decision 52, `rooms/the-map.md`.
+
 A title, a menu of rooms grouped by theme, and in each room the same three things:
 
 1. **A picture**, the thing running.
@@ -29,7 +31,7 @@ If every room uses the same controls, learning one teaches them all.
 | Joystick, running | Moves the room's cursor, or the hawk, or the probe |
 | Fire | Pause. While paused, left and right choose a knob and up and down change it. Fire again to run |
 | Reset | Start the room again with the knobs as they are |
-| Select | Back to the menu |
+| Select | Back to the map |
 | Left difficulty switch | Speed. B: show every step. A: turbo, the picture blanks between updates and the work goes about four times as fast |
 | Right difficulty switch | Step mode. A: one step per push of fire, with the numbers shown. This is how you follow a neural network learning one sum at a time |
 

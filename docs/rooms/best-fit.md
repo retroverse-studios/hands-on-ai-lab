@@ -42,7 +42,7 @@ The two rooms both have points and a line, and they are opposite jobs.
 | Left, right | Choose the other end |
 | Fire | Show or hide the machine's line |
 | Reset | The level line again, and the machine's line hidden |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 While the line is moving the squares are not drawn, only the line and the number. A third of a second after the stick is let go, they come back.
 

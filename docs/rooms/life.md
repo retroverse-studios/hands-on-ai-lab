@@ -33,7 +33,7 @@ The other rooms have a knob line. This one needs the stick for the cursor, so it
 | Fire | Pause, once the generation in hand is done | A tap flips the cell under the cursor. Held still for two thirds of a second: run |
 | Stick | | Move the cursor. Held, it repeats. It wraps at the edges. With fire down it paints live cells |
 | Reset | The next seed | The next seed, still paused |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 Fire held while the stick moves paints, and does not run however long it is held.
 

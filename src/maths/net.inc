@@ -11,7 +11,7 @@
 ; through the fixed slice.
 ; Zero page the includer must define:
 ; rngL rngH nh nshift w2base n2   WL WH (NMAXW each)  XB (NIN+1)  HID (5)
-;   DHL DHH (4 each)  dol doh tt outp  acc0 acc1 acc2  wi ti cnt jj kk wb  inp (2)
+;   DHL DHH (4 each)  dol tt outp  acc0 acc1 acc2  wi ti cnt jj kk wb  inp (2)
 
 NIN     = 2
 
@@ -151,7 +151,7 @@ Sum     stx wi
 ;
 ;   NetHid      X = j: hidden neuron j's output into HID+j
 ;   NetOut      the output into outp
-;   NetDeltaOut the output's delta into dol/doh
+;   NetDeltaOut the output's delta into dol
 ;   NetDeltaHid X = j: hidden neuron j's delta into DHL+j/DHH+j
 ;   NetUpdHid   X = j: hidden neuron j's weights move
 ;   NetUpdOut   the output's weights move
@@ -198,7 +198,7 @@ NetOut  jsr OutInputs
         sta outp
         rts
 
-; NetDeltaOut: the output's delta into dol/doh, -63 to 63.
+; NetDeltaOut: the output's delta into dol, -63 to 63.
         SUBROUTINE
 NetDeltaOut
         lda tt                  ; e = tt - outp, signed 16-bit
@@ -213,9 +213,7 @@ NetDeltaOut
         sta mb
         jsr MulQS
         lda r1
-        sta dol
-        lda r2
-        sta doh
+        sta dol                 ; -63 to 63, so r2 is only its sign
         rts
 
 ; NetDeltaHid: X = j: hidden neuron j's delta into DHL/DHH, from the output
@@ -286,7 +284,10 @@ NetUpdOut
         sta jj
 .u      lda dol
         sta mw
-        lda doh
+        asl                     ; its sign, to the carry,
+        lda #0
+        adc #$FF
+        eor #$FF                ; and to the high byte: $FF if negative
         sta mw+1
         ldy jj
         lda (inp),y

@@ -141,12 +141,9 @@ def main():
     r = Room()
     lab = r.lab
     n = r.n
-    lab.frames(30)
-    for _ in range(16):
-        lab.press("D")                      # the menu's seventeenth room
-    lab.press(fire=True)
+    lab.enter(17)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 17 and r.z("HFROOM") == 0, "the menu's seventeenth room opens Memory that repairs' help page"))
+    r.results.append((lab.z("room") == 17 and r.z("HFROOM") == 0, "the harbour's list opens Memory that repairs' help page"))
     r.results.append((r.text(0) == "   MEMORY THAT REPAIRS  " and r.text(48) == "SAY. DOT AND FIRE: HARM ",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     r.pending = "show"

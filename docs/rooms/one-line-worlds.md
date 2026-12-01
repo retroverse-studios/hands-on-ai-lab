@@ -28,7 +28,7 @@
 | Fire, a tap | Turn over what the pattern above the cursor makes: a new rule, from the start | Go on |
 | Fire, held two thirds of a second | Pause | |
 | Reset | The world from its first row again | The same |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 | Knob | Values | Starts at |
 |---|---|---|

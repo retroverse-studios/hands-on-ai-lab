@@ -78,12 +78,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(20):
-        lab.press("D")                      # the menu's twenty-first room
-    lab.press(fire=True)
+    lab.enter(21)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 21 and r.z("WSROOM") == 0, "the menu's twenty-first room opens Twelve steps' help page"))
+    r.results.append((lab.z("room") == 21 and r.z("WSROOM") == 0, "the harbour's list opens Twelve steps' help page"))
     r.results.append((r.text(0) == "      TWELVE STEPS      " and r.text(48) == "LEFT, RIGHT, FIRE: CHECK",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     lab.press(fire=True)

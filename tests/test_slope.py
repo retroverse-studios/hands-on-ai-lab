@@ -126,12 +126,9 @@ def main():
 
 def steps(r):
     lab = r.lab
-    lab.frames(30)
-    for _ in range(22):
-        lab.press("D")                      # the menu's twenty-third room
-    lab.press(fire=True)
+    lab.enter(23)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 23 and r.z("BSROOM") == 0, "the menu's twenty-third room opens Ball on a slope's help page"))
+    r.results.append((lab.z("room") == 23 and r.z("BSROOM") == 0, "the harbour's list opens Ball on a slope's help page"))
     r.results.append((r.text(0) == "    BALL ON A SLOPE     " and r.text(48) == "LEFT, RIGHT: DROP POINT ",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     lab.press(fire=True)

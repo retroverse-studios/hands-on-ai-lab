@@ -39,7 +39,7 @@ Michael, 2026-11-29, on being offered marks and spokes together: "different dot,
 | Left, right | Choose a knob |
 | Up, down | Change it. All but AUTO begin again |
 | Reset | Begin again with these points and starts |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs: **SET** TOY, TWO, THREE, FOUR, BANDS or OWN. **K** 2 to 5, starting at 3. **START** A, B, C, the toy's fixed starts for each K, or OWN. **AUTO** no or yes: with yes it steps by itself to convergence.
 

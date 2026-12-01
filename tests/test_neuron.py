@@ -89,13 +89,10 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(5):
-        lab.press("D")                      # the menu's sixth room
-    lab.press(fire=True)
+    lab.enter(6)                        # through the harbour's list, A to Z
     lab.frames(60)
     r.results.append((lab.z("room") == 6 and lab.z("OROOM") == 0,
-                      "the menu's sixth room opens Dividing line's help page"))
+                      "the harbour's list opens Dividing line's help page"))
     r.press(fire=True)
 
     r.stepped(nm.Neuron("CLUMPS"), "CLUMPS")

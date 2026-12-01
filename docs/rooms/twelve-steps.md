@@ -31,7 +31,7 @@ The toy's numbers, all reproduced: 54 at 95% with no checks, 90 at 99%, 64 with 
 | Fire | A review in that gap, or the one there taken away. Four at most |
 | Up, down | How reliable a step is: 80, 85, 90, 95, 97, 99 or 99.9% |
 | Reset | No reviews again |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Each change sends all 100 runs down the track again, about two seconds.
 

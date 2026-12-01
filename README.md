@@ -4,7 +4,11 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
 
-**Status, 2026-11-29: early build 0.5.** The framework and twenty-three rooms, each checked against a Python model of itself:
+**Status, 2026-12-01: early build 0.5.** It opens on a map. Sail the boat to one of five islands, each a theme, and fire to land and see its rooms: Simple rules, big surprises; How a machine learns; Words; Learning by trying; Numbers that fool you. The harbour lists every room A to Z, the whirlpool goes to one you have not seen yet, and the lighthouse switches the picture between scanlines and flicker. Each room you visit fills a hut on its island.
+
+![The map](assets/map.png) ![The harbour's list](assets/map-harbour.png)
+
+Twenty-three rooms so far, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -57,6 +61,7 @@ About 12 more rooms are planned (`docs/03-lab-plan.md`).
 `make test` runs these. The arithmetic and format checks each include a control that must fail, so a pass means something:
 
 - **The arithmetic.** Both multiply routines against Python on 56,832 products each. The network's training on the 6507 against `sims/nn_model.py`, every weight after every step, for 0 to 4 hidden neurons (`tests/maths/`).
+- **The map.** Sailed by joystick beside `sims/map_model.py`: every dot, both lines of text, the boat and the rooms visited are the model's after every push, over all five islands and their lists, rooms entered and left with SELECT, the whirlpool, the lighthouse, the harbour's four pages, and RESET (`tests/test_map.py`). Every other room's test goes in through the harbour's list.
 - **The cartridge.** Driven with the joystick in a cycle-exact 6507: Iced or hot's weights equal the model's through 1,500 training steps, it reaches SURE at the epoch the model says, one neuron never does, every HIDDEN and RATE setting trains, every frame is 262 lines, and no read or write strays (`tests/test_lab.py`).
 - **The Chaos game.** Driven with the joystick, its picture equals `sims/chaos_model.py`'s dot for dot at five settings, and after a corner is moved and after RESET (`tests/test_chaos.py`).
 - **K-Means Stepper and the Flock.** The same way: after every step, and after every frame, the cartridge's state and picture equal the model's (`tests/test_kmeans.py`, `tests/test_flock.py`).
@@ -99,7 +104,7 @@ make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with
 1. `docs/00-original-concept.md`: the idea, in Michael's words.
 2. `docs/01-ideas.md`: the first list of ideas.
 3. `docs/02-neural-net-plan.md`: the neural network worked through.
-4. `docs/03-lab-plan.md`: the plan. Every idea on one cartridge, with a menu and knobs in each room.
+4. `docs/03-lab-plan.md`: the plan. Every idea on one cartridge, with a map of themes to find them and knobs in each room.
 5. `docs/04-maths-spec.md`: the network's exact arithmetic, measured on the 6507.
 6. `docs/05-ai-toys.md`: which of Michael's [AI Toys](https://aitoys.borck.education/) become rooms, and the house rules taken from them.
 7. `docs/06-more-rooms.md`: Mandelbrot's shortcuts, a decision tree, a tiny language model, more word rooms, and the Atari as a terminal.
@@ -112,8 +117,8 @@ make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with
 
 | Path | What |
 |---|---|
-| `kit/` | The lab kit, the framework this cartridge shares with others: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, the menu, the multiply, a cycle-exact 6507 and the test tools. A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit); `kit/KIT.md` is its manual. Not edited here |
-| `src/main.asm` | The cartridge: its slices, its rooms and their variables. `cart_rooms.inc`, `cart_menu.inc` and `cart_fixed.inc` are what it hands the kit |
+| `kit/` | The lab kit, the framework this cartridge shares with others: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, the multiply, a cycle-exact 6507 and the test tools. A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit); `kit/KIT.md` is its manual. Not edited here |
+| `src/main.asm` | The cartridge: its slices, its rooms and their variables. `cart_rooms.inc`, `cart_menu.inc` (the rooms' names) and `cart_fixed.inc` are what it hands the kit; `rooms/map.inc` is room 0, the map |
 | `src/rooms/` | One file per room. Each room is its own program in its own slice |
 | `src/maths/` | The multiply and the network |
 | `sims/` | The Python models, the answer keys |

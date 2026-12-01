@@ -147,12 +147,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(14):
-        lab.press("D")                      # the menu's fifteenth room
-    lab.press(fire=True)
+    lab.enter(15)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 15 and r.z("HXROOM") == 0, "the menu's fifteenth room opens Matchboxes' help page"))
+    r.results.append((lab.z("room") == 15 and r.z("HXROOM") == 0, "the harbour's list opens Matchboxes' help page"))
     r.results.append((r.text(0) == "       MATCHBOXES       " and r.text(48) == "DOT AND FIRE: A PAWN AND",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     lab.press(fire=True)

@@ -83,13 +83,10 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(4):
-        lab.press("D")                      # the menu's fifth room: the first of its second page
-    lab.press(fire=True)
+    lab.enter(5)                        # through the harbour's list, A to Z
     lab.frames(60)
     r.results.append((lab.z("room") == 5 and lab.z("TROOM") == 0,
-                      "the menu's fifth room opens the Decision tree's help page"))
+                      "the harbour's list opens the Decision tree's help page"))
     r.press(fire=True)
 
     r.stepped("CLUMPS", 3, False)

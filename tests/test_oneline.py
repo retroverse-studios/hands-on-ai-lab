@@ -104,12 +104,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(18):
-        lab.press("D")                      # the menu's nineteenth room
-    lab.press(fire=True)
+    lab.enter(19)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 19 and r.z("OLROOM") == 0, "the menu's nineteenth room opens One-line worlds' help page"))
+    r.results.append((lab.z("room") == 19 and r.z("OLROOM") == 0, "the harbour's list opens One-line worlds' help page"))
     r.results.append((r.text(0) == "    ONE-LINE WORLDS     " and r.text(48) == "STICK, FIRE: A NEW RULE.",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     r.pending = True

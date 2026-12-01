@@ -8,6 +8,8 @@
         processor 6502
 
 SLICES          = 64            ; 128K
+KIT_DISPLAY_SWITCH = 1          ; scanlines or flicker, chosen at the map's lighthouse: decision 54
+KIT_NO_MULSA    = 1             ; MulQS is the only multiply used
 SL_MENU         = 0
 SL_SQUARES      = 1             ; MulQS's tables, all 2K of the slice
 SL_ICED         = 2             ; the network and the Iced or hot room
@@ -46,6 +48,7 @@ SL_WSD          = 56            ; and the toy's runs, read through FarRd
 SL_NX           = 57            ; Next word: the room,
 SL_NXD          = 58            ; and its words, read through FarRd
 SL_BS           = 59            ; Ball on a slope
+SL_MAP          = 60            ; the map, room 0: decision 52
 SL_NE0          = 22            ; and its letter tables: slices 22 to 35, read through FarRd
 SL_DSAUR        = 13            ; Datasaurus
 SL_DS0          = 14            ; and its figures: slices 14 to 18, three sets each, read through FarRd
@@ -58,7 +61,6 @@ ROOMTAB_SLICE   = SL_MENU       ; the table of rooms is in the menu's slice, not
         include "kit_defs.inc"
 
 NROOMS          = 24
-NITEMS          = 23             ; rooms on the menu, four to a page
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -96,7 +98,7 @@ HELP_NE         = 10
 
 ; Each room's variables, laid over one another from ROOMZP.
         org ROOMZP
-        include "kit_menu_zp.inc"
+        include "rooms/map_zp.inc"
 MENUZP_END
         org ROOMZP
         include "rooms/iced_zp.inc"
@@ -168,7 +170,7 @@ NXZP_END
         include "rooms/slope_zp.inc"
 BSZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1, "- Langton's ant to", ANTZP_END-1, "- One-line worlds to", OLZP_END-1, "- Threshold dial to", TDZP_END-1, "- Twelve steps to", WSZP_END-1, "- Next word to", NXZP_END-1, "- Ball on a slope to", BSZP_END-1
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- map to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1, "- Langton's ant to", ANTZP_END-1, "- One-line worlds to", OLZP_END-1, "- Threshold dial to", TDZP_END-1, "- Twelve steps to", WSZP_END-1, "- Next word to", NXZP_END-1, "- Ball on a slope to", BSZP_END-1
         IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4 || ANTZP_END > $F4 || OLZP_END > $F4 || TDZP_END > $F4 || WSZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
@@ -178,12 +180,13 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
 ; ---------------------------------------------------------------- the slices
         seg code
 
-; Slice 0: the menu.
+; Slice 0: the table of rooms, their names, and the map's picture.
         org SL_MENU * $800
         rorg $F000
-        include "kit_menu.inc"
         include "cart_rooms.inc"
-        ECHO "slice 0, menu:", [$F800 - *]d, "bytes free"
+        include "cart_menu.inc"
+        include "map_pic.inc"
+        ECHO "slice 0, rooms and the map's picture:", [$F800 - *]d, "bytes free"
 
 ; Slice 1: the quarter-square tables, page-aligned, 2K exactly.
         org SL_SQUARES * $800
@@ -242,6 +245,16 @@ ZPEND   = ICEDZP_END            ; the deepest, for the tests
 ; Slice 10: the rooms' strings.
         org SL_STR * $800
         rorg $F000
+StrGo   lda StrLo,x             ; DataStr's string X, called through Far
+        sta tptr
+        lda StrHi,x
+        sta tptr+1
+        lda StrLen,x
+        sta tlen
+        jmp DrawStr
+        IF StrGo != FAR_GO
+            ERR
+        ENDIF
         include "strings.inc"
         ECHO "slice 10, strings:", [$F800 - *]d, "bytes free"
 
@@ -529,8 +542,14 @@ GF_HALF SET 32
         ECHO "slice 59, Ball on a slope:", [$F800 - *]d, "bytes free"
 
 ; Slices 60 to 62: empty, for the rooms to come.
-        org 60 * $800
+; Slice 60: the map.
+        org SL_MAP * $800
         rorg $F000
-        ds (SLICES - 61) * $800, $FF
+        include "rooms/map.inc"
+        ECHO "slice 60, the map:", [$F800 - *]d, "bytes free"
+
+        org 61 * $800
+        rorg $F000
+        ds (SLICES - 62) * $800, $FF
 
         include "kit_fixed.inc"

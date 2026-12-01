@@ -32,7 +32,7 @@ Then turn TEMP up to 1.5 and the odds flatten: it takes more risks and writes no
 | Left, right | Choose a knob |
 | Up, down | Change it |
 | Reset | The dice from the start, and a clean page |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 | Knob | Values | Starts at | Takes effect |
 |---|---|---|---|

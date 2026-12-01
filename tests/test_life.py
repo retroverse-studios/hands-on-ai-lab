@@ -121,12 +121,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(6):
-        lab.press("D")                      # the menu's seventh room
-    lab.press(fire=True)
+    lab.enter(7)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.ok(lab.z("room") == 7 and lab.z("LROOM") == 0, "the menu's seventh room opens Life's help page")
+    r.ok(lab.z("room") == 7 and lab.z("LROOM") == 0, "the harbour's list opens Life's help page")
     lab.press(fire=True)
     r.loaded()
 

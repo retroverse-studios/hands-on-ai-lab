@@ -68,12 +68,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(19):
-        lab.press("D")                      # the menu's twentieth room
-    lab.press(fire=True)
+    lab.enter(20)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 20 and r.z("TDROOM") == 0, "the menu's twentieth room opens Threshold dial's help page"))
+    r.results.append((lab.z("room") == 20 and r.z("TDROOM") == 0, "the harbour's list opens Threshold dial's help page"))
     r.results.append((r.text(0) == "     THRESHOLD DIAL     " and r.text(48) == "THE LINE. FIRE: PRESETS.",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     lab.press(fire=True)

@@ -106,12 +106,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(21):
-        lab.press("D")                      # the menu's twenty-second room
-    lab.press(fire=True)
+    lab.enter(22)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 22 and r.z("NXROOM") == 0, "the menu's twenty-second room opens Next word's help page"))
+    r.results.append((lab.z("room") == 22 and r.z("NXROOM") == 0, "the harbour's list opens Next word's help page"))
     r.results.append((r.text(0) == "       NEXT WORD        " and r.text(48) == "UP, DOWN: ANOTHER PROMPT",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     lab.press(fire=True)

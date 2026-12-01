@@ -31,7 +31,7 @@ The status line shows the machine's whole thought for each letter: `AFTER ROG CO
 | Left, right | Choose a knob |
 | Up, down | Change it. The next letter starts a new title |
 | Reset | The dice as they started, and an empty page |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs: **LOOK BACK** 0, 1, 2 or 3 letters, starting at 2. **FIRST** ANY, or a letter A to Z that every title then starts with. **SPEED** SLOW, a letter every eight frames, or FAST, every two.
 

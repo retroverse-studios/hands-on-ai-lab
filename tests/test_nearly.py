@@ -93,12 +93,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(10):
-        lab.press("D")                      # the menu's eleventh room
-    lab.press(fire=True)
+    lab.enter(11)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 11 and lab.z("NEROOM") == 0, "the menu's eleventh room opens Nearly English's help page"))
+    r.results.append((lab.z("room") == 11 and lab.z("NEROOM") == 0, "the harbour's list opens Nearly English's help page"))
     r.press(fire=True)
 
     r.frames(400)

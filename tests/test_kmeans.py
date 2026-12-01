@@ -128,11 +128,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    lab.press("D"); lab.press("D")          # the menu's third line
-    lab.press(fire=True)
+    lab.enter(3)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 3 and lab.z("KST") == 0, "the menu's third line opens the K-Means Stepper's help page"))
+    r.results.append((lab.z("room") == 3 and lab.z("KST") == 0, "the harbour's list opens the K-Means Stepper's help page"))
     r.press(fire=True)
 
     # The knobs, left to right: SET, K, START, AUTO.

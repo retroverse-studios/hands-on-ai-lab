@@ -78,12 +78,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(9):
-        lab.press("D")                      # the menu's tenth room
-    lab.press(fire=True)
+    lab.enter(10)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 10 and lab.z("MMROOM") == 0, "the menu's tenth room opens Mean vs median's help page"))
+    r.results.append((lab.z("room") == 10 and lab.z("MMROOM") == 0, "the harbour's list opens Mean vs median's help page"))
     lab.press(fire=True)
 
     r.check("as it opens", owner=mm.START, axis=mm.NEAR)

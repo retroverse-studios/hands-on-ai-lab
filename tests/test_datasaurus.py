@@ -76,12 +76,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(7):
-        lab.press("D")                      # the menu's eighth room
-    lab.press(fire=True)
+    lab.enter(8)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 8 and lab.z("DROOM") == 0, "the menu's eighth room opens Datasaurus's help page"))
+    r.results.append((lab.z("room") == 8 and lab.z("DROOM") == 0, "the harbour's list opens Datasaurus's help page"))
     lab.press(fire=True)
 
     frames = [r.ready()]

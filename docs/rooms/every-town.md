@@ -31,7 +31,7 @@ Then the second, quieter one. Set METHOD to COOLING. On the same towns it makes 
 | Fire, held two thirds of a second | Pause | |
 | Stick | Move the dot, a dot a frame | Left, right: choose a knob. Up, down: change it |
 | Reset | New towns | New towns |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 The same as the Mandelbrot room: a tap acts on the dot, holding pauses.
 

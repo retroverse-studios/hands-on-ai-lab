@@ -94,13 +94,10 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    for _ in range(30):
-        lab.frame()
-    lab.press("D")                          # the menu's second line
-    lab.press(fire=True)
+    lab.enter(2)                        # through the harbour's list, A to Z
     for _ in range(40):
         lab.frame()
-    r.results.append((lab.z("room") == 2 and lab.z("CST") == 0, "the menu's second line opens the Chaos game's help page"))
+    r.results.append((lab.z("room") == 2 and lab.z("CST") == 0, "the harbour's list opens the Chaos game's help page"))
     r.press(fire=True)                      # into the room, running
     r.run(60)                               # past the clearing
     before = r.dots()

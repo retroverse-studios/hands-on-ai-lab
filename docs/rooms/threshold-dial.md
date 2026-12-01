@@ -30,7 +30,7 @@ The toy's numbers, all reproduced: 96.5% at 64, 95.0% flagging nothing, 81.6% an
 | Up, down | What the second line shows |
 | Fire | The next preset: highest accuracy, catch every fault, cheapest, flag nothing |
 | Reset | The threshold at 50, the counts worked out again |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 No knobs and no pause: the room only ever waits for you.
 

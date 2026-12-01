@@ -13,7 +13,6 @@ HID     ds 5
 DHL     ds 4
 DHH     ds 4
 dol     ds 1
-doh     ds 1
 tt      ds 1
 outp    ds 1
 acc0    ds 1

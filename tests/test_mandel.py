@@ -109,12 +109,9 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    lab.frames(30)
-    for _ in range(11):
-        lab.press("D")                      # the menu's twelfth room
-    lab.press(fire=True)
+    lab.enter(12)                        # through the harbour's list, A to Z
     lab.frames(60)
-    r.results.append((lab.z("room") == 12 and lab.z("MBROOM") == 0, "the menu's twelfth room opens Mandelbrot's help page"))
+    r.results.append((lab.z("room") == 12 and lab.z("MBROOM") == 0, "the harbour's list opens Mandelbrot's help page"))
     r.results.append((r.text(0) == "       MANDELBROT       " and r.text(48) == "MOVE THE DOT, FIRE: ZOOM",
                       "which it draws itself: " + r.text(0).strip() + " ... " + r.text(48).strip()))
     r.press(fire=True)

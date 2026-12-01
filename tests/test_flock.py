@@ -108,14 +108,10 @@ class Room:
 def main():
     r = Room()
     lab = r.lab
-    for _ in range(30):
-        lab.frame()
-    for _ in range(3):
-        lab.press("D")                      # the menu's fourth line
-    lab.press(fire=True)
+    lab.enter(4)                        # through the harbour's list, A to Z
     for _ in range(60):
         lab.frame()
-    r.results.append((lab.z("room") == 4 and lab.z("FST") == 0, "the menu's fourth line opens the Flock's help page"))
+    r.results.append((lab.z("room") == 4 and lab.z("FST") == 0, "the harbour's list opens the Flock's help page"))
     r.press(fire=True)
     r.run(400)
     r.stage("left alone")

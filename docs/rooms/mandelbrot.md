@@ -35,7 +35,7 @@ Then set DETAIL to HIGH for the picture with four times the dots, which the shor
 | Fire, held two thirds of a second | Pause | |
 | Stick | Move the dot, a dot a frame | Left, right: choose a knob. Up, down: change it. The picture starts again, still paused |
 | Reset | Back to the view VIEW has, not zoomed | The same |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 Tap to act on the dot, hold to pause: the same as Life, where a tap acts on the cell under the cursor and holding fire runs.
 

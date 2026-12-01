@@ -34,7 +34,7 @@ Against white at random it learns more slowly, because a random player seldom sh
 | Fire, a tap | On your pawn: choose it (it shows denser). Then on a square it can move to: move. Anywhere else: put it back. At a game's end: the next game now | Go on |
 | Fire, held two thirds of a second | Pause | |
 | Reset | Forget: every box full again, the counts at nought. The knobs stay | The same |
-| Select | Back to the menu | Back to the menu |
+| Select | Back to the map | Back to the map |
 
 | Knob | Values | Starts at |
 |---|---|---|

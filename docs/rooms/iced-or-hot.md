@@ -30,7 +30,7 @@ Before the room starts, a help page: what the axes mean, what lit means, and "FI
 | Left, right, while paused | Choose a knob |
 | Up, down, while paused | Change it. The network starts again from the same start |
 | Reset | The next start: new random weights from the next seed in a fixed list, then paused |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 Knobs: **HIDDEN** 0 to 4 (0 is one neuron), starting at 0. **RATE** 1, 2, 4, 8, 16, starting at 16. **START**, which start of the fixed list is in use; Reset moves it on. Starts come from the LFSR in `../04-maths-spec.md`, so start 3 is the same network on every console and in the Python model.
 

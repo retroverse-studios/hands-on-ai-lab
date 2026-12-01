@@ -39,7 +39,7 @@ Pay is in thousands of dollars. AXIS is what the picture's full width stands for
 | Left, right | The owner's pay, 5 a push, from 40 to 2,000. Held, it goes on, after a while by 25 and then by 100. Bottom to top takes about four seconds |
 | Fire | The other axis |
 | Reset | The owner's pay back to 260 |
-| Select | Back to the menu |
+| Select | Back to the map |
 
 No knob line: the stick is the owner's pay.
 
