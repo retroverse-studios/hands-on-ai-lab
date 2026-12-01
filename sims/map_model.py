@@ -39,7 +39,7 @@ NAMES = {1: "ICED OR HOT", 2: "CHAOS GAME", 3: "K-MEANS STEPPER", 4: "FLOCK", 5:
          6: "DIVIDING LINE", 7: "LIFE", 8: "DATASAURUS", 9: "BEST FIT", 10: "MEAN VS MEDIAN",
          11: "NEARLY ENGLISH", 12: "MANDELBROT", 13: "TINY GPT", 14: "EVERY TOWN", 15: "MATCHBOXES",
          16: "MOUSE IN A MAZE", 17: "MEMORY THAT REPAIRS", 18: "LANGTON'S ANT", 19: "ONE-LINE WORLDS",
-         20: "THRESHOLD DIAL", 21: "TWELVE STEPS", 22: "NEXT WORD", 23: "BALL ON A SLOPE"}
+         20: "THRESHOLD DIAL", 21: "TWELVE STEPS", 22: "NEXT WORD", 23: "BALL ON A SLOPE", 24: "RIGGED EXAM", 25: "BIASED COIN"}
 NROOMS = len(NAMES)
 AZ = sorted(NAMES, key=lambda r: NAMES[r])          # the harbour's list
 
@@ -47,10 +47,10 @@ AZ = sorted(NAMES, key=lambda r: NAMES[r])          # the harbour's list
 # their rooms. (cx, cy) the middle, (rx, ry) the half widths.
 ISLANDS = [
     ("SIMPLE RULES SURPRISE", "RULES", (15, 12), (13, 7), [7, 18, 19, 4, 2]),
-    ("HOW A MACHINE LEARNS", "LEARNS", (48, 12), (13, 7), [6, 1, 23, 5, 17]),
+    ("HOW A MACHINE LEARNS", "LEARNS", (48, 12), (13, 7), [6, 1, 23, 5, 17, 25]),
     ("WORDS", "WORDS", (81, 12), (12, 7), [11, 22, 13, 21]),
     ("LEARNING BY TRYING", "TRYING", (15, 42), (13, 7), [15, 16, 14, 12]),
-    ("NUMBERS THAT FOOL YOU", "NUMBERS", (48, 42), (13, 7), [8, 10, 9, 3, 20]),
+    ("NUMBERS THAT FOOL YOU", "NUMBERS", (48, 42), (13, 7), [8, 10, 9, 3, 20, 24]),
 ]
 WOBBLE = (0.4, 2.1, 4.6, 1.2, 3.3)
 WHIRL = (82, 35)                                    # the whirlpool's middle

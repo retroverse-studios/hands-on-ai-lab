@@ -39,6 +39,8 @@ import drift_model   # noqa: E402
 import nextword_model  # noqa: E402
 import slope_model   # noqa: E402
 import map_model     # noqa: E402
+import exam_model    # noqa: E402
+import coin_model    # noqa: E402
 
 
 def main(out):
@@ -234,6 +236,8 @@ def main(out):
     nextword(out)
     slope(out)
     map_(out)
+    exam(out)
+    coin(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
@@ -304,6 +308,82 @@ def map_(out):
         for i, t in enumerate(strs):
             assert len(t) <= 24, t
             f.write(f'MStr{i}   .byte "{t.ljust(24)}"\n')
+
+
+def exam(out):
+    """Rigged exam: the training points, squares and the cells' middles for
+    the room's slice; the test points, where each point is drawn, which
+    cells a point covers, and the text, for its data slice."""
+    m = exam_model
+    b = lambda name, v: f"{name} .byte " + ",".join(str(x) for x in v) + "\n"
+    with open(os.path.join(out, "exam_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/exam_model.py. Do not edit.\n")
+        f.write(b("ExPX   ", [p[0] for p in m.TRAIN]))
+        f.write(b("ExPY   ", [p[1] for p in m.TRAIN]))
+        f.write(b("ExPK   ", [p[2] for p in m.TRAIN]))
+        n = m.HI - m.LO + 1
+        f.write(b("ExSqLo ", [(d * d) & 255 for d in range(n)]))
+        f.write(b("ExSqHi ", [(d * d) >> 8 for d in range(n)]))
+        f.write(b("ExKs   ", m.KS))
+    def bits(cells):
+        out = []
+        for i in range(72):
+            out.append(sum(0x80 >> j for j in range(8) if ((8 * i + j) % 32, (8 * i + j) // 32) in cells))
+        return out
+    with open(os.path.join(out, "exam_data.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/exam_model.py. Do not edit.\n")
+        f.write(b("ExTX   ", [p[0] for p in m.TEST]))
+        f.write(b("ExTY   ", [p[1] for p in m.TEST]))
+        f.write(b("ExTK   ", [p[2] for p in m.TEST]))
+        pts = m.TRAIN + m.TEST
+        f.write(b("ExAK   ", [p[2] for p in pts]))
+        f.write(b("ExQX   ", m.QX))
+        f.write(b("ExQY   ", m.QY))
+        f.write("; Each k's map in the rooms' RAM: 72 bytes, three to a page.\n")
+        f.write(b("ExFPage", [s // 3 for s in range(7)]))
+        f.write(b("ExFOff ", [72 * (s % 3) for s in range(7)]))
+        f.write(b("ExDX   ", [m.dot_x(p[0]) for p in pts]))
+        f.write(b("ExDY   ", [m.dot_y(p[1]) for p in pts]))
+        f.write("; The cells whose dot a point stands on, for each set: bit 7 first.\n")
+        f.write(b("ExMask0", bits(m.MASK[0])))
+        f.write(b("ExMask1", bits(m.MASK[1])))
+        lines = (list(m.HELP) + list(m.VERDICTS) + ["TRAIN      % TEST      %", "SCORING     OF 126",
+                 "K     TRAIN    WRONG", "K     TEST     WRONG"])
+    with open(os.path.join(out, "exam_text.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/exam_model.py. Do not edit.\n")
+        f.write("; Rigged exam's text, in Memory that repairs' text slice: 24 characters a line,\n")
+        f.write("; the help page, the verdicts, then templates.\n")
+        f.write("ExFar\n")
+        for t in lines:
+            assert len(t) <= 24, t
+            f.write(f'        .byte "{t.ljust(24)}"\n')
+
+
+def coin(out):
+    """Biased coin: -ln p and -ln (1 - p) for each column, the heights, the
+    coin's thresholds and the priors, for its slice; its text for the next."""
+    m = coin_model
+    b = lambda name, v: f"{name} .byte " + ",".join(str(x) for x in v) + "\n"
+    with open(os.path.join(out, "coin_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/coin_model.py. Do not edit.\n")
+        f.write(f"BC_COIN0 = {m.START_COIN}\nBC_SURE0 = {m.START_SURE}\nBC_NSURE = {len(m.SURES)}\n")
+        f.write(f"BC_MAXN = {m.MAXN}\nBC_HELD = {m.HELD}\n")
+        f.write(b("BcL1Lo", [v & 255 for v in m.L1]))
+        f.write(b("BcL1Hi", [v >> 8 for v in m.L1]))
+        f.write(b("BcL2Lo", [v & 255 for v in m.L2]))
+        f.write(b("BcL2Hi", [v >> 8 for v in m.L2]))
+        f.write(b("BcTH  ", m.TH[:20]))
+        f.write(b("BcHalf", [n // 2 for n in m.SURES]))
+        f.write(b("BcSures", m.SURES))
+        f.write(b("BcMarkX", [min(m.W - 1, c * m.W // 20) for c in range(20)]))
+    with open(os.path.join(out, "coin_text.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/coin_model.py. Do not edit.\n")
+        f.write("; Biased coin's text: the help page, then the templates of its three lines.\n")
+        f.write(b("BcHT  ", m.HT))
+        f.write("BcFar\n")
+        for t in list(m.HELP) + [f"OPEN {'':4}     SURE", f"TOSSES {'':3}  HEADS", f"COIN {'':4}  SURE AS"]:
+            assert len(t) <= 24, t
+            f.write(f'        .byte "{t.ljust(24)}"\n')
 
 
 def nextword(out):

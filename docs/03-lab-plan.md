@@ -76,7 +76,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Peg board** (Galton) | Balls fall through pegs and build a bell curve | Rows of pegs, the chance of bouncing left, so you can lean the curve | None |
 | **Random walkers** | Walkers leave the middle and spread | Number, lean in each direction | None |
 | **Twelve steps** (built, `rooms/twelve-steps.md`, Drift Compounds from AI Toys, with its runs) | A hundred beads down a 12-step track. At 95% a step, 54 arrive right and 46 silently wrong | Reliability per step, reviews | Place the reviews |
-| **Biased coin** (Bayes) | A coin of hidden bias is tossed, and a curve of belief about its bias narrows | How sure you are before the first toss, and what you believe | Toss it with fire. In two-player mode one player sets the hidden bias |
+| **Biased coin** (Bayes; built, `rooms/biased-coin.md`) | A coin of hidden bias is tossed, and a curve of belief about its bias narrows | How sure you are before the first toss, and what you believe | Toss it with fire. In two-player mode one player sets the hidden bias |
 
 ### Data and doubt (from AI Toys)
 
@@ -85,7 +85,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Threshold dial** (built, `rooms/threshold-dial.md`, with the toy's data) | Two histograms, good units and faulty ones, and a threshold. The best headline accuracy ships 29 of 50 faults, and flagging nothing scores 95% | The threshold | None |
 | **Datasaurus** (built, `rooms/datasaurus.md`) | Thirteen shapes with the same means, spreads and correlation | Which shape | None |
 | **Mean vs median** (built, `rooms/mean-vs-median.md`) | Twenty-one salaries. Raise the owner's: the mean runs off, the median stays | The owner's pay | None |
-| **Rigged exam** (Overfit) | Nearest neighbours. At k = 1, 100% on the training data, islands round every noisy point, and the test score falls | k, show the test data | None |
+| **Rigged exam** (Overfit, from AI Toys; built, `rooms/rigged-exam.md`, with its points) | Nearest neighbours. At k = 1, 100% on the training data, islands round every noisy point, and the test score falls | k, show the test data | None |
 
 ### Search and shape
 
@@ -138,7 +138,7 @@ Nothing in it computes. The 6507 does every sum, and the cartridge only holds mo
 
 The self-test runs code in every ROM slice, reads three bytes of each, and fills and checks all 32 RAM banks. A copy built wrong on purpose shows red, so a pass means something. Gopher2600 fails only ROM slices 64 and up, so it handles 128K at most.
 
-**So: 128K.** Settled 2026-11-29. That is twice the guess of what the lab needs, and both emulators run it. More would buy little: the rooms are small programs, and the largest things that might grow (ELIZA's script, Shannon's texts, the AtariVox's words) are a few K each. Past 128K Gopher2600 stops working, and so would B3/S23's picture checks.
+**So: 128K.** Settled 2026-11-29. (**Update, 2026-12-01:** 256K, once the 128K was full: decision 53.) That is twice the guess of what the lab needs, and both emulators run it. More would buy little: the rooms are small programs, and the largest things that might grow (ELIZA's script, Shannon's texts, the AtariVox's words) are a few K each. Past 128K Gopher2600 stops working, and so would B3/S23's picture checks.
 
 **B3/S23's 96 by 80 picture moves across almost unchanged.** Its kernel reads twelve column arrays by address. On 3E they are read at `$F000` instead of `$F400`, and the RAM is switched in by a write to `$3E` instead of a read of `$FFE7`. `tests/3e/gridtest.asm` is that kernel with those two changes, and it draws a test picture exactly.
 

@@ -14,10 +14,10 @@ MJ_HUTS = 1                     ; the huts of the rooms visited, one a unit
 MJ_BOAT = 2                     ; the boat drawn, and where it is
 MJ_IDLE = 3
 MJ_MOVE = 4                     ; the boat taken off the picture and moved
-MT_NEED = TEXT_TICKS + 2        ; a step of a text line: built, or half of it drawn
+MT_NEED = 40                    ; a step of a text line, built or half drawn: 37.6 at most, measured
 MAP_MAGIC = $A7
 
-MNeed   .byte 11, 5, 26, 0, 12  ; each job's longest, measured, plus 2
+MNeed   .byte 12, 5, 38, 0, 21  ; each job's longest, measured, plus 2
 
         SUBROUTINE
 MapInit clc
@@ -709,8 +709,8 @@ MBuild  lda MSCREEN
         jmp MStrCopy
 
 ; The rooms' names, in the menu's slice, by room number.
-MNameLo .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12, <I13, <I14, <I15, <I16, <I17, <I18, <I19, <I20, <I21, <I22
-MNameHi .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12, >I13, >I14, >I15, >I16, >I17, >I18, >I19, >I20, >I21, >I22
+MNameLo .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12, <I13, <I14, <I15, <I16, <I17, <I18, <I19, <I20, <I21, <I22, <I23, <I24
+MNameHi .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12, >I13, >I14, >I15, >I16, >I17, >I18, >I19, >I20, >I21, >I22, >I23, >I24
 
         include "map_tables.inc"
         SUBROUTINE

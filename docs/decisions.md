@@ -420,6 +420,10 @@ The same map, with each lab's own islands, is to open Hands-on Security Lab and 
 
 When the 128K is full the cartridge goes to 256K, still 3E. Before that build is published a test build goes to Michael for his flash cartridges. Past 128K, Gopher2600 no longer runs the cartridge, so the format check has one emulator, not two.
 
+**Update, 2026-12-01:** the 128K is full with Rigged exam. A 256K test build, the same cartridge with Rigged exam's data slice moved to slice 100, past the 128K line, runs in the 6507 model and the atari-2600 checker. It waits for Michael's UnoCart, PlusCart and Harmony before the cartridge moves to 256K.
+
+**Update, 2026-12-01:** Michael: "it's a pretty unique concept, so I guess it's okay to go to 256K." The cartridge is now 256K, 128 slices, with 64 free. Gopher2600 runs only to 128K, so `make test`'s check of the 3E format in two emulators uses the kit's own test ROMs; this cartridge is played by the checker's emulator and the 6507 model. The forum reports that the Harmony has trouble with 3E past 32K (`03-lab-plan.md`) still want his hardware.
+
 ## 54. Scanlines or flicker, chosen at the lighthouse
 
 **Status:** Accepted, 2026-12-01. Michael asked for "a simple settings option for flicker or line".
@@ -427,6 +431,14 @@ When the 128K is full the cartridge goes to 256K, still 3E. Before that build is
 The kit can draw the picture both ways and switch while it runs (`KIT_DISPLAY_SWITCH`, added for Phosphor Deep). The map's lighthouse switches it, and the choice holds in every room until the console is switched off. Scanlines at power on: every dot is lit on every frame, so nothing flickers.
 
 The switch costs the fixed slice about 160 bytes, and it had 30. The room came from three changes to the kit and two here: the kit may leave out `MulSA`, which this cartridge never calls (`KIT_NO_MULSA`, 43 bytes); `FlipDot` moved into the kit and shares `Unplot`'s code (53 bytes, and `Unplot` about 17 cycles slower, so Mean vs median's drawing step now waits for 43 ticks, not 39); the scanline loop's page gap holds the picture's tables (32); `DataStr` reaches the strings' slice through a shared entry of `Far`, `GpFar` shares `Far`'s ending, and the network's two table reads may change Y (about 20); and Iced or hot's `doh`, only ever the sign of `dol`, is worked out instead of kept, which gave the switch its byte of zero page. None of it makes the stack deeper. 4 bytes of the fixed slice are left, so whatever comes next for the fixed slice must first find its own room.
+
+## 55. Rigged exam: the toy's points, the console's neighbours
+
+**Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Overfit's points, remade from its seeded generator, scaled by 219 so that whole-number distances give the toy's table of train and test accuracy exactly. The console finds every point's k nearest itself, by counting distances into buckets a hex digit at a time, and keeps each k's scores and map in the rooms' RAM. Pluses and boxes for the toy's circles and squares, a dot in each cell called a box, and the points it gets wrong blink, where the toy rings them in red. Train or test points one at a time, by fire; the toy also shows both. It sits on Numbers that fool you, beside Threshold dial. It fills the 128K: its text went into Memory that repairs' text slice, and the next room needs the 256K build (decision 53). `rooms/rigged-exam.md`.
+
+## 56. Biased coin: two believers, one coin
+
+**Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Not from AI Toys. Bayes' rule shown as two Beta curves watching the same tosses: OPEN with a flat start, SURE as sure the coin is fair as if it had seen N tosses, N from 2 to 100. Each curve is drawn to the same height, so its width is its sureness; the guesses are the means. The coin's real bias is shown under the axis, not hidden: the gap between belief and truth is the point, and hiding it is left for a two-player mode. The dice start the same each time (the register at 163), so the moment, 7 heads in 10, can be shown in class. On the island How a machine learns. `rooms/biased-coin.md`.
 
 ## Not yet decided
 

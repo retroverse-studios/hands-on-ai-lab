@@ -2,13 +2,13 @@
 
 Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to turn. No processor in the cartridge: the console's own 6507 does every sum.
 
-**▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (128K, cartridge type 3E)
+**▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (256K, cartridge type 3E)
 
 **Status, 2026-12-01: early build 0.5.** It opens on a map. Sail the boat to one of five islands, each a theme, and fire to land and see its rooms: Simple rules, big surprises; How a machine learns; Words; Learning by trying; Numbers that fool you. The harbour lists every room A to Z, the whirlpool goes to one you have not seen yet, and the lighthouse switches the picture between scanlines and flicker. Each room you visit fills a hut on its island.
 
 ![The map](assets/map.png) ![The harbour's list](assets/map-harbour.png)
 
-Twenty-three rooms so far, each checked against a Python model of itself:
+Twenty-five rooms so far, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -34,7 +34,10 @@ Twenty-three rooms so far, each checked against a Python model of itself:
 - **Next word.** From the AI Toys toy Next Token, with its tables and dice: a language model's odds for the next word, and a roll. The capital of Australia is Canberra; the same prompt again, Sydney, which sat at 24% all along. HEAT flattens or sharpens the odds, and the console works out every share and every roll itself.
 - **Ball on a slope.** From the AI Toys toy Gradient Descent, with its curve: a ball steps downhill by the slope under it. Dropped at 8.8 it settles in the shallow valley; dropped at 1.0, in the deep one, at less than half the error. Too big a step throws it off the edge or keeps it bouncing. The console works out the curve, the slope and every step itself.
 
-About 12 more rooms are planned (`docs/03-lab-plan.md`).
+- **Rigged exam.** From the AI Toys toy Overfit, with its points: nearest neighbours, k from 31 down to 1. At k = 1 it scores 100% on the points it learnt from, grows islands round the stray ones, and gets 73.3% of fresh points right, where k = 9 gets 91.7%. The console finds every point's nearest neighbours itself, and the toy's whole table comes out.
+- **Biased coin.** Two believers watch the same tosses: OPEN starts with no idea, SURE starts as sure the coin is fair as if it had seen 50 tosses. Their beliefs are curves, and each toss bends both by Bayes' rule. After 10 tosses they disagree, 0.67 and 0.53; after 200, both are thin spikes near the coin's 0.70.
+
+About 10 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K since it filled 128K.
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -55,6 +58,8 @@ About 12 more rooms are planned (`docs/03-lab-plan.md`).
 ![Twelve steps: no reviews](assets/steps-none.png) ![Twelve steps: four reviews](assets/steps-four.png)
 ![Next word: Canberra](assets/nextword-canberra.png) ![Next word: Sydney](assets/nextword-sydney.png)
 ![Ball on a slope: the shallow valley](assets/slope-shallow.png) ![Ball on a slope: the deep valley](assets/slope-deep.png)
+![Rigged exam at k = 9](assets/exam-9.png) ![Rigged exam at k = 1, the test points](assets/exam-1.png)
+![Biased coin after 10 tosses](assets/coin-10.png) ![Biased coin after 200 tosses](assets/coin-200.png)
 
 ## What is checked
 
@@ -84,6 +89,8 @@ About 12 more rooms are planned (`docs/03-lab-plan.md`).
 - **Twelve steps.** At each reliability and set of reviews tried, the runs right, both lines of text and every dot (boxes, flags, brackets, solid and hollow beads) equal `sims/drift_model.py`'s, which reproduces the toy's 54, 64, 65, 90 and 100 (`tests/test_steps.py`).
 - **Next word.** At every push the sentence, the chart (labels, percents, the mark and every dot of the bars) and both lines equal `sims/nextword_model.py`'s, rolled with the toy's dice, at every HEAT and on every prompt; the capital of Australia comes out Canberra, then Sydney, as in the toy (`tests/test_nextword.py`).
 - **Ball on a slope.** At every push every dot of the curve, the ball and the footprints, every line of text and where the ball is equal `sims/slope_model.py`'s, which reproduces the toy's five runs with their step counts: 14, 7, 1, 200 and 113 (`tests/test_slope.py`).
+- **Rigged exam.** At every push every dot of the map and the points, every line of text and which points blink equal `sims/exam_model.py`'s, which reproduces the toy's table of train and test accuracy at all seven k, with its sweet spot at k = 9 (`tests/test_exam.py`).
+- **Biased coin.** At every push every dot of both curves, the axis and the coin's mark, every line of text and the tosses equal `sims/coin_model.py`'s, which checks that the lowest point of each curve is always found where the console looks for it (`tests/test_coin.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.
