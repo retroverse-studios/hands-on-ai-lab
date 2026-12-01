@@ -16,7 +16,7 @@ OW_RULE  = 1                    ; the rule's pattern OLK drawn
 OW_FIRST = 2                    ; the first row
 OW_RUN   = 3                    ; making rows, a sixth (OLK) at a time
 ; Timer ticks each needs: its longest time measured with `make run`, plus 2.
-OlNeed  .byte 16, 27, 24, 33
+OlNeed  .byte 16, 27, 46, 33    ; OlFirst from random cells: 43.7, measured 2026-12-01
 
 ; ---------------------------------------------------------------- start
         SUBROUTINE

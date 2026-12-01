@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-ai.retroverse.studio/assets/art/hero-c.jpg">
 <meta property="og:url" content="https://hands-on-ai.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Machines that learn, on an Atari 2600. Twenty-five rooms so far, each one idea about AI you can play with. The console does every sum.">
+<meta name="description" content="Machines that learn, on an Atari 2600. Twenty-six rooms so far, each one idea about AI you can play with. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a040'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, in the manner of The Deep Six
@@ -164,7 +164,7 @@ footer p { max-width: 48rem; }
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Twenty-five are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>Twenty-six are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -391,6 +391,15 @@ footer p { max-width: 48rem; }
       <div class="where">How a machine learns</div>
       <p><b>Bayes' rule, as two curves.</b> OPEN starts with no idea about the coin; SURE starts sure it is fair. They watch the same tosses. After 7 heads in 10 they still disagree, 0.67 against 0.53; after 200 tosses both are thin spikes near the coin's real 0.70. The console works out every curve.</p>
     </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 26</span><span class="b-no">26</span>
+        <span class="b-title">Good or bad</span><span class="b-tag">It adds, it does not read</span><span class="b-rules"></span>
+        <img src="assets/words-notgood.png" alt="Twelve words with weights, a meter, and the phrase NOT GOOD, which the model says is good"></span>
+      <div class="no">26 &middot; Playable</div>
+      <h3>Good or bad</h3>
+      <div class="where">Words</div>
+      <p><b>A sentiment model of the simplest kind.</b> Every word has a weight and a phrase is good or bad by their sum, so NOT GOOD comes out good. Teach it with thumbs up and down and it learns from its mistakes, but no weights can get GOOD, BAD, NOT GOOD and NOT BAD all right. A sum of words cannot say "not".</p>
+    </li>
   </ul>
 
   <h2>And the rest of the plan</h2>
@@ -399,7 +408,7 @@ footer p { max-width: 48rem; }
     <div><b>Simple rules, lifelike results</b>Wires and brains &middot; Breeding</div>
     <div><b>Chance and belief</b>Darts for pi &middot; Peg board &middot; Random walkers</div>
     <div><b>Search and shape</b>Julia sets</div>
-    <div><b>Words</b>Good or bad &middot; Real or fake &middot; Tokens &middot; ELIZA</div>
+    <div><b>Words</b>Real or fake &middot; Tokens &middot; ELIZA</div>
   </div>
   <p>Several rooms are the 2600 versions of Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
 </section>

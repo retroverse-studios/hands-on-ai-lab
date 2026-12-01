@@ -41,6 +41,7 @@ import slope_model   # noqa: E402
 import map_model     # noqa: E402
 import exam_model    # noqa: E402
 import coin_model    # noqa: E402
+import words_model   # noqa: E402
 
 
 def main(out):
@@ -238,6 +239,7 @@ def main(out):
     map_(out)
     exam(out)
     coin(out)
+    words(out)
     seeds = nn_model.SEEDS[:16]
     with open(os.path.join(out, "starts.inc"), "w") as f:
         f.write("; made by tools/make_tables.py from sims/nn_model.py SEEDS[0:16]. Do not edit.\n")
@@ -382,6 +384,23 @@ def coin(out):
         f.write(b("BcHT  ", m.HT))
         f.write("BcFar\n")
         for t in list(m.HELP) + [f"OPEN {'':4}     SURE", f"TOSSES {'':3}  HEADS", f"COIN {'':4}  SURE AS"]:
+            assert len(t) <= 24, t
+            f.write(f'        .byte "{t.ljust(24)}"\n')
+
+
+def words(out):
+    """Good or bad: the words and their starting weights for its slice, its
+    text for the next."""
+    m = words_model
+    with open(os.path.join(out, "words_tables.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/words_model.py. Do not edit.\n")
+        f.write("GbStartW .byte " + ",".join(str(v & 255) for v in m.START) + "\n")
+        f.write("GbNames .byte " + ",".join(f'"{w.ljust(5)}"' for w in m.WORDS) + "\n")
+    with open(os.path.join(out, "words_text.inc"), "w") as f:
+        f.write("; made by tools/make_tables.py from sims/words_model.py. Do not edit.\n")
+        f.write("; Good or bad's text: the help page, the meter's ends, and the question.\n")
+        f.write("GbFar\n")
+        for t in list(m.HELP) + ["BAD                 GOOD", "UP: GOOD     DOWN: BAD"]:
             assert len(t) <= 24, t
             f.write(f'        .byte "{t.ljust(24)}"\n')
 

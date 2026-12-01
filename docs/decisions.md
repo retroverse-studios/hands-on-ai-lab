@@ -446,9 +446,13 @@ The switch costs the fixed slice about 160 bytes, and it had 30. The room came f
 
 - **One cartridge.** It is a classroom tool: one file, one map, one A to Z list. The rooms are not a story, so an arc laid over several cartridges would be decoration.
 - **The manual says what happened.** It began as one 4K room and grew to 256K. No cartridge sold in the 2600's lifetime came near that, the largest being 32K, so a publisher of 1983 would have needed five or six. It fits on one because homebrew makers took the 2600 further after its makers stopped: AI is a modern idea, so it runs on the modern 2600. The islands came about as a way to organise the rooms, for exploring them and for demos (decision 52).
-- **The arc is the history of AI**, from Bayes in 1763 to the chat models of the 2020s, a room for each step, in a table in the manual. Fourteen of the twenty-five ideas are younger than the console. The series of labs, AI, Security and Algorithms, is the multi-cartridge story, and it is real.
+- **The arc is the history of AI**, from Bayes in 1763 to the chat models of the 2020s, a room for each step, in a table in the manual. Fourteen of the twenty-five ideas were younger than the console (fifteen of twenty-six with Good or bad). The series of labs, AI, Security and Algorithms, is the multi-cartridge story, and it is real.
 
 `MANUAL.md`.
+
+## 58. Good or bad: the perceptron with words for inputs
+
+**Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Twelve words of five letters at most, with starting weights from +3 to -3 and NOT, VERY, GAME and MUSIC at 0; phrases of up to four words; a meter for the sum. Teaching by the perceptron's rule, only on a mistake, a step a word, held within -9 and 9. The moment is two-fold: NOT GOOD is good because the model adds, and no weights get the four phrases GOOD, BAD, NOT GOOD and NOT BAD right, the drinks problem of Iced or hot in words. On the island Words. `rooms/good-or-bad.md`.
 
 ## Not yet decided
 
