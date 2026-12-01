@@ -1,8 +1,8 @@
 """The map: the reference model of room 0.
 
-    python3 sims/map_model.py [preview.png]
+    python3 sims/lab_map.py [preview.png]
 
-The cartridge opens on a map of five islands (decision 52). A boat sails
+The cartridge opens on a map of six islands (decisions 52 and 61). A boat sails
 the sea; fire on an island lands there and lists its rooms. A whirlpool
 goes to a room not yet seen, the harbour lists every room A to Z, and the
 lighthouse switches the picture between scanlines and flicker.
@@ -40,24 +40,36 @@ NAMES = {1: "ICED OR HOT", 2: "CHAOS GAME", 3: "K-MEANS STEPPER", 4: "FLOCK", 5:
          11: "NEARLY ENGLISH", 12: "MANDELBROT", 13: "TINY GPT", 14: "EVERY TOWN", 15: "MATCHBOXES",
          16: "MOUSE IN A MAZE", 17: "MEMORY THAT REPAIRS", 18: "LANGTON'S ANT", 19: "ONE-LINE WORLDS",
          20: "THRESHOLD DIAL", 21: "TWELVE STEPS", 22: "NEXT WORD", 23: "BALL ON A SLOPE", 24: "RIGGED EXAM", 25: "BIASED COIN", 26: "GOOD OR BAD", 27: "WORD PIECES", 28: "BREEDING"}
+NAMES[29] = "DARTS FOR PI"
+NAMES[30] = "PEG BOARD"
+NAMES[31] = "RANDOM WALKERS"
+NAMES[32] = "WIRES AND BRAINS"
+NAMES[33] = "THE DRINK MIXER"
+NAMES[34] = "ELIZA"
+NAMES[35] = "TWENTY QUESTIONS"
+NAMES[36] = "REAL OR FAKE"
 NROOMS = len(NAMES)
 AZ = sorted(NAMES, key=lambda r: NAMES[r])          # the harbour's list
 
 # The islands: their names, their label on the map, where they are, and
 # their rooms. (cx, cy) the middle, (rx, ry) the half widths.
 ISLANDS = [
-    ("SIMPLE RULES SURPRISE", "RULES", (15, 12), (13, 7), [7, 18, 19, 4, 2]),
-    ("HOW A MACHINE LEARNS", "LEARNS", (48, 12), (13, 7), [6, 1, 23, 5, 17, 25]),
-    ("WORDS", "WORDS", (81, 12), (12, 7), [11, 22, 13, 21, 26, 27]),
-    ("LEARNING BY TRYING", "TRYING", (15, 42), (13, 7), [15, 16, 14, 12, 28]),
-    ("NUMBERS THAT FOOL YOU", "NUMBERS", (48, 42), (13, 7), [8, 10, 9, 3, 20, 24]),
+    ("SIMPLE RULES SURPRISE", "RULES", (15, 10), (13, 6), [7, 18, 19, 4, 32]),
+    ("HOW A MACHINE LEARNS", "LEARNS", (48, 10), (13, 6), [6, 1, 23, 5, 17, 25, 33]),
+    ("WORDS", "WORDS", (81, 10), (12, 6), [11, 22, 13, 21, 26, 27, 34]),
+    ("LEARNING BY TRYING", "TRYING", (15, 32), (13, 6), [15, 16, 14, 12, 28, 35, 36]),
+    ("NUMBERS THAT FOOL YOU", "NUMBERS", (48, 32), (13, 6), [8, 10, 9, 3, 20, 24]),
+    ("CHANCE MAKES SHAPES", "CHANCE", (81, 32), (12, 6), [2, 29, 30, 31]),
 ]
-WOBBLE = (0.4, 2.1, 4.6, 1.2, 3.3)
-WHIRL = (82, 35)                                    # the whirlpool's middle
-LIGHT = (71, 58)                                    # the lighthouse's foot
-START = (86, 50)                                    # the boat, in the harbour
+NISLE = len(ISLANDS)
+WOBBLE = (0.4, 2.1, 4.6, 1.2, 3.3, 5.5)
+WHIRL = (14, 55)                                    # the whirlpool's middle
+LIGHT = (46, 62)                                    # the lighthouse's foot
+START = (86, 53)                                    # the boat, in the harbour
+HARBOUR_BOX = (64, 49, 95, 63)
+LIGHT_BOX = (36, 47, 56, 63)
 
-SEA, HARBOUR, WHIRLPOOL, LIGHTHOUSE = 0, 6, 7, 8
+SEA, HARBOUR, WHIRLPOOL, LIGHTHOUSE = 0, NISLE + 1, NISLE + 2, NISLE + 3
 HULL = [(-1, 0), (0, 0), (1, 0), (2, 0), (0, 1), (1, 1)]
 
 STATUS = {SEA: "    HANDS-ON AI LAB", HARBOUR: "HARBOUR: EVERY ROOM", WHIRLPOOL: "WHIRLPOOL",
@@ -164,12 +176,12 @@ def build():
         for y in range(59, 64):
             if y == 59 or (x + y) % 2 == 0:
                 pic.add((x, y))
-    for y in range(54, 59):
-        pic.add((82, y))
+    for y in range(56, 59):
+        pic.add((80, y))
         pic.add((90, y))
-    for x in range(82, 91):
-        pic.add((x, 54))
-    boxes += [(78, 47, 95, 63), whirl_box, (63, 42, 77, 63)]    # harbour, whirlpool, lighthouse
+    for x in range(80, 91):
+        pic.add((x, 56))
+    boxes += [HARBOUR_BOX, whirl_box, LIGHT_BOX]
     boxes = [(max(0, a), max(0, b), min(W - 1, c), min(H - 1, d)) for (a, b, c, d) in boxes]
     return {(x, y) for (x, y) in pic if 0 <= x < W and 0 <= y < H}, boxes
 
@@ -191,7 +203,7 @@ def line_dots(s, row):
 
 
 def list_rooms(lst):
-    return ISLANDS[lst - 1][4] if lst <= 5 else AZ
+    return ISLANDS[lst - 1][4] if lst <= NISLE else AZ
 
 
 class Map:
@@ -200,7 +212,7 @@ class Map:
     def __init__(self):
         self.bx, self.by = START
         self.seen = set()
-        self.next_screen = 0                        # kept: 0 the sea, 1-5 an island's list, 6 the harbour's
+        self.next_screen = 0                        # kept: 0 the sea, 1-6 an island's list, 7 the harbour's
         self.flicker = 0
         self.open()
 
@@ -220,7 +232,7 @@ class Map:
 
     def status(self):
         reg = self.region()
-        if 1 <= reg <= 5:
+        if 1 <= reg <= NISLE:
             return ISLANDS[reg - 1][0]
         return STATUS[reg]
 
@@ -228,7 +240,7 @@ class Map:
         reg = self.region()
         if reg == SEA:
             return f"SEEN {len(self.seen):2d} OF {NROOMS} ROOMS"
-        if 1 <= reg <= 5:
+        if 1 <= reg <= NISLE:
             k, n = self.counts(reg)
             return f"FIRE: LAND   SEEN {k} OF {n}"
         if reg == LIGHTHOUSE:
@@ -241,7 +253,7 @@ class Map:
             return {64: self.status().ljust(WIDTH), 72: self.knob().ljust(WIDTH)}
         rooms = list_rooms(self.screen)
         page = self.sel // PER_PAGE
-        out = {0: (ISLANDS[self.screen - 1][0] if self.screen <= 5 else AZ_TITLE).ljust(WIDTH)}
+        out = {0: (ISLANDS[self.screen - 1][0] if self.screen <= NISLE else AZ_TITLE).ljust(WIDTH)}
         for k in range(PER_PAGE):
             i = page * PER_PAGE + k
             s = ""
@@ -249,7 +261,7 @@ class Map:
                 r = rooms[i]
                 s = "  " + ("*" if r in self.seen else " ") + " " + NAMES[r]
             out[8 + 8 * k] = s.ljust(WIDTH)
-        if self.screen <= 5:
+        if self.screen <= NISLE:
             k, n = self.counts(self.screen)
             out[64] = f"SEEN {k} OF {n}".ljust(WIDTH)
         else:
@@ -288,7 +300,7 @@ class Map:
             self.seen.add(r)
             return r
         reg = self.region()
-        if 1 <= reg <= 6:
+        if 1 <= reg <= HARBOUR:
             self.next_screen = reg
             return 0
         if reg == WHIRLPOOL:
@@ -323,7 +335,7 @@ def whirl_choice(frame, seen):
     not seen, counting on and round."""
     r = frame & 31
     if r >= NROOMS:
-        r -= NROOMS
+        r -= NROOMS                                 # with 32 rooms or more, never
     for k in range(NROOMS):
         room = (r + k) % NROOMS + 1
         if room not in seen:
@@ -349,7 +361,7 @@ def checks():
     out.append((all(where(x, y) == i + 1 for i, isle in enumerate(ISLANDS) for (_, x, y) in huts(isle)),
                 "every hut is inside its island's box"))
     out.append((where(*START) == HARBOUR, "the boat starts in the harbour"))
-    over = [(i, j) for i in range(5) for j in range(i + 1, 8)
+    over = [(i, j) for i in range(NISLE) for j in range(i + 1, NISLE + 3)
             if not (BOXES[i][2] < BOXES[j][0] or BOXES[j][2] < BOXES[i][0]
                     or BOXES[i][3] < BOXES[j][1] or BOXES[j][3] < BOXES[i][1])]
     out.append((not over, f"no island's box overlaps another place's: {over}"))

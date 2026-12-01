@@ -2,7 +2,7 @@
 
 The name matches Michael's Python package, Hands on AI. Accepted 2026-11-29.
 
-**Status, 2026-11-29:** proposed. Nothing built. This takes every idea in `01-ideas.md` and `02-neural-net-plan.md`, adds a few, and puts them behind one menu. The aim is that you play with each one rather than just watch it.
+**Status, 2026-12-01:** every room here built, 36 in all (decision 61). First written 2026-11-29, when nothing was built. This takes every idea in `01-ideas.md` and `02-neural-net-plan.md`, adds a few, and puts them behind one menu. The aim is that you play with each one rather than just watch it.
 
 ## What Michael asked for
 
@@ -10,7 +10,7 @@ The name matches Michael's Python package, Hands on AI. Accepted 2026-11-29.
 
 ## The shape of it
 
-**Update, 2026-12-01:** the menu is now a map of five islands, one theme each: decision 52, `rooms/the-map.md`.
+**Update, 2026-12-01:** the menu is now a map of islands, one theme each: five at first (decision 52), six once the last eight rooms came (decision 61), `rooms/the-map.md`.
 
 A title, a menu of rooms grouped by theme, and in each room the same three things:
 
@@ -47,7 +47,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 |---|---|---|---|
 | **Dividing line** (planned as One neuron; a perceptron; built, `rooms/dividing-line.md`, without the second mode) | Two kinds of dot and a line that moves to split them. A second mode from AI Toys' Perceptron: three inputs, three weights, a threshold, and APPROVED or REJECTED | Learning rate. Its two weights and bias, by hand | Place your own dots of either kind, including a set it cannot split |
 | **Iced or hot** (XOR network) | `02-neural-net-plan.md`. The map of answers lights up two corners as it learns | Hidden neurons 0 to 3, learning rate, the puzzle (AND, OR, iced or hot). All 9 weights by hand: can you solve XOR yourself? | Probe any mix on the map and read its answer |
-| **The drink mixer** | It offers drinks, you rate them, it learns your taste and starts guessing | Learning rate, hidden neurons, how many past ratings it remembers | Your thumbs up and down are the training data |
+| **The drink mixer** (built as one neuron, `rooms/drink-mixer.md`) | It offers drinks, you rate them, it learns your taste and starts guessing | Learning rate, hidden neurons, how many past ratings it remembers | Your thumbs up and down are the training data |
 | **Matchboxes** (hexapawn, noughts and crosses; hexapawn built, `rooms/matchboxes.md`) | You play it. It starts out playing at random and strikes out the moves that lose. Gardner's hexapawn machine, Michie's MENACE | Reward and punishment sizes, which game. Let it play itself N games | You are its opponent. View and edit its bead counts |
 | **Mouse in a maze** (Q-learning, new in this form; built, `rooms/mouse-in-a-maze.md`, without drawing walls) | A mouse learns a maze by trial and error, and arrows show its best move from each square | Exploration rate, learning rate, reward for cheese, penalty for traps | Draw the walls, place the cheese and traps, move the cheese and watch it relearn |
 | **Memory that repairs** (Hopfield network; built, `rooms/memory-that-repairs.md`, with 16 pictures drawn in, not by you) | Teach it a few 8 by 8 pictures. Show it a damaged one and it settles to the nearest clean one | How many pictures it holds. Past about one per seven cells it breaks, and that is worth seeing | Draw the pictures, then draw the damage |
@@ -55,7 +55,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Decision tree** (new, `06-more-rooms.md`; built, `rooms/decision-tree.md`) | Two kinds of point, separated by yes or no questions, each a straight line across or down. It steps: a line sweeps, the best stays, each side repeats | Depth, what to do when no question helps, which of four sets | Place your own points. Read the finished tree as its questions |
 | **Ball on a slope** (Gradient Descent, from AI Toys; built, `rooms/ball-on-a-slope.md`, with its curve, step sizes in eight steps) | A ball steps downhill on an error curve. Dropped in one place it settles in a shallow valley, in another the deep one | Where to drop it, step size | Drop it anywhere |
 | **Best fit** (planned as Squares; from AI Toys; built, `rooms/best-fit.md`) | Each point's error drawn as a literal square. Your line against the machine's | None | Your line's two handles, one paddle each |
-| **Twenty questions** (the Animal game, new) | It guesses an animal by yes or no questions. When wrong, it learns your animal and a question that tells it apart | None | You answer. New animals and questions are picked from lists in ROM, since there is no keyboard |
+| **Twenty questions** (the Animal game, new; built with lists for your words, `rooms/twenty-questions.md`) | It guesses an animal by yes or no questions. When wrong, it learns your animal and a question that tells it apart | None | You answer. New animals and questions are picked from lists in ROM, since there is no keyboard |
 
 ### Simple rules, lifelike results
 
@@ -65,16 +65,16 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 | **Flock** (Reynolds' birds) | Sixteen or so birds that keep apart, line up and stay together | The strength of each of the three rules, how far a bird sees, top speed, flock size | You are a hawk and they scatter from you |
 | **Langton's ant** (built, `rooms/langtons-ant.md`, two colours only) | An ant that turns by the colour it stands on, and after a long mess builds a road | The rule as a string of L and R (LLRR, RLR...), number of ants | Place ants, paint cells |
 | **One-line worlds** (rule 30, rule 110; built, `rooms/one-line-worlds.md`) | A row of cells scrolls down the screen, each row made from the one above | The rule's 8 bits, each shown as a little picture of three cells and the cell they make. Flip any one. These are the rule's weights in all but name | Set the first row by hand |
-| **Wires and brains** (Wireworld, Brian's Brain) | Electrons flowing through drawn circuits, or Brian's Brain's restless patterns | Which rule, speed | Draw wires, diodes and gates |
+| **Wires and brains** (Wireworld, Brian's Brain; built, three worlds, `rooms/wires-and-brains.md`) | Electrons flowing through drawn circuits, or Brian's Brain's restless patterns | Which rule, speed | Draw wires, diodes and gates |
 | **Breeding** (Dawkins' biomorphs, new; built, `rooms/breeding.md`, without the mutation size knob) | Nine little creatures on screen. Pick the one you like. It has eight children, each a little different. Repeat | Mutation size | You are the selection. This is the most hands-on room of all |
 
 ### Chance and belief
 
 | Room | What happens | Knobs | Hands on |
 |---|---|---|---|
-| **Darts for pi** | Darts land in a square with a circle in it, and the estimate of pi settles | Darts per frame | Bet a number before it settles |
-| **Peg board** (Galton) | Balls fall through pegs and build a bell curve | Rows of pegs, the chance of bouncing left, so you can lean the curve | None |
-| **Random walkers** | Walkers leave the middle and spread | Number, lean in each direction | None |
+| **Darts for pi** (built, `rooms/darts-for-pi.md`) | Darts land in a square with a circle in it, and the estimate of pi settles | Darts per frame | Bet a number before it settles |
+| **Peg board** (Galton; built, without the rows knob, `rooms/peg-board.md`) | Balls fall through pegs and build a bell curve | Rows of pegs, the chance of bouncing left, so you can lean the curve | None |
+| **Random walkers** (built, sixteen walkers, `rooms/random-walkers.md`) | Walkers leave the middle and spread | Number, lean in each direction | None |
 | **Twelve steps** (built, `rooms/twelve-steps.md`, Drift Compounds from AI Toys, with its runs) | A hundred beads down a 12-step track. At 95% a step, 54 arrive right and 46 silently wrong | Reliability per step, reviews | Place the reviews |
 | **Biased coin** (Bayes; built, `rooms/biased-coin.md`) | A coin of hidden bias is tossed, and a curve of belief about its bias narrows | How sure you are before the first toss, and what you believe | Toss it with fire. In two-player mode one player sets the hidden bias |
 
@@ -101,7 +101,7 @@ Five themes and a sixth for the machine itself. "Knobs" are numbers you set. "Ha
 |---|---|---|---|
 | **Nearly English** (Shannon; built, `rooms/nearly-english.md`) | Letters chosen by which letter tends to follow which. The screen fills with almost-words | Look back one letter or two, which text it counted | Choose the first letter |
 | **Next word** (built, `rooms/next-word.md`, Next Token from AI Toys, with its tables and dice) | Five prompts, each a bar chart of next words. Sample one: Canberra, then Sydney, which sat at 24% all along | Temperature | Sample with fire |
-| **ELIZA** | The 1966 therapist | None | Build a sentence from word lists with the joystick. Last to be built |
+| **ELIZA** (built from two word lists, `rooms/eliza.md`) | The 1966 therapist | None | Build a sentence from word lists with the joystick. Last to be built |
 | **Tiny transformer** (new, `06-more-rooms.md`; built as Tiny GPT, `rooms/tiny-gpt.md`) | A GPT of 4,688 weights, trained on a desktop and run on the console, inventing Atari game titles about a letter a second, beside a Shannon letter table given the same start | Temperature | Give both the first letters. Watch what the GPT attends to |
 
 ### The machine itself

@@ -78,6 +78,7 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 | K-Means Stepper, rebuilt: THREE at K 3 is found from starts A and B and not C; FOUR at K 4 from B only; BANDS at K 2 is cut across from every start, 26 to 28 points in the wrong band, and kept when a centre is placed in each band. An assign takes 65 to 69 frames and a move 27 to 31 | `tests/test_kmeans.py`, `sims/kmeans_model.py`'s own checks and a timing run, 2026-11-29 |
 
 | K-Means Stepper: from the toy's 60 points and starts, the cartridge converges to groups of 28, 20, 12 from start A and 18, 30, 12 from B, 10 points apart, with distances 6.15 and 6.27 (the toy: 6.18 and 6.26). Flock: bird for bird equal to the model through 2,300 turns; each bird moves 9 times a second | `tests/test_kmeans.py`, `tests/test_flock.py`, and the two models' own checks, run 2026-11-29 |
+| The last eight rooms' numbers: 12867 of 16384 places inside the darts' circle, 3.14136; the darts off by 0.3416, 0.0616, 0.0056 and 0.0072 at their stops; 500 balls in bins of 1, 17, 62, 112, 132, 106, 57, 12, 1; walkers about 4, 8 and 15 away at 16, 64 and 256 steps; the forward diode passing 28 electrons in 300 generations and the backward none; Brian's Brain on a wrapped 24 by 16 grid never dying out; the drink mixer right on every glass after 20 answers, and 8 glasses still wrong after 200 on ice or lemon; Twenty questions finding each of 16 animals in 3 to 6 questions; the judge right on 32 of 48 titles and 82% of those it counted | The models in `sims/` (`darts_model.py`, `pegs_model.py`, `walkers_model.py`, `wires_model.py`, `drinks_model.py`, `animals_model.py`, `fake_model.py`) and their checks, run 2026-12-01; each room's test matches the cartridge to its model |
 
 ## 2. Read on the web
 
@@ -97,7 +98,7 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 
 Every one of these should be checked before it is published.
 
-- ELIZA dates from 1966.
+- ELIZA dates from 1966, by Joseph Weizenbaum, and its best-known script was DOCTOR, a therapist.
 - The three flocking rules are Craig Reynolds'.
 - Martin Gardner described a hexapawn learning machine made of matchboxes, and it was his column that made Life known. The Matchboxes room adds: his column was in 1962, his machine threw away the losing bead and resigned at an empty box, and it shared a box between a position and its mirror image. Donald Michie's MENACE, for noughts and crosses, was a year earlier and had 304 boxes. Also from memory; the room's own numbers (19 boxes, 12 losses) are the model's, not Gardner's.
 - John Hopfield described his network in 1982 and shared the 2024 Nobel prize in physics, with Geoffrey Hinton. A network of N cells holds about 0.14 N random pictures before it breaks; for 64 that is about 9, which `sims/hopfield_model.py` agrees with for its own pictures. Remembered, not looked up.
@@ -117,7 +118,9 @@ Every one of these should be checked before it is published.
 - GameLine was a 1983 modem cartridge for the 2600, and its maker became America Online. Chase the Chuck Wagon was a real 2600 game (Tax Avoiders and Journey Escape are in `data/titles.txt`; it is not).
 - Dawkins' biomorphs are from *The Blind Watchmaker*, 1986. Michie's MENACE is from 1961 and needs about 300 matchboxes for noughts and crosses.
 - A Hopfield network holds about 0.14 patterns per neuron.
-- The Animal game is a 1970s program that learns a tree of yes or no questions.
+- The Animal game is a 1970s program that learns a tree of yes or no questions, and was printed in David Ahl's *101 BASIC Computer Games* in 1973.
+- Galton's bean machine was described in *Natural Inheritance*, 1889. Karl Pearson named the random walk in 1905, the year Einstein's paper on Brownian motion showed the spread growing as the square root of time. Ulam and von Neumann named the Monte Carlo method in the late 1940s. Wireworld and Brian's Brain are both Brian Silverman's; Wireworld from 1987. Ian Goodfellow and others published generative adversarial networks in 2014. Tapestry, by David Goldberg and others in 1992, was an early system that recommended from people's ratings.
+- The real titles in Real or fake, KWIBBLE and MARINEFLIEGER among them, are in `data/titles.txt`; that each was sold is that list's claim.
 - The 6507 has no multiply instruction, and runs at 1.19 MHz in the console.
 
 ## 4. Guesses

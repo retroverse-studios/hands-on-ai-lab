@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "sims"))
 import labtest         # noqa: E402
 import nn_model as nn  # noqa: E402
-import map_model       # noqa: E402
+import lab_map as map_model       # noqa: E402
 
 
 class Lab(labtest.Lab):

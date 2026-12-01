@@ -1,5 +1,5 @@
 ; The map: room 0, where the cartridge opens (decision 52).
-; docs/rooms/the-map.md is the specification; sims/map_model.py the model.
+; docs/rooms/the-map.md is the specification; sims/lab_map.py the model.
 ;
 ; Two screens. The sea: the map's picture, copied from slice 0 a row at a
 ; time, a hut filled for each room visited, and the boat, which the stick
@@ -17,7 +17,7 @@ MJ_MOVE = 4                     ; the boat taken off the picture and moved
 MT_NEED = 40                    ; a step of a text line, built or half drawn: 37.6 at most, measured
 MAP_MAGIC = $A7
 
-MNeed   .byte 12, 5, 38, 0, 21  ; each job's longest, measured, plus 2
+MNeed   .byte 12, 9, 38, 0, 21  ; each job's longest, measured, plus 2
 
         SUBROUTINE
 MapInit clc
@@ -76,6 +76,7 @@ MFresh  lda #MAP_X0
         sta MSEEN+1
         sta MSEEN+2
         sta MSEEN+3
+        sta MSEEN+4
         sta MNEXT
         rts
 
@@ -142,7 +143,7 @@ MSea    lda btnNew
         bpl .stick
         lda MREG                ; fire, by where the boat is
         beq .out
-        cmp #7
+        cmp #REG_WHIRL
         beq MWhirl
         bcs MLight
         sta MNEXT               ; an island or the harbour: its list
@@ -206,7 +207,7 @@ MLight
         sta MHALF
         rts
 
-; The whirlpool: from (frame & 31), folded into 0-22, the first room not
+; The whirlpool: from (frame & 31), folded into the rooms' count if it is over, the first room not
 ; yet seen, counting on and round; any room if every one has been.
         SUBROUTINE
 MWhirl  lda frame
@@ -348,11 +349,23 @@ MHuts   lda MK
         jsr MBit
         and MSEEN,x
         beq .n
-        ldx MK
-        lda HutY,x
-        tay
-        lda HutX,x
+        lda #<HutY              ; its place, from slice 0
+        sta mw
+        lda #>HutY
+        sta mw+1
+        ldy MK
+        ldx #SL_MENU
+        jsr FarRd
+        pha
+        lda #<HutX
+        sta mw
+        lda #>HutX
+        sta mw+1
+        ldx #SL_MENU
+        jsr FarRd
         tax
+        pla
+        tay
         jsr Plot
 .n      inc MK
         lda MK
@@ -473,7 +486,7 @@ MWhere  ldx #0
         lda #0
         rts
 
-; MBit: room A (1-23): X = its byte of MSEEN, A = its bit. Uses MTMP.
+; MBit: room A (1-40): X = its byte of MSEEN, A = its bit. Uses MTMP.
         SUBROUTINE
 MBit    sec
         sbc #1
@@ -595,7 +608,7 @@ MBuild  lda MSCREEN
 .knob   ldx MREG                ; and the knob line what fire does there
         lda KnobS,x
     IFCONST KIT_DISPLAY_SWITCH
-        cpx #8
+        cpx #REG_LIGHT
         bne .k
         clc
         adc flicker
@@ -603,7 +616,7 @@ MBuild  lda MSCREEN
 .k      jsr MStrCopy
         lda MREG
         beq .all
-        cmp #6
+        cmp #REG_HARB
         bcs .out
         tax                     ; an island: how many of its rooms seen
         jsr MCount
@@ -614,7 +627,7 @@ MBuild  lda MSCREEN
         ora #'0
         sta MLINE+23
 .out    rts
-.all    ldx #6                  ; the open sea: how many rooms of all
+.all    ldx #REG_HARB           ; the open sea: how many rooms of all
         jsr MCount
         ldx #0
 .t      cmp #10
@@ -634,7 +647,7 @@ MBuild  lda MSCREEN
 .list   cpx #0
         bne .items
         lda MSCREEN             ; the title: the island's name
-        cmp #6
+        cmp #REG_HARB
         bne .t0
         lda #S_AZ
 .t0     jmp MStrCopy
@@ -667,10 +680,23 @@ MBuild  lda MSCREEN
         beq .nm
         lda #'*
         sta MLINE+2
-.nm     ldx MTMP+2
-        lda MNameLo-1,x
+.nm     lda #<MNameHi           ; where its name is, from slice 0
         sta mw
-        lda MNameHi-1,x
+        lda #>MNameHi
+        sta mw+1
+        ldy MTMP+2
+        dey
+        ldx #SL_MENU
+        jsr FarRd
+        pha
+        lda #<MNameLo
+        sta mw
+        lda #>MNameLo
+        sta mw+1
+        ldx #SL_MENU
+        jsr FarRd
+        sta mw
+        pla
         sta mw+1
         ldy #19
 .c      ldx #SL_MENU            ; its name, from the menu's slice
@@ -681,7 +707,7 @@ MBuild  lda MSCREEN
         rts
 .st     bne .kn
         lda MSCREEN
-        cmp #6
+        cmp #REG_HARB
         beq .pg
         lda #S_SEEN             ; an island's: how many seen
         jsr MStrCopy
@@ -707,10 +733,6 @@ MBuild  lda MSCREEN
         rts
 .kn     lda #S_LISTKNOB
         jmp MStrCopy
-
-; The rooms' names, in the menu's slice, by room number.
-MNameLo .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12, <I13, <I14, <I15, <I16, <I17, <I18, <I19, <I20, <I21, <I22, <I23, <I24, <I25, <I26, <I27
-MNameHi .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12, >I13, >I14, >I15, >I16, >I17, >I18, >I19, >I20, >I21, >I22, >I23, >I24, >I25, >I26, >I27
 
         include "map_tables.inc"
         SUBROUTINE

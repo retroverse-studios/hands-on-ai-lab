@@ -4,11 +4,11 @@ Early AI ideas, each cut down until it runs on an Atari 2600 and given knobs to 
 
 **▶ [Play it in the browser](https://hands-on-ai.retroverse.studio/)** · [Download the ROM](downloads/hands-on-ai-lab.bin) (256K, cartridge type 3E)
 
-**Status, 2026-12-01: early build 0.5.** It opens on a map. Sail the boat to one of five islands, each a theme, and fire to land and see its rooms: Simple rules, big surprises; How a machine learns; Words; Learning by trying; Numbers that fool you. The harbour lists every room A to Z, the whirlpool goes to one you have not seen yet, and the lighthouse switches the picture between scanlines and flicker. Each room you visit fills a hut on its island.
+**Status, 2026-12-01: build 1.0, every room the plan had.** It opens on a map. Sail the boat to one of six islands, each a theme, and fire to land and see its rooms: Simple rules, big surprises; How a machine learns; Words; Learning by trying; Numbers that fool you; Chance makes shapes. The harbour lists every room A to Z, the whirlpool goes to one you have not seen yet, and the lighthouse switches the picture between scanlines and flicker. Each room you visit fills a hut on its island.
 
 ![The map](assets/map.png) ![The harbour's list](assets/map-harbour.png)
 
-Twenty-eight rooms so far, each checked against a Python model of itself:
+Thirty-six rooms, each checked against a Python model of itself:
 
 - **Iced or hot.** A neural network learns which drinks you enjoy, on the console. One neuron never gets all four right; a hidden layer does.
 - **Chaos game.** A dot jumps half way to a corner picked by dice, and a triangle of triangles appears. Move the corners with the stick.
@@ -39,8 +39,16 @@ Twenty-eight rooms so far, each checked against a Python model of itself:
 - **Good or bad.** Every word has a weight and a phrase is good or bad by their sum. NOT GOOD comes out good: it adds, it does not read. Teach it with thumbs up and down and it learns from its mistakes, but no weights get GOOD, BAD, NOT GOOD and NOT BAD all right.
 - **Word pieces.** How a language model's tokens are made: six Atari titles start as letters, and each push glues the commonest pair of neighbours into one piece. E+R, S+P, A+C, and at the seventh push SPACE is one piece. Then IDER, which SPIDER and RAIDERS share and no dictionary has.
 - **Breeding.** Richard Dawkins' biomorphs: nine numbers draw a creature, and its eight children each have one changed by one. Pick one and it has eight of its own. From a tiny Y, a dozen picks breed a many-legged thing nobody drew.
+- **Darts for pi.** Darts at random in a square, and four times the share inside the quarter circle. Ten darts say 2.8, ten thousand 3.1488: each right digit costs a hundred times the darts.
+- **Peg board.** Galton's board: balls bounce left or right at random at eight pegs, and the bins make a bell. Lean the board and the bell slides over.
+- **Random walkers.** Sixteen walkers, a dot a step any way at random. At 16, 64 and 256 steps they are about 4, 8 and 15 dots out: the square root of the steps.
+- **Wires and brains.** Wireworld: electrons run along wire, and a knot of wire lets them through one way only. Draw your own wire with the stick. Then Brian's Brain, which never settles.
+- **The drink mixer.** One neuron learns which drinks you like from your yes and no, and sixteen glasses show its idea of your taste. Like ice or lemon but not both, and it never learns it.
+- **ELIZA.** Weizenbaum's therapist of 1966, answering with your own words turned round. I AM A BANANA. HOW LONG HAVE YOU BEEN A BANANA?
+- **Twenty questions.** The Animal game: it starts knowing only the cat and grows a tree of questions each time it guesses wrong and you teach it.
+- **Real or fake.** A real Atari title, or one Tiny GPT made up? You say, then a judge that knows only which letter pairs are common. KWIBBLE was sold.
 
-About 7 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K since it filled 128K.
+That is every room the plan had (decision 61). The cartridge is 256K since it filled 128K.
 
 ![Iced or hot after training](assets/sure.png) ![The Chaos game](assets/chaos.png)
 ![K-Means Stepper](assets/kmeans-converged.png) ![The Flock](assets/flock.png)
@@ -66,13 +74,20 @@ About 7 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K si
 ![Good or bad: NOT GOOD says GOOD](assets/words-notgood.png) ![Good or bad: after two lessons](assets/words-taught.png)
 ![Word pieces: letters only](assets/pieces-letters.png) ![Word pieces: SPACE in one piece](assets/pieces-space.png)
 ![Breeding: the first brood](assets/breeding-start.png) ![Breeding: fourteen picks later](assets/breeding-14.png)
+![Darts for pi: ten darts](assets/darts-10.png) ![Darts for pi: ten thousand](assets/darts-10000.png)
+![Peg board: a ball falling](assets/pegs-falling.png) ![Peg board: 500 balls](assets/pegs-500.png)
+![Random walkers: 16 steps](assets/walkers-16.png) ![Random walkers: 256 steps](assets/walkers-256.png)
+![Wires and brains: the clock and two diodes](assets/wires-diodes.png) ![Wires and brains: Brian's Brain](assets/wires-brain.png)
+![The drink mixer: the start](assets/drinks-start.png) ![The drink mixer: learning](assets/drinks-learning.png)
+![ELIZA](assets/eliza.png) ![Twenty questions: is it a cat?](assets/animals-cat.png) ![Twenty questions: it gives up](assets/animals-giveup.png)
+![Real or fake: a title](assets/fake-title.png) ![Real or fake: answered](assets/fake-answered.png)
 
 ## What is checked
 
 `make test` runs these. The arithmetic and format checks each include a control that must fail, so a pass means something:
 
 - **The arithmetic.** Both multiply routines against Python on 56,832 products each. The network's training on the 6507 against `sims/nn_model.py`, every weight after every step, for 0 to 4 hidden neurons (`tests/maths/`).
-- **The map.** Sailed by joystick beside `sims/map_model.py`: every dot, both lines of text, the boat and the rooms visited are the model's after every push, over all five islands and their lists, rooms entered and left with SELECT, the whirlpool, the lighthouse, the harbour's four pages, and RESET (`tests/test_map.py`). Every other room's test goes in through the harbour's list.
+- **The map.** Sailed by joystick beside `sims/lab_map.py`: every dot, both lines of text, the boat and the rooms visited are the model's after every push, over all six islands and their lists, rooms entered and left with SELECT, the whirlpool, the lighthouse, the harbour's four pages, and RESET (`tests/test_map.py`). Every other room's test goes in through the harbour's list.
 - **The cartridge.** Driven with the joystick in a cycle-exact 6507: Iced or hot's weights equal the model's through 1,500 training steps, it reaches SURE at the epoch the model says, one neuron never does, every HIDDEN and RATE setting trains, every frame is 262 lines, and no read or write strays (`tests/test_lab.py`).
 - **The Chaos game.** Driven with the joystick, its picture equals `sims/chaos_model.py`'s dot for dot at five settings, and after a corner is moved and after RESET (`tests/test_chaos.py`).
 - **K-Means Stepper and the Flock.** The same way: after every step, and after every frame, the cartridge's state and picture equal the model's (`tests/test_kmeans.py`, `tests/test_flock.py`).
@@ -100,6 +115,10 @@ About 7 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K si
 - **Good or bad.** At every push every line of text, the meter and its needle, the cursor, the weights and the phrase equal `sims/words_model.py`'s, which checks that the four phrases can never all be learned (`tests/test_words.py`).
 - **Word pieces.** At every push every line of text, every underline and the stream of piece numbers in the cartridge's RAM equal `sims/pieces_model.py`'s, from letters to the end (`tests/test_pieces.py`).
 - **Breeding.** At every push the top 64 rows dot for dot, both lines of text, the stick's cell and all nine creatures' genes in the cartridge's RAM equal `sims/breed_model.py`'s, over 49 picks to depth 6 (`tests/test_breed.py`).
+- **Darts for pi, Peg board, Random walkers.** At each of their stops, and paused part way, the picture dot for dot and both lines equal the models', `sims/darts_model.py`, `pegs_model.py` and `walkers_model.py`, with the same dice (`tests/test_darts.py`, `test_pegs.py`, `test_walkers.py`).
+- **Wires and brains.** At the start of each generation every cell in RAM, the picture dot for dot, both lines and the cursor equal `sims/wires_model.py`'s, in all three worlds, with cells changed by fire (`tests/test_wires.py`).
+- **The drink mixer.** After every answer the weights, the drink offered, both lines and every glass equal `sims/drinks_model.py`'s, for a taste it learns and one it cannot (`tests/test_drinks.py`).
+- **ELIZA, Twenty questions, Real or fake.** After every push all ten lines of text equal the models'; Twenty questions' whole tree in RAM too, taught all sixteen animals; Real or fake's judge's sum on all 48 titles (`tests/test_eliza.py`, `test_animals.py`, `test_fake.py`).
 - **The format.** 3E at 32K to 480K, and B3/S23's 96 by 80 picture from a 3E RAM bank, in two emulators (`sh kit/tests/3e/run.sh`). `tests/3e/HARDWARE.md` is for real cartridges.
 
 `python3 kit/tools/check_page.py` checks the browser player in headless Chrome.
@@ -109,7 +128,7 @@ About 7 more rooms are planned (`docs/03-lab-plan.md`). The cartridge is 256K si
 Needs dasm, Python 3 with Pillow, and for the tests that use it, Node with the atari-2600 checker and Gopher2600.
 
 ```
-make            # build/hands-on-ai-lab.bin, exactly 131,072 bytes
+make            # build/hands-on-ai-lab.bin, exactly 262,144 bytes
 make test       # the checks above
 make release    # copy the ROM to downloads/ for the web player
 make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with a profiler
@@ -137,11 +156,11 @@ make run ARGS="--frames 1500 fire@60 fire@120 fire@200"   # frame by frame, with
 |---|---|
 | `kit/` | The lab kit, the framework this cartridge shares with others: the frame, the 96 by 80 picture with its cursor, input, text, dots, help pages, the multiply, a cycle-exact 6507 and the test tools. A copy of [atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit); `kit/KIT.md` is its manual. Not edited here |
 | `src/main.asm` | The cartridge: its slices, its rooms and their variables. `cart_rooms.inc`, `cart_menu.inc` (the rooms' names) and `cart_fixed.inc` are what it hands the kit; `rooms/map.inc` is room 0, the map |
-| `src/rooms/` | One file per room. Each room is its own program in its own slice |
+| `src/rooms/` | One file per room. Each room is its own program in its own slice. The last eight share `room_base.tpl`, their help page, scheduler and text |
 | `src/maths/` | The multiply and the network |
 | `sims/` | The Python models, the answer keys |
 | `notebooks/` | `atari_titles_gpt.ipynb` trains the tiny language model on `data/titles.txt` and compares it with Shannon's letter tables |
-| `tools/` | This cartridge's table generators |
+| `tools/` | This cartridge's table generators; `make_more.py` for the last eight rooms |
 | `play/`, `index.html`, `assets/`, `downloads/` | The web page and the browser player |
 
 ## Credits

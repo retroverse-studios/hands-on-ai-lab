@@ -1,5 +1,5 @@
 ; Hands-on AI Lab's rooms' names, 22 characters each, by room number less 1.
-; The map's lists read them from here (rooms/map.inc, MNameLo).
+; The map's lists read them from here, by MNameLo and MNameHi.
 I0      .byte "ICED OR HOT           "
 I1      .byte "CHAOS GAME            "
 I2      .byte "K-MEANS STEPPER       "
@@ -28,3 +28,15 @@ I24     .byte "BIASED COIN           "
 I25     .byte "GOOD OR BAD           "
 I26     .byte "WORD PIECES           "
 I27     .byte "BREEDING              "
+I28    .byte "DARTS FOR PI          "
+I29    .byte "PEG BOARD             "
+I30    .byte "RANDOM WALKERS        "
+I31    .byte "WIRES AND BRAINS      "
+I32    .byte "THE DRINK MIXER       "
+I33    .byte "ELIZA                 "
+I34    .byte "TWENTY QUESTIONS      "
+I35    .byte "REAL OR FAKE          "
+; Where each room's name is, by room number less 1, read with FarRd.
+MNameLo .byte <I0, <I1, <I2, <I3, <I4, <I5, <I6, <I7, <I8, <I9, <I10, <I11, <I12, <I13, <I14, <I15, <I16, <I17, <I18, <I19, <I20, <I21, <I22, <I23, <I24, <I25, <I26, <I27, <I28, <I29, <I30, <I31, <I32, <I33, <I34, <I35
+MNameHi .byte >I0, >I1, >I2, >I3, >I4, >I5, >I6, >I7, >I8, >I9, >I10, >I11, >I12, >I13, >I14, >I15, >I16, >I17, >I18, >I19, >I20, >I21, >I22, >I23, >I24, >I25, >I26, >I27, >I28, >I29, >I30, >I31, >I32, >I33, >I34, >I35
+

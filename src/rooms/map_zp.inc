@@ -5,8 +5,8 @@ MKEEP
 MMAGIC  ds 1                    ; MAP_MAGIC once they have been set
 MAPX     ds 1                    ; the boat: its column, 1-93,
 MAPY     ds 1                    ; and its row, 1-62
-MSEEN   ds 4                    ; the rooms visited: room r is bit (r-1) & 7 of byte (r-1) >> 3, as BitMask has it
-MNEXT   ds 1                    ; the screen to open next: 0 the sea, 1-5 an island's list, 6 the harbour's
+MSEEN   ds 5                    ; the rooms visited: room r is bit (r-1) & 7 of byte (r-1) >> 3, as BitMask has it
+MNEXT   ds 1                    ; the screen to open next: 0 the sea, 1-6 an island's list, 7 the harbour's
 MKEEPN  = * - MKEEP
 MSCREEN ds 1                    ; this screen: the same
 MJOB    ds 1                    ; what the work is doing: MJ_
@@ -16,7 +16,7 @@ MDIRTY  ds 2                    ; a bit for each text line still to draw: line n
 MHALF   ds 1                    ; the line in hand: 0 to build, 1 its left half next, 2 its right
 MLN     ds 1                    ; which line that is
 MLINE   ds 24                   ; the line
-MREG    ds 1                    ; where the boat is: 0 the sea, 1-5 an island, 6 harbour, 7 whirlpool, 8 lighthouse
+MREG    ds 1                    ; where the boat is: 0 the sea, 1-6 an island, 7 harbour, 8 whirlpool, 9 lighthouse
 MHOLD   ds 1                    ; frames the stick has been held, 8 to 15 once it repeats
 MNX     ds 1                    ; where the boat is going
 MNY     ds 1

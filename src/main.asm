@@ -64,11 +64,22 @@ SL_KM2          = 12            ; the K-Means Stepper's second slice: its text a
 SL_KDATA        = 11            ; the K-Means Stepper's sets of points and its starts, read through FarRd
 SL_NN           = SL_KDATA      ; and the network's two tables, read through GetSig and GetDer
 SL_STR          = 10            ; strings.inc: rooms' strings, drawn by DataStr in the fixed slice
+SL_DT          = 69            ; Darts for pi
+SL_PG          = 70            ; Peg board
+SL_RW          = 71            ; Random walkers
+SL_WB          = 72            ; Wires and brains
+SL_WBD         = 73            ; Wires and brains' worlds and help
+SL_DK          = 74            ; The drink mixer
+SL_EZ          = 75            ; ELIZA
+SL_AQ          = 76            ; Twenty questions
+SL_AQD         = 77            ; Twenty questions' help
+SL_RF          = 78            ; Real or fake
+SL_RFD         = 79            ; Real or fake's judge and help
 
 ROOMTAB_SLICE   = SL_MENU       ; the table of rooms is in the menu's slice, not the fixed slice: KIT.md, "Room for more rooms"
         include "kit_defs.inc"
 
-NROOMS          = 29
+NROOMS          = 37
 ROOM_ICED       = 1
 ROOM_CHAOS      = 2
 ROOM_KMEANS     = 3
@@ -97,6 +108,14 @@ ROOM_BC         = 25
 ROOM_GB         = 26
 ROOM_TK         = 27
 ROOM_BR         = 28
+ROOM_DT         = 29
+ROOM_PG         = 30
+ROOM_RW         = 31
+ROOM_WB         = 32
+ROOM_DK         = 33
+ROOM_EZ         = 34
+ROOM_AQ         = 35
+ROOM_RF         = 36
 HELP_ICED       = 0             ; the help pages, in rooms/help.inc
 HELP_CHAOS      = 1
 HELP_KMEANS     = 2
@@ -197,8 +216,37 @@ TKZP_END
         org ROOMZP
         include "rooms/breed_zp.inc"
 BRZP_END
+        org ROOMZP
+        include "rooms/darts_zp.inc"
+DTZP_END
+        org ROOMZP
+        include "rooms/pegs_zp.inc"
+PGZP_END
+        org ROOMZP
+        include "rooms/walkers_zp.inc"
+RWZP_END
+        org ROOMZP
+        include "rooms/wires_zp.inc"
+WBZP_END
+        org ROOMZP
+        include "rooms/drinks_zp.inc"
+DKZP_END
+        org ROOMZP
+        include "rooms/eliza_zp.inc"
+EZZP_END
+        org ROOMZP
+        include "rooms/animals_zp.inc"
+AQZP_END
+        org ROOMZP
+        include "rooms/fake_zp.inc"
+RFZP_END
 rowbuf  = ROOMZP                ; where GetRow and PutRow, in cart_fixed.inc, keep a row of the picture
         ECHO "zero page: shared $80 to", ROOMZP-1, "- map to", MENUZP_END-1, "- Iced or hot to", ICEDZP_END-1, "- Chaos game to", CHAOSZP_END-1, "- K-means to", KMEANSZP_END-1, "- Flock to", FLOCKZP_END-1, "- Tree to", TREEZP_END-1, "- Neuron to", NEURONZP_END-1, "- Life to", LIFEZP_END-1, "- Datasaurus to", DSAURZP_END-1, "- Best fit to", BFITZP_END-1, "- Mean vs median to", MMZP_END-1, "- Nearly English to", NEZP_END-1, "- Mandelbrot to", MBZP_END-1, "- Tiny GPT to", GPTZP_END-1, "- Every town to", ROUTEZP_END-1, "- Matchboxes to", HEXZP_END-1, "- Mouse in a maze to", MAZEZP_END-1, "- Memory that repairs to", HOPZP_END-1, "- Langton's ant to", ANTZP_END-1, "- One-line worlds to", OLZP_END-1, "- Threshold dial to", TDZP_END-1, "- Twelve steps to", WSZP_END-1, "- Next word to", NXZP_END-1, "- Ball on a slope to", BSZP_END-1, "- Rigged exam to", EXZP_END-1, "- Biased coin to", BCZP_END-1, "- Good or bad to", GBZP_END-1, "- Word pieces to", TKZP_END-1, "- Breeding to", BRZP_END-1
+        ECHO "zero page, rooms 29 on: Darts for pi to", DTZP_END-1, "- Peg board to", PGZP_END-1, "- Random walkers to", RWZP_END-1, "- Wires and brains to", WBZP_END-1, "- The drink mixer to", DKZP_END-1, "- ELIZA to", EZZP_END-1, "- Twenty questions to", AQZP_END-1, "- Real or fake to", RFZP_END-1
+        IF DTZP_END > $F4 || PGZP_END > $F4 || RWZP_END > $F4 || WBZP_END > $F4 || DKZP_END > $F4 || EZZP_END > $F4 || AQZP_END > $F4 || RFZP_END > $F4
+            ECHO "a room's variables leave under 12 bytes for the stack"
+            ERR
+        ENDIF
         IF MENUZP_END > $F4 || ICEDZP_END > $F4 || CHAOSZP_END > $F4 || KMEANSZP_END > $F4 || FLOCKZP_END > $F4 || TREEZP_END > $F4 || NEURONZP_END > $F4 || LIFEZP_END > $F4 || DSAURZP_END > $F4 || BFITZP_END > $F4 || MMZP_END > $F4 || NEZP_END > $F4 || MBZP_END > $F4 || GPTZP_END > $F4 || ROUTEZP_END > $F4 || HEXZP_END > $F4 || MAZEZP_END > $F4 || HOPZP_END > $F4 || ANTZP_END > $F4 || OLZP_END > $F4 || TDZP_END > $F4 || WSZP_END > $F4 || EXZP_END > $F4 || BCZP_END > $F4 || GBZP_END > $F4 || TKZP_END > $F4 || BRZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
@@ -625,9 +673,75 @@ GF_HALF SET 32
         include "rooms/breed.inc"
         ECHO "slice 68, Breeding:", [$F800 - *]d, "bytes free"
 
-; Slices 69 on: free, to the fixed slice.
-        org 69 * $800
+; Slice 69: Darts for pi.
+        org SL_DT * $800
         rorg $F000
-        ds (SLICES - 70) * $800, $FF
+        include "rooms/darts.inc"
+        ECHO "slice 69, Darts for pi:", [$F800 - *]d, "bytes free"
+
+; Slice 70: Peg board.
+        org SL_PG * $800
+        rorg $F000
+        include "rooms/pegs.inc"
+        ECHO "slice 70, Peg board:", [$F800 - *]d, "bytes free"
+
+; Slice 71: Random walkers.
+        org SL_RW * $800
+        rorg $F000
+        include "rooms/walkers.inc"
+        ECHO "slice 71, Random walkers:", [$F800 - *]d, "bytes free"
+
+; Slice 72: Wires and brains.
+        org SL_WB * $800
+        rorg $F000
+        include "rooms/wires.inc"
+        ECHO "slice 72, Wires and brains:", [$F800 - *]d, "bytes free"
+
+; Slice 73: Wires and brains' worlds and help.
+        org SL_WBD * $800
+        rorg $F000
+        include "rooms/wires_x.inc"
+        ECHO "slice 73, Wires and brains' worlds and help:", [$F800 - *]d, "bytes free"
+
+; Slice 74: The drink mixer.
+        org SL_DK * $800
+        rorg $F000
+        include "rooms/drinks.inc"
+        ECHO "slice 74, The drink mixer:", [$F800 - *]d, "bytes free"
+
+; Slice 75: ELIZA.
+        org SL_EZ * $800
+        rorg $F000
+        include "rooms/eliza.inc"
+        ECHO "slice 75, ELIZA:", [$F800 - *]d, "bytes free"
+
+; Slice 76: Twenty questions.
+        org SL_AQ * $800
+        rorg $F000
+        include "rooms/animals.inc"
+        ECHO "slice 76, Twenty questions:", [$F800 - *]d, "bytes free"
+
+; Slice 77: Twenty questions' help page.
+        org SL_AQD * $800
+        rorg $F000
+        include "rooms/animals_x.inc"
+        ECHO "slice 77, Twenty questions' help:", [$F800 - *]d, "bytes free"
+
+; Slice 78: Real or fake.
+        org SL_RF * $800
+        rorg $F000
+        include "rooms/fake.inc"
+        ECHO "slice 78, Real or fake:", [$F800 - *]d, "bytes free"
+
+; Slice 79: Real or fake's judge and help.
+        org SL_RFD * $800
+        rorg $F000
+        include "rooms/fake_x.inc"
+        ECHO "slice 79, Real or fake's judge and help:", [$F800 - *]d, "bytes free"
+
+; Slices 80 on: free, to the fixed slice.
+        org 80 * $800
+        rorg $F000
+        ds (SLICES - 81) * $800, $FF
 
         include "kit_fixed.inc"

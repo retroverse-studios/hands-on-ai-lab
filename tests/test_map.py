@@ -2,7 +2,7 @@
 
     python3 tests/test_map.py
 
-The map is driven with the joystick beside sims/map_model.py driven the same
+The map is driven with the joystick beside sims/lab_map.py driven the same
 way. After every push, once the map has finished drawing, every dot of the
 picture and the two lines of text, the cursor, the boat, the screen and the
 rooms visited must be the model's: sailing, landing on each island and its
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 from test_lab import Lab            # noqa: E402
 import labtest                      # noqa: E402
 import make_font                    # noqa: E402
-import map_model as mm              # noqa: E402
+import lab_map as mm              # noqa: E402
 
 
 class Room:
@@ -37,7 +37,7 @@ class Room:
             self.slow += 1
 
     def seen(self):
-        bits = [self.z("MSEEN", i) for i in range(4)]
+        bits = [self.z("MSEEN", i) for i in range((mm.NROOMS + 7) // 8)]
         return {r for r in mm.NAMES if bits[(r - 1) >> 3] & (0x80 >> ((r - 1) & 7))}
 
     def went(self, room):
@@ -151,7 +151,7 @@ def steps(r):
     # Each island, and its list.
     for i, isle in enumerate(mm.ISLANDS):
         (cx, cy) = isle[2]
-        r.sail(cx, cy + 10)
+        r.sail(cx, cy + 8)
         r.look(f"at island {i + 1}")
         r.push("F")
         r.look(f"  landed: its list")
@@ -177,7 +177,7 @@ def steps(r):
         r.push("F")
         r.look(f"  fire: somewhere new, and back")
     # The lighthouse.
-    r.sail(70, 50)
+    r.sail(mm.LIGHT[0] + 4, mm.LIGHT[1] - 6)
     r.look("at the lighthouse")
     if r.switch:
         r.push("F")
@@ -200,7 +200,7 @@ def steps(r):
             continue
         r.sail(*mm.START)
         r.push("F")
-        assert m.screen == 6
+        assert m.screen == mm.HARBOUR
         while mm.AZ[m.sel] != room:
             r.push("D")
         r.push("F")

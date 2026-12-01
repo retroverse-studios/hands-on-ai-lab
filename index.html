@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-ai.retroverse.studio/assets/art/hero-c.jpg">
 <meta property="og:url" content="https://hands-on-ai.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Machines that learn, on an Atari 2600. Twenty-eight rooms so far, each one idea about AI you can play with. The console does every sum.">
+<meta name="description" content="Machines that learn, on an Atari 2600. Thirty-six rooms, each one idea about AI you can play with. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080c'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%238ad88a'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%238ad88a'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23f0a040'/%3E%3Cpath d='M11 10 21 15M11 22 21 17' stroke='%238ad88a' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* The landing page, in box-art style, in the manner of The Deep Six
@@ -150,7 +150,7 @@ footer p { max-width: 48rem; }
   <p>Hands-on AI Lab is a set of rooms for the Atari 2600. Each room is one idea about artificial intelligence, cut down until a console with 128 bytes of memory can run it, and given knobs so you can change it and see what happens. A neural network trains while you watch. A flock forms with nobody in charge. A sorting machine gives two confident answers to one question. A tree of questions gives up, until it is told to ask anyway.</p>
   <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   <div class="buttons">
-    <a class="btn primary" href="#play">Play in the browser <small>20 rooms so far</small></a>
+    <a class="btn primary" href="#play">Play in the browser <small>36 rooms</small></a>
     <a class="btn" href="downloads/hands-on-ai-lab.bin" download>Download the ROM</a>
     <a class="btn" href="#rooms">See the rooms</a>
   </div>
@@ -164,7 +164,7 @@ footer p { max-width: 48rem; }
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Twenty-eight are built, of about thirty-five planned. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
+  <p>All thirty-six are built. Each is one idea you can play with in ninety seconds, and each is checked, dot for dot, against the same idea written in Python.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -418,15 +418,83 @@ footer p { max-width: 48rem; }
       <div class="where">Learning by trying</div>
       <p><b>Richard Dawkins' biomorphs.</b> Nine numbers draw a creature. Its eight children each have one number changed by one; pick the one you like and it has eight of its own. A dozen picks from a tiny Y there is a many-legged thing on the screen that nobody drew. The console draws every line.</p>
     </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 29</span><span class="b-no">29</span>
+        <span class="b-title">Darts for pi</span><span class="b-tag">Dice that measure pi</span><span class="b-rules"></span>
+        <img src="assets/darts-10000.png" alt="A quarter circle filled with ten thousand darts, and PI 3.1488 OFF BY 0.0072"></span>
+      <div class="no">29 &middot; Playable</div>
+      <h3>Darts for pi</h3>
+      <div class="where">Chance makes shapes</div>
+      <p><b>Darts at random in a square.</b> Four times the share inside the quarter circle is pi. Ten darts say 2.8; ten thousand, 3.1488. Each right digit costs a hundred times the darts. The console does the long division.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 30</span><span class="b-no">30</span>
+        <span class="b-title">Peg board</span><span class="b-tag">Random bounces make a bell</span><span class="b-rules"></span>
+        <img src="assets/pegs-500.png" alt="Eight rows of pegs over nine bins piled in a bell, 500 balls"></span>
+      <div class="no">30 &middot; Playable</div>
+      <h3>Peg board</h3>
+      <div class="where">Chance makes shapes</div>
+      <p><b>Galton&#x27;s board of 1889.</b> Each ball goes left or right at random at eight pegs, and the bins make a bell. Push up to lean it: the bell slides over, still a bell.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 31</span><span class="b-no">31</span>
+        <span class="b-title">Random walkers</span><span class="b-tag">Four times the steps, twice as far</span><span class="b-rules"></span>
+        <img src="assets/walkers-256.png" alt="Sixteen random trails spreading from the middle, 256 steps, about 15 away"></span>
+      <div class="no">31 &middot; Playable</div>
+      <h3>Random walkers</h3>
+      <div class="where">Chance makes shapes</div>
+      <p><b>Sixteen walkers, a dot a step any way at random.</b> At 16, 64 and 256 steps they are about 4, 8 and 15 dots out, beside the square roots 4, 8 and 16.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 32</span><span class="b-no">32</span>
+        <span class="b-title">Wires and brains</span><span class="b-tag">One rule carries signals</span><span class="b-rules"></span>
+        <img src="assets/wires-diodes.png" alt="A clock loop feeding a wire that splits into two diodes, electrons passing only the top one"></span>
+      <div class="no">32 &middot; Playable</div>
+      <h3>Wires and brains</h3>
+      <div class="where">Simple rules surprise</div>
+      <p><b>Wireworld and Brian&#x27;s Brain.</b> Electrons run along wire, and a small knot of wire lets them through one way only. Draw wire with the stick. Then a soup of Brian&#x27;s Brain that never settles.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 33</span><span class="b-no">33</span>
+        <span class="b-title">The drink mixer</span><span class="b-tag">It learns your taste</span><span class="b-rules"></span>
+        <img src="assets/drinks-learning.png" alt="Sixteen glasses labelled with their ingredients, the ones it thinks you like filled"></span>
+      <div class="no">33 &middot; Playable</div>
+      <h3>The drink mixer</h3>
+      <div class="where">How a machine learns</div>
+      <p><b>One neuron, four weights and a bias.</b> It offers a drink and guesses if you will like it; you say yes or no. Sixteen glasses show its idea of your taste. Like ice or lemon but not both, and it never learns it.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 34</span><span class="b-no">34</span>
+        <span class="b-title">ELIZA</span><span class="b-tag">It answers, and understands nothing</span><span class="b-rules"></span>
+        <img src="assets/eliza.png" alt="I AM A BANANA, HOW LONG HAVE YOU BEEN A BANANA?"></span>
+      <div class="no">34 &middot; Playable</div>
+      <h3>ELIZA</h3>
+      <div class="where">Words</div>
+      <p><b>Weizenbaum&#x27;s therapist of 1966.</b> Build a sentence from two lists and it answers with your own words turned round. Tell it you are a banana and it asks how long you have been one.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 35</span><span class="b-no">35</span>
+        <span class="b-title">Twenty questions</span><span class="b-tag">Learning by being told</span><span class="b-rules"></span>
+        <img src="assets/animals-giveup.png" alt="I GIVE UP. WHAT WAS IT? and a list of animals to choose from"></span>
+      <div class="no">35 &middot; Playable</div>
+      <h3>Twenty questions</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>The Animal game.</b> It starts knowing only the cat and asks its way down a tree of questions. Each time it guesses wrong you teach it your animal and a question, and the tree grows.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on AI Lab &middot; Room 36</span><span class="b-no">36</span>
+        <span class="b-title">Real or fake</span><span class="b-tag">A judge against a writer</span><span class="b-rules"></span>
+        <img src="assets/fake-answered.png" alt="A title, your answer, the judge&#x27;s, and IT WAS A REAL GAME."></span>
+      <div class="no">36 &middot; Playable</div>
+      <h3>Real or fake</h3>
+      <div class="where">Learning by trying</div>
+      <p><b>A real Atari title, or one Tiny GPT made up?</b> You say, then a judge that knows only which pairs of letters are common. KWIBBLE was sold; STAR PHACK was not. The judge gets about two in three.</p>
+    </li>
   </ul>
 
-  <h2>And the rest of the plan</h2>
+  <h2>Left for another day</h2>
   <div class="themes">
-    <div><b>Machines that learn</b>Perceptron: approved or rejected &middot; the drink mixer &middot; Matchboxes: MENACE, for noughts and crosses &middot; Twenty questions</div>
-    <div><b>Simple rules, lifelike results</b>Wires and brains</div>
-    <div><b>Chance and belief</b>Darts for pi &middot; Peg board &middot; Random walkers</div>
-    <div><b>Search and shape</b>Julia sets</div>
-    <div><b>Words</b>Real or fake &middot; ELIZA</div>
+    <div><b>Second modes</b>Perceptron: approved or rejected &middot; Matchboxes: MENACE, for noughts and crosses &middot; Julia sets</div>
   </div>
   <p>Several rooms are the 2600 versions of Michael Borck's <a href="https://aitoys.borck.education/">AI Toys</a> for his students, and keep their names.</p>
 </section>

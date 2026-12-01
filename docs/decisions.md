@@ -462,12 +462,22 @@ The switch costs the fixed slice about 160 bytes, and it had 30. The room came f
 
 **Status:** Proposed, 2026-12-01, in the "as many rooms as possible" run. Not from AI Toys. Nine genes as in *The Blind Watchmaker*: eight steps, each -3 to 3, and a depth of 1 to 6. Nine creatures in a 3 by 3 grid, the parent in the middle; each child has one gene changed by one, and one that would not fit its 32 by 21 cell is rolled again, so no creature is ever cut off. The plan's knob for the size of a change is left out: the stick and fire are all a player needs in the first ninety seconds. The genes of the creature the stick points at are shown, so it is plain the creature is nine numbers. On the island Learning by trying. `rooms/breeding.md`.
 
+## 61. The last eight rooms, a sixth island, and then the cartridge is done
+
+**Status:** Decided, 2026-12-01. Michael, on how much was left: "feel like really starting to drag on". Then: "Lets knock out the 8 room and then call it a day. Can you do all eight, chose the island or creat a new one if needed". So the plan's last eight rooms are built and the lab stops at 36: Darts for pi, Peg board, Random walkers, Wires and brains, The drink mixer, ELIZA, Twenty questions and Real or fake.
+
+36 rooms do not fit five islands of seven at most, so there is a sixth, **Chance makes shapes** (label CHANCE): Darts for pi, Peg board, Random walkers, and the Chaos game, moved from Simple rules because its fractal comes out of random jumps. Wires and brains takes its place on Simple rules. The drink mixer goes to How a machine learns, ELIZA to Words, Twenty questions and Real or fake to Learning by trying. The map is redrawn as two rows of three islands with the whirlpool, lighthouse and harbour along the bottom (`rooms/the-map.md`).
+
+ELIZA builds its sentences from two word lists, so the question of a keyboard is settled: none. Each room leaves a knob or two of the plan for later, listed under "Not yet" in its spec.
+
+## 62. A template for the last eight rooms
+
+**Status:** Decided, 2026-12-01. Every room had its own copy of the same help page, scheduler and text lines. The last eight share one, `src/rooms/room_base.tpl`, which `tools/make_more.py` copies for each with its own prefixes, and `sims/room_base.py` and `tests/room_test.py` do the same for their models and tests. A room's help page may sit in a second slice, copied a half line at a time through `FarRd`. The rooms built before stay as they are.
+
+The kit's copy of a map model, `kit/tools/map_model.py`, came in with the kit and hid this lab's, so the lab's is now `sims/lab_map.py`.
+
 ## Not yet decided
 
-- Which rooms go in. `03-lab-plan.md` lists 33.
-- A "wait, what?" moment for each room not taken from AI Toys.
-- Whether anything needs typing, and so a keyboard controller.
 - Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.
 - Whether the word rooms go on a second cartridge, Hands-on AI Lab: Words.
-- Whether the keyboard controller is worth supporting for ELIZA.
 - Whether to credit VectorFall as the inspiration in what is published, and how.
