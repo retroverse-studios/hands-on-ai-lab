@@ -203,4 +203,4 @@ Each room below has the one thing it shows, and something to try first. Its help
 
 ## Credits
 
-Made by Michael Borck at RetroVerse Studios. Several rooms are the 2600 versions of his [AI Toys](https://aitoys.borck.education/), made for his students, and keep their data: Best fit, Datasaurus, K-means stepper, Mean vs median, Threshold dial, Twelve steps (Drift Compounds), Next word (Next Token), Ball on a slope (Gradient Descent) and Rigged exam (Overfit). `docs/sources.md` lists where every number and picture came from.
+Made by Michael Borck at RetroVerse Studios. Several rooms are the 2600 versions of his [AI Toys](https://aitoys.borck.education/), made for his students, and keep their data: Best fit, Datasaurus, K-means stepper, Mean vs median, Threshold dial, Twelve steps (Drift Compounds), Next word (Next Token), Ball on a slope (Gradient Descent) and Rigged exam (Overfit). `docs/sources.md` lists where every number and picture came from. The code, the tools that check it, the documents and the paintings were made with generative AI under his direction.
