@@ -169,6 +169,6 @@ The 96 by 80 picture and the 6507 model come from [B3/S23](https://github.com/re
 
 ## How this is made
 
-Michael Borck sets the direction and decides. The code, the tools that check it and the documents were written with generative AI, and are checked by the scripts kept beside them.
+Michael Borck sets the direction and decides. The code, the tools that check it and the documents were written with generative AI, and are checked by the scripts kept beside them. [`AI-USE.md`](AI-USE.md) has the full account.
 
 Source code and ROMs: MIT licence (`LICENSE`). Documents: CC BY-NC-SA 4.0 (`LICENSE-DOCS`). Atari is a trademark of its owner, which has no connection with this project.
