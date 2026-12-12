@@ -18,7 +18,7 @@ The lab kit in [`kit/`](kit/) is a copy of [atari-lab-kit](https://github.com/re
 
 I set the direction and decide what goes in. The idea is mine, and [`docs/00-original-concept.md`](docs/00-original-concept.md) has it in my words. One of my rules is that there is no extra processor in the cartridge.
 
-This page makes no claim that I have read or reviewed the code. I am a long-time watcher of the 2600 scene, not a 2600 expert.
+I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the 2600 scene, not a 2600 expert.
 
 ## What AI did not make
 
@@ -28,12 +28,13 @@ This page makes no claim that I have read or reviewed the code. I am a long-time
 
 ## How the work is checked
 
+- I have played Hands-on AI Lab in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, at each stage as it was built. I also have an UnoCart and a Wi-Fi cartridge, and will test on those next.
 - `make test` drives the cartridge with the joystick in a cycle-exact model of the 6507 and compares it with the Python model of each room: weights, counts, text and the picture dot for dot. The README's "What is checked" lists what each room's test compares.
 - The tests also check that frames are 262 TV lines and that no read or write strays. The arithmetic and format checks each include a control that must fail.
 - The 3E cartridge format is checked in two emulators.
 - `kit/tools/check_page.py` checks the browser player in headless Chrome.
-- The models that wrote the code also wrote these checks. The table for results on real cartridges in `tests/3e/HARDWARE.md` is still empty.
-- [`docs/sources.md`](docs/sources.md) says where each claim came from and which are measured. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hands-on-ai-lab/issues).
+- The models that wrote the code also wrote these checks.
+- [`docs/sources.md`](docs/sources.md) says where each claim came from and which are measured. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hands-on-ai-lab/issues) or send a pull request.
 
 ## The project history
 
