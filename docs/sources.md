@@ -98,6 +98,7 @@ Where each claim in this folder comes from, and how it was read. Most of `01-ide
 
 Every one of these should be checked before it is published.
 
+- The manual's section "What AI is", added 2026-12-14: that the name dates from the Dartmouth meeting of 1956, and the summary of each island's idea.
 - ELIZA dates from 1966, by Joseph Weizenbaum, and its best-known script was DOCTOR, a therapist.
 - The three flocking rules are Craig Reynolds'.
 - Martin Gardner described a hexapawn learning machine made of matchboxes, and it was his column that made Life known. The Matchboxes room adds: his column was in 1962, his machine threw away the losing bead and resigned at an empty box, and it shared a box between a position and its mirror image. Donald Michie's MENACE, for noughts and crosses, was a year earlier and had 304 boxes. Also from memory; the room's own numbers (19 boxes, 12 losses) are the model's, not Gardner's.

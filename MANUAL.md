@@ -2,6 +2,26 @@
 
 Thirty-six ideas about machines that learn, each one a room you can play with in about ninety seconds, on an Atari 2600. Every number on the screen is worked out by the console itself, while you watch.
 
+## What AI is
+
+Artificial intelligence is the name for getting a machine to do things that seem to need thought: recognise a face, finish a sentence, win a game, find a route. The name dates from a summer meeting at Dartmouth College in 1956, and people have argued about what it covers ever since. A useful habit is to ask of any AI not "is it intelligent?" but "what is it actually doing?" Every room here is an answer small enough to watch.
+
+Six ideas run through the rooms, an island each.
+
+**Simple rules surprise.** Nobody has to design the clever thing. A few plain rules, followed by many small parts at once, can make patterns nobody wrote down. It is the oldest hint that a mind might be built from things that are not minds.
+
+**A machine can learn.** The older way was to write the rules in by hand. The way that won is to show the machine examples and let it adjust thousands of small numbers, called weights, until its answers come out right. Nobody tells it the rule, and afterwards nobody can easily read the rule out of it.
+
+**Words are numbers too.** A language model does one thing: given the words so far, it gives odds for the next one, and rolls. Everything a chat model says is made that way, one piece at a time. That is why it can be fluent and wrong in the same breath.
+
+**Learning by trying.** Some things have no examples to learn from, only a reward at the end: the game won, the cheese found. A machine can learn from that alone, by trying, and by search.
+
+**Numbers can fool you.** A model is judged by numbers, and numbers mislead: a 96% that ships most of the faults, a perfect mark on an exam the model set itself. Half of working with AI is knowing which numbers to distrust.
+
+**Chance makes shapes.** Randomness is not the opposite of order. Used on purpose, dice draw triangles, measure pi and make a bell.
+
+None of this needs a big computer to understand. The chat models of today differ from the rooms here in size, by a factor of billions, far more than in kind. That is the reason for doing it on a console from 1977.
+
 ## Where it came from
 
 It began as one small idea: a 4K cartridge, the size of most 2600 games, with a single neural network learning which drinks you like. That room is still here, as Iced or hot. Then another idea needed a room, and another, and the cartridge grew to hold them: 128K, and now 256K.
@@ -110,6 +130,8 @@ Twenty of the thirty-six ideas are younger than the console they run on here. Se
 Each room below has the one thing it shows, and something to try first. Its help page on the screen has its controls.
 
 ### Simple rules surprise
+
+Four of this island's rules have a cartridge of their own: [Hands-on CA Lab](https://hands-on-ca.retroverse.studio/), which adds a sandpile, a forest fire, a maze that grows and Life played as music, and whose manual tells where each rule came from.
 
 **Life.** Nobody wrote what you are watching: the whole program is one rule about a cell and its eight neighbours. *Try:* press Reset until the screen is empty, draw three cells in a row, and run. They blink for ever. Add two more to make five and they fill the screen.
 
