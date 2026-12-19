@@ -20,6 +20,10 @@ I set the direction and decide what goes in. The idea is mine, and [`docs/00-ori
 
 I check the work by playing it. I do not review the code line by line; the automated checks below do that job. I am a long-time watcher of the 2600 scene, not a 2600 expert.
 
+## The song
+
+*One Bead Less*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the lab's rooms, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 - The tools the cartridge is built and run with: the [dasm](https://dasm-assembler.github.io/) assembler, the [Gopher2600](https://github.com/JetSetIlly/Gopher2600) emulator used by the format tests, and the browser player, [Stellerator](https://github.com/6502ts/6502.ts) by Christian Speckner (`play/LICENSE-stellerator.md`).
