@@ -85,8 +85,8 @@ def tables():
         fb[s] += 1
     row_t, row_k = [], []
     for y in range(64):
-        if y >= 27:
-            row_t.append(0); row_k.append(64 - y)
+        if 26 <= y <= 62:                           # the bars stand on row 62: one dark row above the text
+            row_t.append(0); row_k.append(63 - y)
         elif y in (1, 3, 5, 7):
             row_t.append(1); row_k.append((y + 1) // 2)
         elif y in (11, 13, 15):

@@ -14,7 +14,7 @@
 
 ![I am a banana](../../assets/eliza.png)
 
-- **The log**, eight lines, newest at the bottom: your sentences after `>`, its answers in two lines.
+- **The log**, eight lines, newest at the bottom: your sentences after `>`, in blue, its answers in two lines, in orange.
 - **Your sentence**, built with the stick, the cursor under the word the stick changes.
 - **The knob line:** `STICK: WORDS  FIRE: SAY`.
 

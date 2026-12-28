@@ -487,7 +487,9 @@ The kit's copy of a map model, `kit/tools/map_model.py`, came in with the kit an
 
 Two drawing steps asked for less time than they took, and the kit's few extra cycles showed it: Threshold dial's dotted line (21.2 ticks, asked for 20) and Best fit's rubbing out (23.7, asked for 23). Each now asks for enough.
 
-ELIZA's lines scroll, so your words and its words are one colour for now.
+ELIZA's lines scroll, but every exchange is three lines, yours and its two, so yours are always the third and the sixth of the eight. They are blue and its answers orange. While the log is still filling this holds as well, because new lines come in at the bottom.
+
+Peg board and Threshold dial stood on the row above the text and touched it. They now stand one row higher, with a dark row between. The boards that fill the whole picture still meet the text, where the colours keep them apart.
 
 ## Not yet decided
 

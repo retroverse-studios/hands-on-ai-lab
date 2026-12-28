@@ -207,21 +207,24 @@ The rules, which `example/src/rooms/bars.inc` follows:
 
 - It is entered early in the blank line before the picture, with the room's slice in the window and the stack empty.
 - It must `sta WSYNC` to end that line, then draw exactly **128 lines**, and `jmp HiTail` early in its 128th (within the first 40 cycles or so). The kit then draws rows 64 to 79.
+- With `ROOMTAB_SLICE` it is entered 5 cycles later. A kernel that fills its first line then runs into the next, and the frame is 263 lines: Defence in Depth's did, so Hands-on Security Lab keeps its table of rooms in the fixed slice.
 - No `jsr`, nothing on the stack: there is no time, and the kit parks the stack pointer on a TIA register for its own lines.
 - It cannot read cartridge RAM, because its own slice is in the window. Its picture has to come from zero page or ROM.
 - Leave as found: `NUSIZ0` and `NUSIZ1` (6), `GRP0` and `GRP1` (0), `COLUP0`, `COLUP1`, the players' positions, `COLUPF`, `CTRLPF`, and the playfield registers and `COLUBK` back to 0 before `HiTail`. The kit's text is drawn with both players.
 - The ball is the kit's cursor. A kernel may use it, the missiles, the playfield and the background.
 
-## A colour for the text
+## A colour for each line of text
 
-A cartridge that defines `KIT_TEXT_COLOUR` and a macro `TEXT_COLOUR` gives rows 64 to 79, the two lines of text, a colour of their own. The macro leaves the colour in X, in 30 cycles at most, and changes nothing but A, X and the flags. The kit draws one blank line between rows 63 and 64 and changes the colour there.
+A cartridge that defines `KIT_TEXT_COLOUR` and a macro `TEXT_COLOUR` gives each of the two lines of text, rows 64 to 71 and rows 72 to 79, a colour of its own. The kit draws one blank line between rows 63 and 64 and one between rows 71 and 72, and changes the colour in them.
 
+- The macro starts with A = 8 for the first line and 16 for the second, and leaves the colour in X. It has 24 cycles at most, and changes nothing but A, X and the flags. The picture's RAM bank is in the window, and bytes 243 to 254 of its pages are not shown, so the colours can be kept there: `tax`, `lda TEXTCOL-8,x`, `tax`. Starting a room clears them.
 - The room sets `COLUP0` and `COLUP1` for the rows above in the first part of its work, every frame, since the text has changed them.
-- The picture is 161 lines and the second picture-off part one shorter (`OS_TIM` is 51).
-- A kernel of a room's own draws **129 lines** before `HiTail`, not 128, and leaves the text's colour in `COLUP0` and `COLUP1`.
-- A kernel that draws fewer rows can hand back at `HiGo` with Y = 79 less the next row, early in its last line. For Y over 15 the kit draws the blank line itself.
+- The picture is 162 lines and the second picture-off part two shorter (`OS_TIM` is 50).
+- A kernel of a room's own draws **129 lines** before `HiTail`, not 128, and leaves the first line's colour in `COLUP0` and `COLUP1`. The kit sees to the second's.
+- A kernel that draws fewer rows can hand back at `HiGo` with Y = 79 less the next row, early in its last line. For Y over 15 the kit draws both blank lines itself.
+- `r2` (`TEXTGAP`) is the kit's while the picture is drawn: a room may not keep anything in it from the first part of its work to the second.
 
-It takes about 45 bytes of the fixed slice. Lot & Block uses it.
+It takes about 60 bytes of the fixed slice. Lot & Block uses it.
 
 ## A colour for every row
 

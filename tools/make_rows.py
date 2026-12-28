@@ -52,6 +52,10 @@ for r in (20, 29, 31, 33):                                      # the last line 
     ROOMS[r] = [(n, SAYS if c == DOES and i == len(ROOMS[r]) - 1 else c) for i, (n, c) in enumerate(ROOMS[r])]
 ROOMS[6] = usual(6, (0, I[6]), (55, SAYS), says=63)
 ROOMS[6][-2] = (ROOMS[6][-2][0], DOES)                          # FIRE: NUDGE
+# ELIZA's log is eight lines, and an exchange is three of them, yours and its two:
+# so after any number of exchanges yours are the third and the sixth.
+ROOMS[34] = usual(34, (0, I[34]), (15, 0x9A), (23, I[34]), (39, 0x9A), (47, I[34]), says=63)
+ROOMS[34][-2:] = [(8, 0x9A), (9, DOES)]                         # and the sentence you are making is yours too
 ROOMS[35] = usual(35, (0, SAYS), (14, I[35]))
 ROOMS[36] = usual(36, (0, SAYS), (14, I[36]), (30, 0x9A))
 

@@ -33,8 +33,8 @@ It stops by itself at 10, 100 and 500 balls.
 ## The model, and what the console does
 
 - **A ball** is eight rolls: right if a roll's low three bits are under the lean. Its bin is how many times it went right.
-- **Bin j's c-th ball** is the dot (13 + 8 j + c mod 7, 63 − c / 7). Each bin keeps where its next ball goes, so landing is a dot, not a division.
-- **The pegs:** row k, peg i at (48 + 8 i − 4 k, 2 + 3 k). **The walls:** columns 12 + 8 j, rows 26 to 63.
+- **Bin j's c-th ball** is the dot (13 + 8 j + c mod 7, 62 − c / 7). Each bin keeps where its next ball goes, so landing is a dot, not a division.
+- **The pegs:** row k, peg i at (48 + 8 i − 4 k, 2 + 3 k). **The walls:** columns 12 + 8 j, rows 25 to 62.
 
 ## How it fits
 

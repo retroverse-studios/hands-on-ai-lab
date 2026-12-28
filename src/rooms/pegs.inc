@@ -48,7 +48,7 @@ PgStart lda #0
         ldx #8
 .b      lda #0
         sta PGCOL,x
-        lda #63
+        lda #62
         sta PGROW,x
         dex
         bpl .b
@@ -165,9 +165,9 @@ PgBoard lda PGK                 ; the unit, counted where the clear counted
 .wall   sbc #8                  ; carry set: w = (K - 8) / 2, half (K - 8) & 1
         lsr
         tax
-        lda #26
+        lda #25
         bcc .top
-        lda #45
+        lda #44
 .top    sta PGT                 ; 19 rows from there
         clc
         adc #19

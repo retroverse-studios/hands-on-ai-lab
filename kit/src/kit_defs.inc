@@ -58,7 +58,7 @@ ROOM_MENU       = 0             ; room 0 is always the menu
 
 VB_TIM          = 62            ; picture off from line 3 to line 55
     IFCONST KIT_TEXT_COLOUR
-OS_TIM          = 51            ; and from line 218: the blank line over the text (KIT.md) is one more
+OS_TIM          = 50            ; and from line 219: the blank lines over each line of text (KIT.md) are two more
     ELSE
 OS_TIM          = 52            ; and from line 217 to line 261
     ENDIF
@@ -107,6 +107,7 @@ pDH     ds 2
 g1      = r0
 g2      = r1
 gy      = r2
+TEXTGAP = r2                    ; while the picture is drawn, with KIT_TEXT_COLOUR: the row to stop after, as the kernel counts
 wp      = mw                    ; and mw+1
 
 ; Each room's own variables start here, laid over one another: only one

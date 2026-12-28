@@ -114,7 +114,7 @@ TdFarScan
 
 ; ---------------------------------------------------------------- the picture
 ; TdRow: picture row TDK, built a cell at a time and put down whole. Rows
-; 27-63: the good units' bars, a column a score, standing on row 63. Rows
+; 26-62: the good units' bars, a column a score, standing on row 62. Rows
 ; 1, 3, 5, 7: line A's faults, a dot each, stacked down; rows 11, 13, 15:
 ; line B's. The rest empty. After row 63, the labels and the dotted line.
         SUBROUTINE

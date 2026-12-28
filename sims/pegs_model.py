@@ -12,9 +12,10 @@ In whole numbers the 6507 does exactly:
 - A ball makes eight bounces, each a roll of the shift register: right if
   (roll & 7) < L, the lean, 1 to 7 (4 is level). Its bin is how many times
   it went right, 0 to 8.
-- Bin j's c-th ball (from 0) is the dot (13 + 8 j + c % 7, 63 - c // 7).
+- Bin j's c-th ball (from 0) is the dot (13 + 8 j + c % 7, 62 - c // 7).
 - The pegs: row k (0 to 7), peg i (0 to k), at (48 + 8 i - 4 k, 2 + 3 k).
-  The bins' walls are the columns 12 + 8 j (j 0 to 9), rows 26 to 63.
+  The bins' walls are the columns 12 + 8 j (j 0 to 9), rows 25 to 62:
+  one dark row above the text.
 - The first ten balls fall where you can see them: a ball on its way
   down, k bounces made, j of them right, is the dot (48 + 8 j - 4 k, 3 k).
   It stops by itself at 10, 100 and 500 balls.
@@ -27,7 +28,8 @@ SEED = 0x51C3
 ROWS = 8
 STOPS = [10, 100, 500]
 LEAN0 = 4
-WALL_TOP = 26
+WALL_TOP = 25
+FLOOR = 62
 KNOB = "STICK: LEAN  FIRE: PAUSE"
 HELP = ["       PEG BOARD        ", "", "EACH BALL BOUNCES LEFT  ", "OR RIGHT AT RANDOM AT   ",
         "EACH OF EIGHT PEGS. NO  ", "ONE AIMS IT, YET THE    ", "BINS MAKE A BELL.       ",
@@ -40,11 +42,11 @@ def pegs():
 
 
 def walls():
-    return {(12 + 8 * j, y) for j in range(10) for y in range(WALL_TOP, 64)}
+    return {(12 + 8 * j, y) for j in range(10) for y in range(WALL_TOP, FLOOR + 1)}
 
 
 def stack_dot(j, c):
-    return (13 + 8 * j + c % 7, 63 - c // 7)
+    return (13 + 8 * j + c % 7, FLOOR - c // 7)
 
 
 class Room:
@@ -97,7 +99,7 @@ def checks():
         r.lean = lean
         r.run_to_stop(); r.fire(); r.run_to_stop(); r.fire(); r.run_to_stop()
         worst = max(worst, max(r.bins))
-    room = (64 - WALL_TOP) * 7
+    room = (FLOOR + 1 - WALL_TOP) * 7
     out.append((worst <= room, f"at 500 balls, at every lean, the fullest bin holds {worst}: room for {room}"))
     r = Room()
     for _ in range(3):

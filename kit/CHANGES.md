@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-28: each line of text has its own colour (KIT_TEXT_COLOUR)
+
+With `KIT_TEXT_COLOUR` the two lines of text shared one colour. Each now has its own, with a blank line over each. A cartridge that uses it must do three things: `TEXT_COLOUR` is told the line in A (8 or 16), the picture is one line longer, so run the tests again, and `r2` is the kit's while the picture is drawn. Asked for by Lot & Block, which shows what the stick and fire will do in blue and what to know in white.
+
+A cartridge that does not define it has nothing to change: the kit builds byte for byte as before.
+
 ## 2026-12-28: the page check looks for colour, not green
 
 `tools/check_page.py` failed a first screen of white and coloured lines. It now asks that a fifth of the lit dots have a colour, so a picture without any still fails. A cartridge has nothing to change.

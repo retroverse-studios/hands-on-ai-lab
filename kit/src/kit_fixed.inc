@@ -153,10 +153,20 @@ Frame   lda #2
 ; the stack pointer sits on ENABL, so each line's php writes "is this the
 ; cursor's row?" into the ball's enable bit. Nothing is called from here,
 ; and the stack is empty at this point of the frame, so $FF puts it back.
+    IFCONST KIT_TEXT_COLOUR
+HiTail  ldy #15                 ; rows 64 to 79 only, after a room's own kernel, which
+        lda #8                  ; has set the first line's colour: the next change is after row 71
+        bne .stop
+.hires  ldy #79                 ; all 80 rows
+HiGo    lda #16                 ; and the first change of colour after row 63
+.stop   sta TEXTGAP
+        ldx #ENABL
+    ELSE
 .hires  ldy #79                 ; all 80 rows
         bne HiGo
 HiTail  ldy #15                 ; rows 64 to 79 only, after a room's own kernel
 HiGo    ldx #ENABL
+    ENDIF
         txs
     IFCONST KIT_ROW_COLOUR
         lda #KIT_ROW_RAM        ; each row's top line starts with its colour
@@ -164,6 +174,7 @@ HiGo    ldx #ENABL
         lda #RAM_PIC
     ENDIF
         sta $3E
+HiOn
     IFCONST KIT_DISPLAY_SWITCH
         lda flicker             ; the cartridge's choice, this frame
         beq .scan
@@ -263,10 +274,9 @@ HiS
         lda COL11,y             ; 57
         sta GRP1                ; 60
     IFCONST KIT_TEXT_COLOUR
-        cpy #16                 ; 62: row 63, the last over the text?
-        beq .gap                ; 64
-        nop                     ; 66
-        nop                     ; 68
+        cpy TEXTGAP             ; 63: the last row over a line of text?
+        beq .gap                ; 65
+        bit frame               ; 68
     ELSE
         lda #0                  ; 62
         sta HMP0                ; 65
@@ -282,8 +292,8 @@ HiS
       ENDIF
         jmp HiOff               ; 2 of the line after the picture, as after HiEnd's WSYNC
       IFCONST KIT_TEXT_COLOUR
-.gap    nop                     ; 67
-        bit frame               ; 70
+.gap    nop                     ; 68
+        nop                     ; 70
         sta HMOVE               ; 73
         jmp HiGapIn             ; 76, the blank line's 0
       ENDIF
@@ -305,7 +315,7 @@ HiA     sta WSYNC
         sta $3E
     ENDIF
       IFCONST KIT_TEXT_COLOUR
-        cpy #16                 ; row 63, the last over the text?
+        cpy TEXTGAP             ; the last row over a line of text?
         beq HiGap
       ENDIF
         dey
@@ -325,7 +335,7 @@ HiB     sta WSYNC
         sta $3E
     ENDIF
       IFCONST KIT_TEXT_COLOUR
-        cpy #16
+        cpy TEXTGAP
         beq HiGap
       ENDIF
         dey
@@ -335,17 +345,22 @@ HiB     sta WSYNC
       IF KIT_FLICK
         bmi HiEnd
       ENDIF
-; The two lines of text have a colour of their own (KIT.md): one blank line
-; after row 63, to change it in.
+; Each of the two lines of text has a colour of its own (KIT.md): one blank
+; line after row 63 and one after row 71, to change it in.
 HiGap   sta WSYNC
 HiGapIn lda #0
         sta GRP0
         sta GRP1
         sta ENABL               ; a cursor on row 63 ends there
-        TEXT_COLOUR             ; the cartridge's macro: X = the colour
+        lda TEXTGAP             ; 14: on from the next row: 15, then 7
+        tay                     ; 16
+        dey                     ; 18
+        eor #16^8               ; 20: and the next stop: 8, then 16, which does not come again
+        sta TEXTGAP             ; 23
+        TEXT_COLOUR             ; the cartridge's macro: A is 8 for the first line and 16 for the second. X = the colour
         stx COLUP0
         stx COLUP1
-        jmp HiTail
+        jmp HiOn
     ENDIF
 HiEnd   sta WSYNC
 HiOff   lda #0
