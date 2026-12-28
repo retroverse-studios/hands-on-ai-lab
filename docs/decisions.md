@@ -476,6 +476,19 @@ ELIZA builds its sentences from two word lists, so the question of a keyboard is
 
 The kit's copy of a map model, `kit/tools/map_model.py`, came in with the kit and hid this lab's, so the lab's is now `sims/lab_map.py`.
 
+## 63. A colour for every row
+
+**Status:** Decided, 2026-12-28. Michael asked for colour in the Hands-on labs, "perhaps the example in a colour and the text lines at the bottom a different colour", with Many Worlds as the example. He was shown Hands-on AI Lab in colour and agreed to the scheme.
+
+- **Two colours mean the same in every lab:** white says what happened, yellow says what the stick and fire do. A line that says both, or changes from one to the other, takes the one it mostly is.
+- **The picture has its room's colour.** An island's rooms share one: Rules green, Learns blue, Words orange, Trying red, Numbers teal, Chance violet. Where rows mean something, they get more: Iced or hot runs from red to blue because up is how hot the drink is, Next word fades as the words get less likely.
+- **One colour a row, all the way across.** The 2600 has time to change it only between rows. So things side by side share a colour.
+- The kit does it (`KIT_ROW_COLOUR`, kit 6bf91f8); `tools/make_rows.py` lists every screen's colours. The picture is still 96 by 80, and the white cursor stays.
+
+Two drawing steps asked for less time than they took, and the kit's few extra cycles showed it: Threshold dial's dotted line (21.2 ticks, asked for 20) and Best fit's rubbing out (23.7, asked for 23). Each now asks for enough.
+
+ELIZA's lines scroll, so your words and its words are one colour for now.
+
 ## Not yet decided
 
 - Whether the Harmony runs `selftest-128k.bin` and `gridtest.bin`. If not, how to serve it later.

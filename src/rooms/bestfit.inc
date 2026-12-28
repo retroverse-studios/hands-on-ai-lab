@@ -25,7 +25,7 @@ BJ_AREA  = 8                    ; the total over 400: the area
 BJ_SQ    = 9                    ; a point's square made ready
 BJ_SQD   = 10                   ; and drawn, eight dots a unit
 ; Timer ticks each needs: its longest time measured with `make run`, plus 2.
-BfNeed  .byte 0, 46, 17, 23, 23, 23, 26, 22, 40, 18, 25
+BfNeed  .byte 0, 46, 17, 26, 23, 23, 26, 22, 40, 18, 25
 BF_TEXT_TICKS = 44              ; half a line with a number worked out
 
 ; ---------------------------------------------------------------- start

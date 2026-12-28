@@ -137,3 +137,7 @@ Every one of these should be checked before it is published.
 - That sixteen or so birds can be flocked at a watchable speed.
 - That a learning table for hexapawn or noughts and crosses fits in 2K of RAM.
 - That nobody's earlier work would be in the way. No search for prior art has been done.
+
+## The screenshots' colours
+
+The screenshots in `assets/` were taken before the cartridge had a colour for every row. On 2026-12-28 each row was given the colour the cartridge's table (`tools/make_rows.py`) gives it, and the cursor was moved down the one line the new display draws it at. Tried on twelve frames of the Algorithms and Security cartridges, old and new, at the same moments: recoloured, the old frames equal the new ones pixel for pixel.

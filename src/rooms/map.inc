@@ -46,7 +46,11 @@ MapInit clc
         sta MREG
         ldx MSCREEN
         beq .sea
-        lda ListStart,x         ; a list
+        txa                     ; a list: its colours
+        clc
+        adc #$80 + MAP_ROWS - 1
+        sta nextroom
+        lda ListStart,x         ; and its rooms
         sta MLIST
         lda ListLen,x
         sta MLEN

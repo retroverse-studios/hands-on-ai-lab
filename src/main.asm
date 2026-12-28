@@ -9,6 +9,9 @@
 
 SLICES          = 128           ; 256K: decision 53
 KIT_DISPLAY_SWITCH = 1          ; scanlines or flicker, chosen at the map's lighthouse: decision 54
+KIT_ROW_COLOUR  = 1             ; a colour for every row: tools/make_rows.py
+KIT_ROW_RAM     = 2             ; its table's RAM bank, whose first bytes are the map's
+KIT_FAR         = 80            ; and the slice of kit_far.inc and the lists
 KIT_NO_MULSA    = 1             ; MulQS is the only multiply used
 SL_MENU         = 0
 SL_SQUARES      = 1             ; MulQS's tables, all 2K of the slice
@@ -739,9 +742,16 @@ GF_HALF SET 32
         include "rooms/fake_x.inc"
         ECHO "slice 79, Real or fake's judge and help:", [$F800 - *]d, "bytes free"
 
-; Slices 80 on: free, to the fixed slice.
-        org 80 * $800
+; Slice 80: the kit's part outside the fixed slice, and the rows' colours.
+        org KIT_FAR * $800
         rorg $F000
-        ds (SLICES - 81) * $800, $FF
+        include "kit_far.inc"
+        include "rows.inc"
+        ECHO "slice 80, the rows' colours:", [$F800 - *]d, "bytes free"
+
+; Slices 81 on: free, to the fixed slice.
+        org 81 * $800
+        rorg $F000
+        ds (SLICES - 82) * $800, $FF
 
         include "kit_fixed.inc"

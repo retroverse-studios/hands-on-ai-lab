@@ -16,7 +16,7 @@ DJ_ROWS  = 1                    ; the picture, a row a unit
 DJ_LINE  = 2                    ; the dotted line: undrawn, then drawn, a half a unit
 DJ_IDLE  = 3
 ; Timer ticks each needs: its longest time measured with `make run`, plus 2.
-TdNeed  .byte 24, 33, 20, 0
+TdNeed  .byte 24, 33, 24, 0
 TD_TEXT_T = 38                  ; a piece of text: the longest, a view's numbers, 36.1 measured
 
 ; ---------------------------------------------------------------- start

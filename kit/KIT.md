@@ -29,6 +29,8 @@ The cartridge keeps its own copy of the kit, so its repository builds by itself.
 
 The rules every lab follows, from Hands-on AI Lab and Michael's AI Toys. They are about the player, not the code, so the kit cannot check them: check them in review.
 
+For game design beyond labs (open worlds, genre cards, the playtest kit, the provenance card), read the book *Design the Game, Direct the AI* at `books/design-the-game-direct-ai/` (on this machine, `/Volumes/Crucial X9/Projects/books/design-the-game-direct-ai/`). Its notebook is `retroverse/atari-game-design/`. Start a game's brief from the matching genre card in the book's Appendix A.
+
 - **One idea a room.** Written as one sentence at the top of the room's spec: the thing it teaches.
 - **Playable in 90 seconds.** Fire from the help page and something happens at once.
 - **A "wait, what?" moment**, named in the spec: the push or two after which the player sees the idea for themselves.
@@ -99,7 +101,7 @@ ROOMTAB_SLICE   = SL_MENU
 
 Then a room costs no fixed slice at all. The kit reads the table with that slice in the window, a few cycles more at a room's start, at each call of its work, and just before the picture. Anything of the cartridge's own that reads `RoomSlice` must put `ROOMTAB_SLICE` in the window first. `make -C example test-roomtab` builds the example this way and runs its test.
 
-**Leaving out what a cartridge does not use.** Two parts of the fixed slice are there for Hands-on AI Lab and may be of no use to another cartridge: the multiply (`MulSA`, `MulQS`, `MulSSigned`, about 160 bytes) and `DrawCell` with its table of shades (about 150). Define `KIT_NO_MULTIPLY` and the multiply is left out, and the cartridge needs no `SL_SQUARES` slice and no `squares.inc`. Define `KIT_NO_CELLS` and `DrawCell` and its table are left out. Without them the kit builds byte for byte as before. `make -C example test-lean` builds the example with both and runs its test. A cartridge that uses the multiply but never `MulSA`, the slow one, may define `KIT_NO_MULSA` and save its 43 bytes; `MulQS` does not need it.
+**Leaving out what a cartridge does not use.** Two parts of the fixed slice are there for Hands-on AI Lab and may be of no use to another cartridge: the multiply (`MulSA`, `MulQS`, `MulSSigned`, about 160 bytes) and `DrawCell` with its table of shades (about 150). Define `KIT_NO_MULTIPLY` and the multiply is left out, and the cartridge needs no `SL_SQUARES` slice and no `squares.inc`. Define `KIT_NO_CELLS` and `DrawCell` and its table are left out. Without them the kit builds byte for byte as before. `make -C example test-lean` builds the example with both and runs its test. A cartridge that uses the multiply but never `MulSA`, the slow one, may define `KIT_NO_MULSA` and save its 43 bytes; `MulQS` does not need it. A cartridge that never plots a dot may define `KIT_NO_DOTS`, and `Plot`, `Unplot`, `FlipDot` and `ClearCol` are left out, about 165 bytes (not with `KIT_MAP`, which plots). One with no help pages may define `KIT_NO_HELP`, and `HelpStep` is left out, about 57 bytes, with no `HelpLo` or `HelpHi` to give.
 
 ## Opening on a map
 
@@ -134,11 +136,13 @@ Set by the kit each frame before the first call to a room's work:
 
 SELECT always goes back to the menu: the kit does that. A room moves to another room by storing its number in `nextroom`.
 
+A cartridge that defines `KIT_KEEP_SELECT` keeps SELECT for its rooms instead: the kit no longer goes back to the menu, and each room reads SELECT in `btnNew` (bit 1) and does what it likes with it, going to the menu included. Collateral asked for it, for a chart whose SELECT steps through its colourings, as its spec has it. Without the flag the kit builds byte for byte as before.
+
 The lab's convention, which a room is free to break when it has a reason: fire runs and pauses; while paused, left and right choose a knob and up and down change it; while running, the stick moves the room's cursor; RESET starts the room's subject again.
 
 ## The picture
 
-96 dots across and 80 down, one colour, from 1K of cartridge RAM. Each frame draws half the columns, so it flickers at 30 Hz, as B3/S23 does, unless the cartridge asks for scanlines (below). Rows 0 to 63 are the picture; the two lines under it are text: the status line at row `ST_ROW` (64) and the knob line at `KN_ROW` (72).
+96 dots across and 80 down, one colour (or one a row: "A colour for every row"), from 1K of cartridge RAM. Each frame draws half the columns, so it flickers at 30 Hz, as B3/S23 does, unless the cartridge asks for scanlines (below). Rows 0 to 63 are the picture; the two lines under it are text: the status line at row `ST_ROW` (64) and the knob line at `KN_ROW` (72).
 
 | Routine | What |
 |---|---|
@@ -208,6 +212,43 @@ The rules, which `example/src/rooms/bars.inc` follows:
 - Leave as found: `NUSIZ0` and `NUSIZ1` (6), `GRP0` and `GRP1` (0), `COLUP0`, `COLUP1`, the players' positions, `COLUPF`, `CTRLPF`, and the playfield registers and `COLUBK` back to 0 before `HiTail`. The kit's text is drawn with both players.
 - The ball is the kit's cursor. A kernel may use it, the missiles, the playfield and the background.
 
+## A colour for the text
+
+A cartridge that defines `KIT_TEXT_COLOUR` and a macro `TEXT_COLOUR` gives rows 64 to 79, the two lines of text, a colour of their own. The macro leaves the colour in X, in 30 cycles at most, and changes nothing but A, X and the flags. The kit draws one blank line between rows 63 and 64 and changes the colour there.
+
+- The room sets `COLUP0` and `COLUP1` for the rows above in the first part of its work, every frame, since the text has changed them.
+- The picture is 161 lines and the second picture-off part one shorter (`OS_TIM` is 51).
+- A kernel of a room's own draws **129 lines** before `HiTail`, not 128, and leaves the text's colour in `COLUP0` and `COLUP1`.
+- A kernel that draws fewer rows can hand back at `HiGo` with Y = 79 less the next row, early in its last line. For Y over 15 the kit draws the blank line itself.
+
+It takes about 45 bytes of the fixed slice. Lot & Block uses it.
+
+## A colour for every row
+
+A cartridge that defines `KIT_ROW_COLOUR` gives each of the picture's 80 rows a colour of its own, text and all, with either kernel or both, and keeps the cursor. The picture stays 96 by 80: one row has one colour, all the way across. Many Worlds did it first, without a cursor. Hands-on AI Lab asked for it.
+
+The colours are a table of 80 bytes in cartridge RAM. A room fills it from a **list**: pairs of bytes, how many rows and their colour, from the top. The cartridge numbers its lists: list *n* is room *n*'s own, 0 is the menu's, and the rest are help pages and anything else.
+
+- **When a room starts**, its help page's list goes in (`HelpRows`). **Fire on the help page** puts in the room's own. A room does nothing for either. A room without a help page gives its own number in `HelpRows`.
+- **`ROWS n`** in a room's work puts in list *n* from the next frame: a warning in red, a new level's colours. It stores `$80 + n` in `nextroom`, so do not use it after choosing another room in the same frame.
+- With `KIT_MAP`, the map's list *n* has the colours of list `MAP_ROWS + n - 1`.
+
+To use it:
+
+1. In the main file, before `kit_defs.inc`: `KIT_ROW_COLOUR = 1`; `KIT_ROW_RAM`, a RAM bank whose bytes `$300` to `$34F` nothing else uses, never bank 0; and `KIT_FAR`, a slice.
+2. In slice `KIT_FAR`: `include "kit_far.inc"`, then the lists. `tools/rows.py` writes them: describe each screen with `bands((0, 0xCA), (64, 0x0E), (72, 0x1C))` and call `write()`. `example/src/rows_spec.py` is a small one.
+
+What it costs and changes:
+
+- **No zero page.** The fixed slice is about the same size as before: the start-up code and the reading of the controls move to `kit_far.inc` to pay for it.
+- About 30 cycles of the first picture-off part, every frame, and about 20 ticks in a frame that puts a list in. **Run the cartridge's tests again**: a unit that asks for less time than it takes may have been lucky until now. Two of Hands-on AI Lab's had been.
+- The cursor is drawn one scanline lower.
+- `nextroom` is `$FE` while a help page is on show, and `$FF` otherwise. A room may only write a room's number there, or use `ROWS`.
+- A kernel of a room's own draws its 128 lines as before; rows 64 to 79 then take their colours from the table, and `COLUP0` and `COLUP1` need not be put back.
+- Not with `KIT_TEXT_COLOUR`, which it replaces.
+
+`make -C example test-row-colour` reads the colours off the television chip, with each kernel.
+
 ## Testing
 
 The pattern every room in Hands-on AI Lab follows:
@@ -237,7 +278,7 @@ The 6507 model (`tools/vcs.py`) draws nothing and does not model paddles. For pi
 | Room data in cartridge RAM | A room has 86 bytes of its own and no more. 31 RAM banks sit unused |
 | A sound driver | A room writes the sound registers itself: "Sound", above |
 | Paddles, SaveKey, AtariVox | Joystick only |
-| A colour picture | One colour, unless a room brings a kernel of its own |
+| A colour picture | One colour a row at most ("A colour for every row"), unless a room brings a kernel of its own |
 
 ## Changing the kit
 
